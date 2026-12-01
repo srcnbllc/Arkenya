@@ -9,7 +9,6 @@ const targets = [
     'Arkenya_Playable_Demo.html',
     'www/Arkenya_Playable_Demo.html',
     'android/app/src/main/assets/public/index.html',
-    'android/app/src/main/assets/public/Arkenya_Playable_Demo.html',
     'ios/App/App/public/index.html',
     'ios/App/App/public/Arkenya_Playable_Demo.html'
 ];

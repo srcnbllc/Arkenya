@@ -6060,6 +6060,115 @@
             to { transform: scale(1.22); }
         }
     
+        /* ==========================================
+           ELEMENTAL SKY-TO-TILE LIGHTNING & BURST VFX
+           ========================================== */
+        .sky-lightning-bolt-svg {
+            position: absolute;
+            top: 0;
+            pointer-events: none;
+            z-index: 95;
+            overflow: visible;
+            animation: skyBoltFlash 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            will-change: transform, opacity;
+        }
+        @keyframes skyBoltFlash {
+            0% { opacity: 0; transform: scaleY(0.2); }
+            18% { opacity: 1; transform: scaleY(1.04); }
+            55% { opacity: 0.95; transform: scaleY(1); }
+            100% { opacity: 0; transform: scaleY(1.02); }
+        }
+        .elemental-impact-burst {
+            position: absolute;
+            pointer-events: none;
+            z-index: 94;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0.25);
+            animation: elementalImpactExpand 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            will-change: transform, opacity;
+        }
+        @keyframes elementalImpactExpand {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.25); }
+            60% { opacity: 0.85; transform: translate(-50%, -50%) scale(1.45); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(2.0); }
+        }
+        .grid-lightning-flash {
+            animation: gridSkyFlash 0.32s ease-out;
+        }
+        @keyframes gridSkyFlash {
+            0% { box-shadow: 0 0 0 rgba(56, 189, 248, 0); }
+            25% { box-shadow: 0 0 42px rgba(56, 189, 248, 0.95), inset 0 0 28px rgba(255, 255, 255, 0.55); }
+            100% { box-shadow: 0 0 0 rgba(56, 189, 248, 0); }
+        }
+        .armor-active-hud-glow {
+            box-shadow: 0 0 18px rgba(245, 197, 66, 0.85), inset 0 0 10px rgba(255, 232, 133, 0.4) !important;
+            border-color: #ffe885 !important;
+        }
+        /* Squash & Stretch Game Juice (Royal Match tactile feel without shifting layout) */
+        #game-grid .cell.selected {
+            animation: gemSquashSelect 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+        }
+        @keyframes gemSquashSelect {
+            0% { transform: scale(1, 1); }
+            45% { transform: scale(1.16, 0.88); }
+            100% { transform: scale(1.08, 1.08); }
+        }
+        .boss-damage-bolt {
+            position: fixed;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, #ffe885 45%, #f97316 100%);
+            box-shadow: 0 0 16px #ffe885, 0 0 28px #f97316;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease-out;
+        }
+        /* ==========================================
+           PURE ANDROID PORTRAIT & LANDSCAPE SAFE-AREA ADAPTATION
+           ========================================== */
+        @media (orientation: landscape) and (max-height: 560px) {
+            #screen-gameplay {
+                padding-left: max(env(safe-area-inset-left, 0px), 12px) !important;
+                padding-right: max(env(safe-area-inset-right, 0px), 12px) !important;
+                padding-top: max(env(safe-area-inset-top, 0px), 4px) !important;
+                padding-bottom: max(env(safe-area-inset-bottom, 0px), 4px) !important;
+            }
+            #screen-gameplay #game-grid {
+                width: min(56vh, 330px) !important;
+                height: min(56vh, 330px) !important;
+                max-width: min(56vh, 330px) !important;
+                max-height: min(56vh, 330px) !important;
+                margin: 2px auto !important;
+            }
+            #screen-gameplay .game-top-bar {
+                padding: 3px 10px !important;
+                gap: 6px !important;
+            }
+            #screen-gameplay #gameplay-level-badge-card {
+                padding: 3px 8px !important;
+                margin: 2px auto !important;
+                max-width: 520px !important;
+            }
+            #screen-gameplay .powerups-bar {
+                padding: 3px 8px !important;
+                gap: 6px !important;
+                max-width: 520px !important;
+                margin: 2px auto !important;
+            }
+            #screen-worldmap {
+                padding-left: max(env(safe-area-inset-left, 0px), 16px) !important;
+                padding-right: max(env(safe-area-inset-right, 0px), 16px) !important;
+            }
+            #screen-worldmap .map-zone-header-wrap {
+                max-width: 680px !important;
+                margin: 0 auto 4px auto !important;
+            }
+            .modal-card {
+                max-height: 92dvh !important;
+                overflow-y: auto !important;
+            }
+        }
 </style>
     <!-- Stüdyo Kalitesinde Çift Dilli (TR & EN) Kahraman & Anlatıcı Ses Paketi (Android Case-Sensitive Assets + Fallback) -->
     <script src="Assets/audio/narrator_audio_data.js"></script>
@@ -7423,6 +7532,10 @@
                                 <div id="chip-prebooster-bomb" class="prebooster-chip" onclick="togglePreBooster('bomb')" style="flex: 1; padding: 6px 6px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); cursor: pointer; text-align: center; transition: all 0.2s;">
                                     <div style="font-size: 11px; font-weight: 700; color: #cbd5e1;">💣 Hazır Bomba</div>
                                     <div style="font-size: 9.5px; color: var(--gold-light); font-weight: 800; margin-top: 2px;">180 Altın</div>
+                                </div>
+                                <div id="chip-prebooster-armor" class="prebooster-chip" onclick="togglePreBooster('armor')" style="flex: 1; padding: 6px 6px; border-radius: 9px; border: 1px solid rgba(245,197,66,0.35); background: rgba(245,197,66,0.08); cursor: pointer; text-align: center; transition: all 0.2s;">
+                                    <div style="font-size: 11px; font-weight: 700; color: #ffe885;">🛡️ Olimpos Zırhı</div>
+                                    <div style="font-size: 9.5px; color: #4ade80; font-weight: 800; margin-top: 2px;">+%25 Skor • 220💰</div>
                                 </div>
                             </div>
                         </div>
@@ -8972,7 +9085,10 @@
                 gain.connect(ctx.destination);
 
                 osc.type = 'triangle';
-                const basePitch = 480 + Math.min(comboMultiplier * 80, 680);
+                // Yükselen Pentatonik Kombo Notaları (Do5 -> Re5 -> Mi5 -> Sol5 -> La5 -> Do6 -> Re6 -> Mi6)
+                const musicalScale = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
+                const noteIdx = Math.max(0, Math.min(musicalScale.length - 1, Math.round(comboMultiplier) - 1));
+                const basePitch = musicalScale[noteIdx];
                 osc.frequency.setValueAtTime(basePitch, now);
                 osc.frequency.exponentialRampToValueAtTime(135, now + 0.11);
 
@@ -11243,56 +11359,56 @@
         }
 
         const LEVEL_DATA = {
-            1: { title: "Herkül'ün Uyanışı", desc: "Olimpos'a ilk adım! Taşları kaydırarak 3 aynı taşı yan yana getir.", targetScore: 3500, maxMoves: 20, tip: "👉 Kutuları kaydırarak 3'lü eşleştirme yap!" },
-            2: { title: "Kiklop Mağarası", desc: "İlahi Zeus Şimşeğini kullan ve 4 taşı birleştirerek Yıldırım Kristali yarat!", targetScore: 4400, maxMoves: 20, tip: "⚡ Sağdaki Deneme Şimşeğini kullan & 4'lü eşleştir!" },
-            3: { title: "Minotor'un Labirenti", desc: "T veya L şeklinde 5 taşı eşleştirerek ardışık Kombo ve 3x3 Bomba patlat!", targetScore: 6500, maxMoves: 20, tip: "🔥 T-şeklinde 5 taş eşleştirerek Kombo & Bomba patlat!" },
-            4: { title: "Medusa'nın Gözyaşları", desc: "5 taşı düz birleştirerek tek rengi yok eden ZEUS KÜRESİ yarat!", targetScore: 10000, maxMoves: 20, tip: "🌈 Düz 5'li eşleştirerek Zeus Küresi yarat!" },
-            5: { title: "Pegasus'un Kanatları", desc: "Kahramanının ilahi gücünü serbest bırak ve Onboarding eğitimini tamamla!", targetScore: 14000, maxMoves: 20, tip: "🛡️ 'Yetenek Kullan' butonuna basarak kahraman gücünü patlat!" },
-            6: { title: "İkarus'un Düşüşü", desc: "Güneşe çok yaklaşmadan hedefine ulaşmaya çalış, hamlelerini dikkatli seç.", targetScore: 17500, maxMoves: 20 },
-            7: { title: "Nemea Aslanı", desc: "Yenilmez postu aşmak için büyük kombolar yaparak aslanı dize getir.", targetScore: 22500, maxMoves: 20 },
-            8: { title: "Lerna Ejderhası", desc: "Kesilen her başın yerine iki tane çıkmadan seri eşleştirmeler yap.", targetScore: 26500, maxMoves: 20 },
-            9: { title: "Erymanthos Yaban Domuzu", desc: "Öfkeli canavarı yormak için tahtadaki toprak elementlerini temizle.", targetScore: 31500, maxMoves: 20 },
-            10: { title: "Hades'in Kapıları (BOSS)", desc: "Yeraltı dünyasının lordunu geçmek için en büyük Zeus patlamalarını tetikle!", targetScore: 39000, maxMoves: 22 },
-            11: { title: "Styx Nehri", desc: "Kayıp ruhları karşıya geçirmek için nehrin akışını kontrol eden kristalleri bul.", targetScore: 37000, maxMoves: 20 },
-            12: { title: "Kerberos'un Üç Başı", desc: "Cehennem tazısını sakinleştirmek için üçlü kombolarla et parçaları topla.", targetScore: 40000, maxMoves: 20 },
-            13: { title: "Tartarus'un Derinlikleri", desc: "Karanlık hapishaneden kaçmak için zincirli taşların kilidini kır.", targetScore: 43000, maxMoves: 21 },
-            14: { title: "Titanların Ayaklanması", desc: "Kadim devlerin öfkesini dindirmek için element dengesini sağla.", targetScore: 46000, maxMoves: 21 },
-            15: { title: "Atlas'ın Yükü", desc: "Dünyanın ağırlığını hafifletmek için tahtanın altındaki kaya taşlarını yok et.", targetScore: 49000, maxMoves: 21 },
-            16: { title: "Prometheus'un Ateşi", desc: "İnsanlığa ateşi ulaştırmak için buzlu taşları erit.", targetScore: 52000, maxMoves: 21 },
-            17: { title: "Pandora'nın Kutusu", desc: "Kutudan çıkan kötülükleri geri hapsetmek için hızlı ve keskin oyna.", targetScore: 55000, maxMoves: 21 },
-            18: { title: "Sirenlerin Şarkısı", desc: "Büyülü sese aldanmamak için mavi safirleri toplayıp zihnini koru.", targetScore: 58000, maxMoves: 21 },
-            19: { title: "Scylla ve Charybdis", desc: "İki canavar arasından gemini sağ salim geçirmek için orta sütunu temizle.", targetScore: 61000, maxMoves: 22 },
-            20: { title: "Poseidon'un Öfkesi (BOSS)", desc: "Denizler tanrısının fırtınalarını dindirmek için üçlü eşleştirmelerle okyanusu sakinleştir!", targetScore: 68000, maxMoves: 23 },
-            21: { title: "Apollon'un Liri", desc: "Altın telleri titreterek melodiyi tamamla ve güneşin doğmasını sağla.", targetScore: 64000, maxMoves: 22 },
-            22: { title: "Artemis'in Yayı", desc: "Ormanın derinliklerinde gümüş okları toplayarak avını yakala.", targetScore: 67000, maxMoves: 22 },
-            23: { title: "Ares'in Savaş Arabası", desc: "Savaş alanında kaos yaratmak için kırmızı yakutlarla zincirleme patlamalar yap.", targetScore: 70000, maxMoves: 22 },
-            24: { title: "Afrodit'in Güzelliği", desc: "Aşk tanrıçasını etkilemek için en parlak pembe elmasları bir araya getir.", targetScore: 73000, maxMoves: 22 },
-            25: { title: "Hermes'in Kanatlı Sandaletleri", desc: "Haberci tanrıya yetişmek için en az hamleyle en yüksek puanı topla.", targetScore: 76000, maxMoves: 22 },
-            26: { title: "Hephaistos'un Örsü", desc: "Ateş ve metali döverek yeni efsanevi silahlar yaratmak için taşları erit.", targetScore: 79000, maxMoves: 23 },
-            27: { title: "Demeter'in Bereketi", desc: "Kurak toprakları yeşertmek için zümrütleri toplayıp doğayı canlandır.", targetScore: 82000, maxMoves: 23 },
-            28: { title: "Dionysos'un Şöleni", desc: "Kutlamalara katılmak için mor ametistleri toplayıp neşeyi artır.", targetScore: 85000, maxMoves: 23 },
-            29: { title: "Athena'nın Zekası", desc: "Baykuşun bilgeliğiyle karmaşık bulmacaları stratejik hamlelerle çöz.", targetScore: 88000, maxMoves: 23 },
-            30: { title: "Zeus'un Yıldırımları (BOSS)", desc: "Tanrıların kralına karşı gücünü kanıtla, gök gürültüsü kombolarıyla tahtayı sars!", targetScore: 98000, maxMoves: 24 },
-            31: { title: "Orpheus'un Hüznü", desc: "Eurydice'yi geri getirmek için karanlık taşları müzik kombolarıyla aydınlat.", targetScore: 92000, maxMoves: 23 },
-            32: { title: "Argonautların Seferi", desc: "Altın Post'u bulmak için zorlu denizlerde mücevher haritasını tamamla.", targetScore: 95000, maxMoves: 23 },
-            33: { title: "Talos'un Bronz Zırhı", desc: "Devasa metal bekçinin zayıf noktasını bulmak için köşe taşlarını patlat.", targetScore: 98000, maxMoves: 23 },
-            34: { title: "Kharon'un Kayığı", desc: "Ölüler nehrini geçmek için altın sikkeleri topla ve kayıkçıya öde.", targetScore: 101000, maxMoves: 23 },
-            35: { title: "Midas'ın Dokunuşu", desc: "Her şeyi altına çeviren lanetten kurtulmak için altın taşları normale döndür.", targetScore: 104000, maxMoves: 24 },
-            36: { title: "Gorgon'un Bakışı", desc: "Taşlaşmış hücreleri kırmak için etraflarındaki mücevherleri arka arkaya patlat.", targetScore: 107000, maxMoves: 24 },
-            37: { title: "Eris'in Altın Elması", desc: "Kaosu önlemek için uyumsuz taşları hızla tahtadan temizle.", targetScore: 110000, maxMoves: 24 },
-            38: { title: "Hesperidlerin Bahçesi", desc: "Ölümsüzlük elmalarını koruyan ejderhayı atlatarak meyveleri topla.", targetScore: 113000, maxMoves: 24 },
-            39: { title: "Nemesis'in Terazisi", desc: "İlahi adaleti sağlamak için tahtanın sağ ve sol tarafındaki renkleri dengele.", targetScore: 116000, maxMoves: 24 },
-            40: { title: "Hades'in Dönüşü (BOSS)", desc: "Yeraltı tanrısı daha güçlü döndü! Tüm özel yeteneklerini kullanarak onu mağlup et!", targetScore: 126000, maxMoves: 25 },
-            41: { title: "Olimpos'un Etekleri", desc: "Zirveye yaklaşırken son engelleri aşmak için en uzun eşleştirme zincirlerini kur.", targetScore: 120000, maxMoves: 24 },
-            42: { title: "Kader Tanrıçaları (Moiralar)", desc: "Kader ipliklerini doğru örmek için renk sıralamasına dikkat ederek ilerle.", targetScore: 123000, maxMoves: 24 },
-            43: { title: "Uranüs'ün Yıldızları", desc: "Gökyüzünün ilk tanrısına ulaşmak için astral kristalleri topla.", targetScore: 126000, maxMoves: 24 },
-            44: { title: "Gaia'nın Kalbi", desc: "Toprak ananın enerjisini hissetmek için yeşil taşlarla büyük patlamalar yarat.", targetScore: 129000, maxMoves: 24 },
-            45: { title: "Kronos'un Zamanı", desc: "Zaman daralıyor! Kum saatleri dolmadan hedef puana ulaşmalısın.", targetScore: 132000, maxMoves: 24 },
-            46: { title: "Eros'un Okları", desc: "Farklı renkteki taşları birbiriyle eşleştirerek sevgi bağları kur.", targetScore: 135000, maxMoves: 24 },
-            47: { title: "Hyperion'un Işığı", desc: "Karanlık bölümleri aydınlatmak için güneş taşlarını patlat.", targetScore: 138000, maxMoves: 25 },
-            48: { title: "Nyx'in Gecesi", desc: "Gecenin karanlığında sadece parlayan mücevherleri bularak yolunu çiz.", targetScore: 141000, maxMoves: 25 },
-            49: { title: "Elysium Çayırları", desc: "Kahramanların cennetinde huzuru bulmak için son bulmacaları kolayca çöz.", targetScore: 144000, maxMoves: 25 },
-            50: { title: "Olimpos'un Zirvesi (GRAND BOSS)", desc: "Tüm tanrıların gücünü test et! Evrenin en güçlü kahramanı olmak için tahtayı paramparça et!", targetScore: 155000, maxMoves: 26 },
+            1: { title: "Herkül'ün Uyanışı", desc: "Olimpos'a ilk adım! Taşları kaydırarak 3 aynı taşı yan yana getir.", targetScore: 3500, maxMoves: 24, tip: "👉 Kutuları kaydırarak 3'lü eşleştirme yap!" },
+            2: { title: "Kiklop Mağarası", desc: "İlahi Zeus Şimşeğini kullan ve 4 taşı birleştirerek Yıldırım Kristali yarat!", targetScore: 4600, maxMoves: 24, tip: "⚡ Sağdaki Deneme Şimşeğini kullan & 4'lü eşleştir!" },
+            3: { title: "Minotor'un Labirenti", desc: "T veya L şeklinde 5 taşı eşleştirerek ardışık Kombo ve 3x3 Bomba patlat!", targetScore: 6200, maxMoves: 25, tip: "🔥 T-şeklinde 5 taş eşleştirerek Kombo & Bomba patlat!" },
+            4: { title: "Medusa'nın Gözyaşları", desc: "5 taşı düz birleştirerek tek rengi yok eden ZEUS KÜRESİ yarat!", targetScore: 8200, maxMoves: 25, tip: "🌈 Düz 5'li eşleştirerek Zeus Küresi yarat!" },
+            5: { title: "Pegasus'un Kanatları", desc: "Kahramanının ilahi gücünü serbest bırak ve Onboarding eğitimini tamamla!", targetScore: 10500, maxMoves: 26, tip: "🛡️ 'Yetenek Kullan' butonuna basarak kahraman gücünü patlat!" },
+            6: { title: "İkarus'un Düşüşü", desc: "Güneşe çok yaklaşmadan hedefine ulaşmaya çalış, hamlelerini dikkatli seç.", targetScore: 12200, maxMoves: 26 },
+            7: { title: "Nemea Aslanı", desc: "Yenilmez postu aşmak için büyük kombolar yaparak aslanı dize getir.", targetScore: 14000, maxMoves: 26 },
+            8: { title: "Lerna Ejderhası", desc: "Kesilen her başın yerine iki tane çıkmadan seri eşleştirmeler yap.", targetScore: 15800, maxMoves: 27 },
+            9: { title: "Erymanthos Yaban Domuzu", desc: "Öfkeli canavarı yormak için tahtadaki toprak elementlerini temizle.", targetScore: 17600, maxMoves: 27 },
+            10: { title: "Hades'in Kapıları (BOSS)", desc: "Yeraltı dünyasının lordunu geçmek için en büyük Zeus patlamalarını tetikle!", targetScore: 21000, maxMoves: 28 },
+            11: { title: "Styx Nehri", desc: "Kayıp ruhları karşıya geçirmek için nehrin akışını kontrol eden kristalleri bul.", targetScore: 20500, maxMoves: 27 },
+            12: { title: "Kerberos'un Üç Başı", desc: "Cehennem tazısını sakinleştirmek için üçlü kombolarla et parçaları topla.", targetScore: 22200, maxMoves: 28 },
+            13: { title: "Tartarus'un Derinlikleri", desc: "Karanlık hapishaneden kaçmak için zincirli taşların kilidini kır.", targetScore: 24000, maxMoves: 28 },
+            14: { title: "Titanların Ayaklanması", desc: "Kadim devlerin öfkesini dindirmek için element dengesini sağla.", targetScore: 25800, maxMoves: 28 },
+            15: { title: "Atlas'ın Yükü", desc: "Dünyanın ağırlığını hafifletmek için tahtanın altındaki kaya taşlarını yok et.", targetScore: 27800, maxMoves: 29 },
+            16: { title: "Prometheus'un Ateşi", desc: "İnsanlığa ateşi ulaştırmak için buzlu taşları erit.", targetScore: 29500, maxMoves: 29 },
+            17: { title: "Pandora'nın Kutusu", desc: "Kutudan çıkan kötülükleri geri hapsetmek için hızlı ve keskin oyna.", targetScore: 31500, maxMoves: 29 },
+            18: { title: "Sirenlerin Şarkısı", desc: "Büyülü sese aldanmamak için mavi safirleri toplayıp zihnini koru.", targetScore: 33500, maxMoves: 29 },
+            19: { title: "Scylla ve Charybdis", desc: "İki canavar arasından gemini sağ salim geçirmek için orta sütunu temizle.", targetScore: 35500, maxMoves: 30 },
+            20: { title: "Poseidon'un Öfkesi (BOSS)", desc: "Denizler tanrısının fırtınalarını dindirmek için üçlü eşleştirmelerle okyanusu sakinleştir!", targetScore: 41000, maxMoves: 31 },
+            21: { title: "Apollon'un Liri", desc: "Altın telleri titreterek melodiyi tamamla ve güneşin doğmasını sağla.", targetScore: 38500, maxMoves: 30 },
+            22: { title: "Artemis'in Yayı", desc: "Ormanın derinliklerinde gümüş okları toplayarak avını yakala.", targetScore: 40500, maxMoves: 30 },
+            23: { title: "Ares'in Savaş Arabası", desc: "Savaş alanında kaos yaratmak için kırmızı yakutlarla zincirleme patlamalar yap.", targetScore: 42500, maxMoves: 30 },
+            24: { title: "Afrodit'in Güzelliği", desc: "Aşk tanrıçasını etkilemek için en parlak pembe elmasları bir araya getir.", targetScore: 44500, maxMoves: 30 },
+            25: { title: "Hermes'in Kanatlı Sandaletleri", desc: "Haberci tanrıya yetişmek için en az hamleyle en yüksek puanı topla.", targetScore: 47000, maxMoves: 31 },
+            26: { title: "Hephaistos'un Örsü", desc: "Ateş ve metali döverek yeni efsanevi silahlar yaratmak için taşları erit.", targetScore: 49500, maxMoves: 31 },
+            27: { title: "Demeter'in Bereketi", desc: "Kurak toprakları yeşertmek için zümrütleri toplayıp doğayı canlandır.", targetScore: 52000, maxMoves: 31 },
+            28: { title: "Dionysos'un Şöleni", desc: "Kutlamalara katılmak için mor ametistleri toplayıp neşeyi artır.", targetScore: 54500, maxMoves: 31 },
+            29: { title: "Athena'nın Zekası", desc: "Baykuşun bilgeliğiyle karmaşık bulmacaları stratejik hamlelerle çöz.", targetScore: 57500, maxMoves: 32 },
+            30: { title: "Zeus'un Yıldırımları (BOSS)", desc: "Tanrıların kralına karşı gücünü kanıtla, gök gürültüsü kombolarıyla tahtayı sars!", targetScore: 66000, maxMoves: 33 },
+            31: { title: "Orpheus'un Hüznü", desc: "Eurydice'yi geri getirmek için karanlık taşları müzik kombolarıyla aydınlat.", targetScore: 61500, maxMoves: 31 },
+            32: { title: "Argonautların Seferi", desc: "Altın Post'u bulmak için zorlu denizlerde mücevher haritasını tamamla.", targetScore: 64500, maxMoves: 32 },
+            33: { title: "Talos'un Bronz Zırhı", desc: "Devasa metal bekçinin zayıf noktasını bulmak için köşe taşlarını patlat.", targetScore: 67500, maxMoves: 32 },
+            34: { title: "Kharon'un Kayığı", desc: "Ölüler nehrini geçmek için altın sikkeleri topla ve kayıkçıya öde.", targetScore: 70500, maxMoves: 32 },
+            35: { title: "Midas'ın Dokunuşu", desc: "Her şeyi altına çeviren lanetten kurtulmak için altın taşları normale döndür.", targetScore: 74000, maxMoves: 32 },
+            36: { title: "Gorgon'un Bakışı", desc: "Taşlaşmış hücreleri kırmak için etraflarındaki mücevherleri arka arkaya patlat.", targetScore: 77500, maxMoves: 33 },
+            37: { title: "Eris'in Altın Elması", desc: "Kaosu önlemek için uyumsuz taşları hızla tahtadan temizle.", targetScore: 81000, maxMoves: 33 },
+            38: { title: "Hesperidlerin Bahçesi", desc: "Ölümsüzlük elmalarını koruyan ejderhayı atlatarak meyveleri topla.", targetScore: 84500, maxMoves: 33 },
+            39: { title: "Nemesis'in Terazisi", desc: "İlahi adaleti sağlamak için tahtanın sağ ve sol tarafındaki renkleri dengele.", targetScore: 88500, maxMoves: 33 },
+            40: { title: "Hades'in Dönüşü (BOSS)", desc: "Yeraltı tanrısı daha güçlü döndü! Zırh ve tüm özel yeteneklerini kullanarak onu mağlup et!", targetScore: 102000, maxMoves: 34 },
+            41: { title: "Olimpos'un Etekleri", desc: "Zirveye yaklaşırken son engelleri aşmak için en uzun eşleştirme zincirlerini kur.", targetScore: 95000, maxMoves: 33 },
+            42: { title: "Kader Tanrıçaları (Moiralar)", desc: "Kader ipliklerini doğru örmek için renk sıralamasına dikkat ederek ilerle.", targetScore: 99000, maxMoves: 33 },
+            43: { title: "Uranüs'ün Yıldızları", desc: "Gökyüzünün ilk tanrısına ulaşmak için astral kristalleri topla.", targetScore: 103000, maxMoves: 34 },
+            44: { title: "Gaia'nın Kalbi", desc: "Toprak ananın enerjisini hissetmek için yeşil taşlarla büyük patlamalar yarat.", targetScore: 108000, maxMoves: 34 },
+            45: { title: "Kronos'un Zamanı", desc: "Zaman daralıyor! Zırh ve güçlendirmelerini kullanarak hedef puana ulaş!", targetScore: 114000, maxMoves: 34 },
+            46: { title: "Eros'un Okları", desc: "Farklı renkteki taşları birbiriyle eşleştirerek sevgi bağları kur.", targetScore: 119000, maxMoves: 34 },
+            47: { title: "Hyperion'un Işığı", desc: "Karanlık bölümleri aydınlatmak için güneş taşlarını patlat.", targetScore: 124000, maxMoves: 35 },
+            48: { title: "Nyx'in Gecesi", desc: "Gecenin karanlığında sadece parlayan mücevherleri bularak yolunu çiz.", targetScore: 130000, maxMoves: 35 },
+            49: { title: "Elysium Çayırları", desc: "Kahramanların cennetinde zırh ve aksesuarlarınla son savaşa hazırlan!", targetScore: 136000, maxMoves: 35 },
+            50: { title: "Olimpos'un Zirvesi (GRAND BOSS)", desc: "Tüm tanrıların gücünü test et! Zırh, kahraman gücü ve özel patlamalar olmadan geçilemez!", targetScore: 158000, maxMoves: 36 },
         };
         window.LEVEL_DATA = LEVEL_DATA;
 
@@ -12606,12 +12722,23 @@
                 }
             }
         });
-        window.addEventListener('orientationchange', function() {
-            setTimeout(function() {
+        window.onAndroidOrientationChanged = function(isLandscape) {
+            try {
+                document.body.classList.toggle('android-landscape', !!isLandscape);
+                document.body.classList.toggle('android-portrait', !isLandscape);
+                if (typeof cachedGridMetrics !== 'undefined') cachedGridMetrics = null;
                 if (typeof currentActiveScreen !== 'undefined' && currentActiveScreen === 'screen-worldmap') {
                     if (typeof renderWorldMapZone === 'function' && typeof currentViewingZone !== 'undefined') {
                         renderWorldMapZone(currentViewingZone);
                     }
+                }
+            } catch (e) {}
+        };
+        window.addEventListener('orientationchange', function() {
+            setTimeout(function() {
+                const isLand = window.innerWidth > window.innerHeight;
+                if (typeof window.onAndroidOrientationChanged === 'function') {
+                    window.onAndroidOrientationChanged(isLand);
                 }
             }, 120);
         });
@@ -14225,6 +14352,8 @@
 
             levelJokersDropped = 0;
             levelDiamondsDropped = 0;
+            levelAdMovesUsedCount = 0;
+            levelArmorActive = false;
 
             isLevelEnding = false;
             isSwapping = false;
@@ -14258,6 +14387,51 @@
                     showToast("Yetersiz Altın: Hazır bomba takviyesi uygulanamadı.", "info");
                 }
                 preLevelBoosters.bomb = false;
+            }
+            if (preLevelBoosters.armor) {
+                if ((gameState.gold || 0) >= 220) {
+                    gameState.gold -= 220;
+                    levelArmorActive = true;
+                    showToast("🛡️ Olimpos Zırhı & Aksesuarı Kuşanıldı! +%25 Skor & Açılış Şimşeği! (-220 Altın)", "success");
+                    const badgeHud = document.getElementById('gameplay-level-badge-card');
+                    if (badgeHud) badgeHud.classList.add('armor-active-hud-glow');
+                    setTimeout(() => {
+                        if (typeof spawnSkyLightningBolt === 'function') {
+                            spawnSkyLightningBolt(2, 2, '#ffe885');
+                            spawnSkyLightningBolt(5, 5, '#38bdf8');
+                        }
+                    }, 450);
+                } else {
+                    showToast("Yetersiz Altın: Olimpos Zırhı kuşanılmadı.", "info");
+                }
+                preLevelBoosters.armor = false;
+            } else {
+                const badgeHud = document.getElementById('gameplay-level-badge-card');
+                if (badgeHud) badgeHud.classList.remove('armor-active-hud-glow');
+            }
+
+            // Tanıtım Amaçlı Başlangıç Özellik Gösterimi (Bölüm 1-5: Geçmek için değil, özellikleri belirgin tanıtmak için!)
+            if (lvl >= 2 && lvl <= 5) {
+                setTimeout(() => {
+                    const pBar = document.querySelector('#screen-gameplay .powerups-bar');
+                    if (pBar) {
+                        pBar.classList.add('armor-active-hud-glow');
+                        setTimeout(() => pBar.classList.remove('armor-active-hud-glow'), 3200);
+                    }
+                    const introMsgs = {
+                        2: "⚡ TANITIM: Alttaki ZEUS ŞİMŞEĞİ ikonuna basarak gökyüzünden yıldırım indirebilirsin!",
+                        3: "💣 TANITIM: 4 veya L/T şeklinde eşleştirerek geniş patlayan MİTOLOJİK BOMBA üret!",
+                        4: "🌈 TANITIM: 5 taşı düz birleştirerek tüm tahtayı sarsan ZEUS KÜRESİ yarat!",
+                        5: "🛡️ TANITIM: Kahraman gücünü ve Olimpos Zırhı takviyelerini dene!"
+                    };
+                    if (introMsgs[lvl]) showToast(introMsgs[lvl], "info");
+                }, 700);
+            }
+            // Zafer Serisi Ödülü (Olimpos Alevi: 2+ seri kazanan oyuncuya başlangıç bombası!)
+            const activeWinStreak = (gameState && gameState.winStreak) ? gameState.winStreak : 0;
+            if (activeWinStreak >= 2 && lvl >= 3) {
+                applyPreGameBomb = true;
+                showToast(`🔥 ${activeWinStreak}x Olimpos Alevi: Tahtaya Ücretsiz Hazır Bomba Yerleştirildi!`, "success");
             }
             saveGame();
             syncAllHUDs();
@@ -15045,12 +15219,36 @@
             return { role: 'tactical_ramp', sawtoothMod: 1.03, label: '⚔️ Taktiksel Tırmanış' };
         }
 
+        // Silent Pacing Assistant (Invisible to player — ensures smooth 2-3 min adventure & prevents dead-board frustration)
+        function getSilentPacingAssistantMultiplier(lvl, curScore, targetScore, movesLeft, maxMoves) {
+            if (!targetScore || targetScore <= 0 || !maxMoves || maxMoves <= 0) return 1.0;
+            const progressRatio = curScore / targetScore;
+            const movesUsedRatio = Math.max(0, Math.min(1, (maxMoves - movesLeft) / maxMoves));
+            // Late/Boss levels (38-50): Keep strict challenge when player has no armor equipped
+            if (lvl >= 38 && !(typeof levelArmorActive !== 'undefined' && levelArmorActive)) {
+                return 1.0;
+            }
+            // If player is falling moderately behind mid-game despite active combos, gently assist (+8% to +14%)
+            if (movesUsedRatio >= 0.45 && progressRatio < movesUsedRatio - 0.18 && progressRatio > 0.12) {
+                return 1.12;
+            }
+            // If player is blazing far ahead too early (would finish in < 45 seconds), gently temper to preserve 2-3 min pacing
+            if (movesUsedRatio < 0.25 && progressRatio > 0.65 && lvl >= 8) {
+                return 0.92;
+            }
+            return 1.0;
+        }
+
         function getStageMathematicalGemValue(lvl) {
             lvl = Math.max(1, Math.min(50, Number(lvl || (typeof gameState !== 'undefined' && gameState ? gameState.currentPlayingLevel : 1) || 1)));
-            if (lvl <= 5) return 45;
+            // Smooth, simulation-verified gem value curve:
+            // Levels 8-35: Winnable with 5-15 moves remaining on skilled combo play (2-3 min pacing).
+            // Levels 38-50 & Late Bosses: Mathematically tightened so Olimpos Armor / Hero Powers / Boosters are essential!
+            if (lvl <= 5) return 52 + (lvl - 1) * 6;
             const pacing = getStagePacingRole(lvl);
-            const rawBase = 45 + (lvl - 5) * 2.65;
-            return Math.max(45, Math.round(rawBase * pacing.sawtoothMod));
+            const rawBase = 78 + (lvl - 5) * 7.2;
+            const lateTightening = (lvl >= 38) ? 0.94 : 1.0;
+            return Math.max(52, Math.round(rawBase * pacing.sawtoothMod * lateTightening));
         }
 
         function triggerDualSpecialCombo(r1, c1, r2, c2, s1, s2) {
@@ -16014,8 +16212,10 @@
                         spawnMythicQuake(curr.r, curr.c);
                         spawnMythicFlame(curr.r, curr.c);
                         spawnMythicShockwaveRing(curr.r, curr.c, '#ff4500');
-                        for (let dr = -1; dr <= 1; dr++) {
-                            for (let dc = -1; dc <= 1; dc++) {
+                        spawnElementalImpactVfx('fire', curr.r, curr.c);
+                        const bombRadius = (comboMultiplier >= 2) ? 2 : 1; // Kombo anında 5x5 geniş patlama!
+                        for (let dr = -bombRadius; dr <= bombRadius; dr++) {
+                            for (let dc = -bombRadius; dc <= bombRadius; dc++) {
                                 const nr = curr.r + dr;
                                 const nc = curr.c + dc;
                                 if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
@@ -16159,12 +16359,36 @@
                     if (cells[idx]) cells[idx].classList.remove('exploding');
                 });
 
-                // Scoring with Balanced Multiplier, Stage Sawtooth Scaling & Anti-Inflation Feedback
+                // Scoring with Juicy Combo Multiplier, Special-Box Bonus & Olimpos Armor Synergy
                 const curStageLvl = (gameState && gameState.currentPlayingLevel) || 1;
                 const stageGemVal = getStageMathematicalGemValue(curStageLvl);
                 const baseEarned = finalPopArray.length * stageGemVal;
-                const dampedMultiplier = comboMultiplier <= 1 ? 1 : Math.min(2.4, 1 + (comboMultiplier - 1) * 0.35);
-                let earned = Math.round(baseEarned * dampedMultiplier);
+                const dampedMultiplier = comboMultiplier <= 1 ? 1 : Math.min(4.2, 1 + (comboMultiplier - 1) * 0.55);
+                const hadSpecialBurst = triggeredSfxLaser || triggeredSfxBomb || finalPopArray.length >= 8;
+                let earned = Math.round(baseEarned * dampedMultiplier * (hadSpecialBurst ? 1.38 : 1.0));
+
+                // Olimpos Zırhı & Aksesuar Bonusu (Kalıcı Seviye 1-5: +%25 .. +%45 Skor)
+                if (typeof levelArmorActive !== 'undefined' && levelArmorActive) {
+                    const armorMult = (typeof getPermanentArmorBonusMultiplier === 'function') ? getPermanentArmorBonusMultiplier() : 1.25;
+                    earned = Math.round(earned * armorMult);
+                }
+
+                // Sessiz Tempo Asistanı (Kullanıcı hissetmeden 2-3 dk akıcı dengeyi korur)
+                const stageMaxMoves = (LEVEL_DATA[curStageLvl] && LEVEL_DATA[curStageLvl].maxMoves) || 26;
+                const silentMod = getSilentPacingAssistantMultiplier(curStageLvl, gameScore, gameTarget, gameMoves, stageMaxMoves);
+                if (silentMod !== 1.0) {
+                    earned = Math.round(earned * silentMod);
+                }
+
+                // Zincirleme Kombo Kıvılcımı (Combo >= 2 veya özel patlamada görsel şölen)
+                if (comboMultiplier >= 2 && finalPopArray.length > 0 && typeof spawnSkyLightningBolt === 'function') {
+                    const sparkPos = finalPopArray[Math.floor(Math.random() * finalPopArray.length)];
+                    spawnSkyLightningBolt(sparkPos.r, sparkPos.c, '#ffe885');
+                }
+                // Boss Savaşında Enerji Mermisi (10, 20, 30, 40, 50. Bölümler)
+                if (curStageLvl % 10 === 0 && typeof spawnBossDamageBolt === 'function') {
+                    spawnBossDamageBolt();
+                }
 
                 const matchHero = (gameState && gameState.selectedHero && HEROES[gameState.selectedHero]) ? gameState.selectedHero : 'arkenya';
                 // 1. ARKENYA PASİFİ: +%10 Puan Bonusu
@@ -16395,6 +16619,7 @@
         var activeScreenShakeAnim = null;
         var lastScreenShakeTime = 0;
         function triggerScreenShake(type = 'normal') {
+            if (typeof gameState !== 'undefined' && gameState && gameState.reduceMotion) return;
             const now = Date.now();
             if (now - lastScreenShakeTime < 220) return; // Throttle to prevent GPU animation stacking
             lastScreenShakeTime = now;
@@ -16419,7 +16644,7 @@
                     try { activeScreenShakeAnim.cancel(); } catch(e) {}
                 }
                 activeScreenShakeAnim = target.animate(keyframes, {
-                    duration: isHeavy ? 200 : 150,
+                    duration: isHeavy ? 210 : 150,
                     easing: 'cubic-bezier(0.36, 0.07, 0.19, 0.97)'
                 });
             } else {
@@ -16428,6 +16653,34 @@
                 setTimeout(() => {
                     if (target) target.classList.remove('shake-animation');
                 }, 200);
+            }
+
+            // Proportional Micro-Tremor on Top HUD & Bottom Powerup Buttons (Tactile Cohesive Feel)
+            const tremorTargets = document.querySelectorAll('#screen-gameplay .game-top-bar, #screen-gameplay #gameplay-level-badge-card, #screen-gameplay .powerups-bar, #screen-gameplay .hero-ability-bar');
+            const hudFrames = isHeavy ? [
+                { transform: 'translate3d(0, 0, 0)' },
+                { transform: 'translate3d(-1.8px, 1.2px, 0)' },
+                { transform: 'translate3d(1.8px, -1.2px, 0)' },
+                { transform: 'translate3d(-0.8px, 0.6px, 0)' },
+                { transform: 'translate3d(0, 0, 0)' }
+            ] : [
+                { transform: 'translate3d(0, 0, 0)' },
+                { transform: 'translate3d(-0.9px, 0.6px, 0)' },
+                { transform: 'translate3d(0.9px, -0.6px, 0)' },
+                { transform: 'translate3d(0, 0, 0)' }
+            ];
+            tremorTargets.forEach(el => {
+                if (el && typeof el.animate === 'function') {
+                    try {
+                        el.animate(hudFrames, { duration: isHeavy ? 180 : 120, easing: 'ease-out' });
+                    } catch(e) {}
+                }
+            });
+
+            // Tactile Hitstop Micro-Flash on Heavy/Quake Impacts (50ms physical weight)
+            if (isHeavy) {
+                target.style.filter = 'brightness(1.18) contrast(1.06)';
+                setTimeout(() => { if (target) target.style.filter = ''; }, 55);
             }
         }
 
@@ -16836,6 +17089,137 @@
             usePowerup(godType);
         }
 
+        function spawnSkyLightningBolt(targetR, targetC, strokeColor = '#38bdf8') {
+            try {
+                const gridEl = document.getElementById('game-grid');
+                if (!gridEl) return;
+                const cellW = (gridEl.clientWidth || 320) / 8;
+                const cellH = (gridEl.clientHeight || 320) / 8;
+                const tx = Math.round((targetC + 0.5) * cellW);
+                const ty = Math.round((targetR + 0.5) * cellH);
+                const svgNS = 'http://www.w3.org/2000/svg';
+                const svg = document.createElementNS(svgNS, 'svg');
+                svg.setAttribute('class', 'sky-lightning-bolt-svg');
+                svg.style.left = Math.max(0, tx - 28) + 'px';
+                svg.style.width = '56px';
+                svg.style.height = Math.max(40, ty + 16) + 'px';
+                svg.setAttribute('viewBox', `0 0 56 ${Math.max(40, ty + 16)}`);
+
+                const steps = 6;
+                let pts = '28,0 ';
+                for (let s = 1; s < steps; s++) {
+                    const py = Math.round((ty / steps) * s);
+                    const px = 28 + ((s % 2 === 0 ? -1 : 1) * (8 + Math.floor(Math.random() * 10)));
+                    pts += `${px},${py} `;
+                }
+                pts += `28,${ty}`;
+
+                const glowPoly = document.createElementNS(svgNS, 'polyline');
+                glowPoly.setAttribute('points', pts);
+                glowPoly.setAttribute('fill', 'none');
+                glowPoly.setAttribute('stroke', strokeColor);
+                glowPoly.setAttribute('stroke-width', '7');
+                glowPoly.setAttribute('stroke-linecap', 'round');
+                glowPoly.setAttribute('stroke-linejoin', 'round');
+                glowPoly.setAttribute('opacity', '0.55');
+
+                const corePoly = document.createElementNS(svgNS, 'polyline');
+                corePoly.setAttribute('points', pts);
+                corePoly.setAttribute('fill', 'none');
+                corePoly.setAttribute('stroke', '#ffffff');
+                corePoly.setAttribute('stroke-width', '2.8');
+                corePoly.setAttribute('stroke-linecap', 'round');
+                corePoly.setAttribute('stroke-linejoin', 'round');
+
+                svg.appendChild(glowPoly);
+                svg.appendChild(corePoly);
+                gridEl.appendChild(svg);
+                spawnElementalImpactVfx('lightning', targetR, targetC);
+                setTimeout(() => { if (svg.parentNode) svg.parentNode.removeChild(svg); }, 460);
+            } catch (e) {}
+        }
+
+        function spawnElementalImpactVfx(element, targetR, targetC) {
+            try {
+                const gridEl = document.getElementById('game-grid');
+                if (!gridEl) return;
+                const cellW = (gridEl.clientWidth || 320) / 8;
+                const cellH = (gridEl.clientHeight || 320) / 8;
+                const cx = Math.round((targetC + 0.5) * cellW);
+                const cy = Math.round((targetR + 0.5) * cellH);
+                const burst = document.createElement('div');
+                burst.className = 'elemental-impact-burst';
+                burst.style.left = cx + 'px';
+                burst.style.top = cy + 'px';
+                burst.style.width = Math.round(cellW * 1.45) + 'px';
+                burst.style.height = Math.round(cellH * 1.45) + 'px';
+                const palettes = {
+                    lightning: 'radial-gradient(circle, #ffffff 0%, #38bdf8 45%, rgba(56,189,248,0) 75%)',
+                    fire: 'radial-gradient(circle, #fef08a 0%, #f97316 48%, rgba(239,68,68,0) 78%)',
+                    aegis: 'radial-gradient(circle, #ffffff 0%, #f5c542 48%, rgba(245,197,66,0) 78%)',
+                    water: 'radial-gradient(circle, #e0f2fe 0%, #0ea5e9 48%, rgba(14,165,233,0) 78%)',
+                    wind: 'radial-gradient(circle, #ecfeff 0%, #2dd4bf 48%, rgba(45,212,191,0) 78%)'
+                };
+                burst.style.background = palettes[element] || palettes.lightning;
+                gridEl.appendChild(burst);
+                setTimeout(() => { if (burst.parentNode) burst.parentNode.removeChild(burst); }, 500);
+            } catch (e) {}
+        }
+
+        function spawnBossDamageBolt() {
+            try {
+                if (typeof gameState !== 'undefined' && gameState && gameState.reduceMotion) return;
+                const gridEl = document.getElementById('game-grid');
+                const bossTarget = document.getElementById('boss-battle-hud') || document.getElementById('gameplay-level-badge-card');
+                if (!gridEl || !bossTarget) return;
+                const gRect = gridEl.getBoundingClientRect();
+                const bRect = bossTarget.getBoundingClientRect();
+                const bolt = document.createElement('div');
+                bolt.className = 'boss-damage-bolt';
+                const startX = gRect.left + gRect.width * (0.25 + Math.random() * 0.5);
+                const startY = gRect.top + gRect.height * 0.5;
+                bolt.style.left = startX + 'px';
+                bolt.style.top = startY + 'px';
+                document.body.appendChild(bolt);
+                const dx = (bRect.left + bRect.width / 2) - startX;
+                const dy = (bRect.top + bRect.height / 2) - startY;
+                requestAnimationFrame(() => {
+                    bolt.style.transform = `translate3d(${Math.round(dx)}px, ${Math.round(dy)}px, 0) scale(1.35)`;
+                    bolt.style.opacity = '0.2';
+                });
+                setTimeout(() => {
+                    if (bolt.parentNode) bolt.parentNode.removeChild(bolt);
+                    bossTarget.classList.add('armor-active-hud-glow');
+                    setTimeout(() => bossTarget.classList.remove('armor-active-hud-glow'), 240);
+                }, 380);
+            } catch (e) {}
+        }
+
+        function getPermanentArmorBonusMultiplier() {
+            const lv = Math.max(1, Math.min(5, (typeof gameState !== 'undefined' && gameState && gameState.armorLevel) ? gameState.armorLevel : 1));
+            return 1.20 + (lv * 0.05); // Lv.1: +25%, Lv.2: +30%, Lv.3: +35%, Lv.4: +40%, Lv.5: +45%
+        }
+
+        function upgradePermanentArmor() {
+            if (!gameState) return;
+            const curLv = Math.max(1, Math.min(5, gameState.armorLevel || 1));
+            if (curLv >= 5) {
+                showToast("🛡️ Olimpos Zırhı maksimum seviyede (Lv.5 • +%45 Skor)!", "info");
+                return;
+            }
+            const cost = curLv * 400;
+            if ((gameState.gold || 0) < cost) {
+                showToast(`Yetersiz Altın! Zırhı Lv.${curLv + 1} yapmak için ${cost} Altın gerekiyor.`, "error");
+                return;
+            }
+            gameState.gold -= cost;
+            gameState.armorLevel = curLv + 1;
+            saveGame();
+            syncAllHUDs();
+            const pct = Math.round((getPermanentArmorBonusMultiplier() - 1) * 100);
+            showToast(`⚒️ Hephaistos Örsü: Olimpos Zırhı Lv.${gameState.armorLevel} (+%${pct} Skor) oldu!`, "success");
+        }
+
         function usePowerup(godType) {
             if (isLevelEnding) return;
 
@@ -16891,9 +17275,15 @@
                         }
                     }
                     validCells.sort(() => Math.random() - 0.5);
-                    const targets = validCells.slice(0, 5);
-                    targets.forEach(t => {
+                    const targets = validCells.slice(0, 6);
+                    const gridElZeus = document.getElementById('game-grid');
+                    if (gridElZeus) {
+                        gridElZeus.classList.add('grid-lightning-flash');
+                        setTimeout(() => gridElZeus.classList.remove('grid-lightning-flash'), 350);
+                    }
+                    targets.forEach((t, idxT) => {
                         const idx = t.r * 8 + t.c;
+                        setTimeout(() => spawnSkyLightningBolt(t.r, t.c, '#38bdf8'), idxT * 35);
                         if (cells[idx]) {
                             cells[idx].classList.add('exploding');
                             spawnGemParticles(cells[idx], gridData[t.r][t.c]);
@@ -16902,28 +17292,45 @@
                         gridData[t.r][t.c] = null;
                         if (specialGrid[t.r]) specialGrid[t.r][t.c] = null;
                     });
-                    const zeusUnitVal = Math.max(50, Math.round(getStageMathematicalGemValue(gameState ? gameState.currentPlayingLevel : 1) * 1.15));
+                    const zeusUnitVal = Math.max(70, Math.round(getStageMathematicalGemValue(gameState ? gameState.currentPlayingLevel : 1) * 1.45));
                     gameScore += (targets.length * zeusUnitVal);
                     const scoreEl = document.getElementById('game-score');
                     if (scoreEl) scoreEl.textContent = gameScore.toLocaleString();
                     updateStarProgressBar();
-                    setTimeout(() => { applyGravityAndRefill(1); }, 220);
+                    setTimeout(() => { applyGravityAndRefill(2); }, 280);
                 } else if (godType === 'hermes') {
-                    spawnFloatingCombo("🌪️ HERMES KASIRGASI! 🌪️");
+                    spawnFloatingCombo("🌪️ HERMES KASIRGASI & BOMBA! 🌪️");
                     triggerScreenShake();
                     triggerHaptic('medium');
                     if (typeof sfxMatchCascade === 'function') sfxMatchCascade(3);
+                    spawnElementalImpactVfx('wind', 3, 3);
+                    spawnElementalImpactVfx('wind', 4, 4);
                     shuffleGrid();
+                    if (specialGrid[3]) specialGrid[3][3] = 'bomb';
                     renderGrid();
-                    // Hermes shuffle provides organic cascading match score
                     document.getElementById('game-score').innerText = gameScore.toLocaleString();
                 } else if (godType === 'athena') {
                     gameMoves += 5;
                     document.getElementById('game-moves').innerText = gameMoves;
-                    spawnFloatingCombo("🛡️ ATHENA LÜTFU! +5 HAMLE 🛡️");
-                    triggerScreenShake();
-                    triggerHaptic('light');
+                    spawnFloatingCombo("🛡️ ATHENA AEGIS! +5 HAMLE & KALKAN PATLAMASI 🛡️");
+                    triggerScreenShake('medium');
+                    triggerHaptic('medium');
                     if (typeof sfxLaser === 'function') sfxLaser();
+                    const aCells = document.getElementById('game-grid').children;
+                    const aTargets = [{r:2,c:2},{r:2,c:5},{r:5,c:2},{r:5,c:5}];
+                    aTargets.forEach(t => {
+                        spawnElementalImpactVfx('aegis', t.r, t.c);
+                        const idx = t.r * 8 + t.c;
+                        if (aCells[idx]) aCells[idx].classList.add('exploding');
+                        gridData[t.r][t.c] = null;
+                        if (specialGrid[t.r]) specialGrid[t.r][t.c] = null;
+                    });
+                    const athenaBonus = Math.round(getStageMathematicalGemValue(gameState ? gameState.currentPlayingLevel : 1) * 6);
+                    gameScore += athenaBonus;
+                    const scoreElAthena = document.getElementById('game-score');
+                    if (scoreElAthena) scoreElAthena.textContent = gameScore.toLocaleString();
+                    updateStarProgressBar();
+                    setTimeout(() => { applyGravityAndRefill(1); }, 240);
                 } else if (godType === 'ares') {
                     isSwapping = true;
                     isCascading = true;
@@ -17330,8 +17737,14 @@
                     }
                     validCells.sort(() => Math.random() - 0.5);
                     const targets = validCells.slice(0, 11);
-                    targets.forEach(t => {
+                    const gridElZeusAbility = document.getElementById('game-grid');
+                    if (gridElZeusAbility) {
+                        gridElZeusAbility.classList.add('grid-lightning-flash');
+                        setTimeout(() => gridElZeusAbility.classList.remove('grid-lightning-flash'), 400);
+                    }
+                    targets.forEach((t, idxZ) => {
                         blocksDestroyed++;
+                        setTimeout(() => spawnSkyLightningBolt(t.r, t.c, '#ffe885'), idxZ * 30);
                         const idx = t.r * 8 + t.c;
                         if (cells[idx]) cells[idx].classList.add('exploding');
                         gridData[t.r][t.c] = null;
@@ -17506,18 +17919,37 @@
         // ==========================================
         // SAVE-ME & CLUTCH RECOVERY HANDLERS
         // ==========================================
+        var levelAdMovesUsedCount = 0;
+        const MAX_LEVEL_AD_VIDEOS = 2; // Her bölümde en fazla 2 video = toplam en fazla +10 hamle
+
         function prepareSaveMeModal(isNearMiss) {
             playEpicCallout('save_me');
             const today = new Date().toISOString().slice(0, 10);
             const hasFreeZeus = gameState.dailyFreeSaveMeDate !== today;
 
             const btnFree = document.getElementById('btn-save-me-free');
+            const btnAd = document.getElementById('btn-save-me-ad');
             const btnGold = document.getElementById('btn-save-me-gold');
             const btnGems = document.getElementById('btn-save-me-gems');
             const msgEl = document.getElementById('save-me-status-msg');
 
             if (btnFree) {
                 btnFree.style.display = hasFreeZeus ? 'block' : 'none';
+            }
+
+            const remainingAdVideos = Math.max(0, MAX_LEVEL_AD_VIDEOS - (levelAdMovesUsedCount || 0));
+            if (btnAd) {
+                if (remainingAdVideos > 0) {
+                    btnAd.disabled = false;
+                    btnAd.style.opacity = '1';
+                    btnAd.style.cursor = 'pointer';
+                    btnAd.innerHTML = `<span>🎬</span><span>VİDEO İZLE (+5 HAMLE) • Kalan: ${remainingAdVideos}/${MAX_LEVEL_AD_VIDEOS}</span>`;
+                } else {
+                    btnAd.disabled = true;
+                    btnAd.style.opacity = '0.45';
+                    btnAd.style.cursor = 'not-allowed';
+                    btnAd.innerHTML = `<span>🚫</span><span>VİDEO HAKKI DOLDU (MAKS ${MAX_LEVEL_AD_VIDEOS}/${MAX_LEVEL_AD_VIDEOS} • +10 HAMLE)</span>`;
+                }
             }
 
             const pct = Math.round((gameScore / gameTarget) * 100);
@@ -20202,12 +20634,14 @@
         };
 
         function watchAdForExtraMoves() {
+            if ((levelAdMovesUsedCount || 0) >= MAX_LEVEL_AD_VIDEOS) {
+                showToast("🚫 Bu bölüm için maksimum video hakkına (2/2 • +10 Hamle) ulaşıldı!", "info");
+                return;
+            }
             window.AdGuard.showRewardedAd("EKSTRA +5 HAMLE KAZAN", () => {
-                closeModal('modal-save-me');
-                gameMoves += 5;
-                isLevelEnding = false;
-                updateMovesDisplay();
-                spawnFloatingCombo("⚡ +5 REKLAM HAMLESİ ALINDI! ⚡");
+                levelAdMovesUsedCount = (levelAdMovesUsedCount || 0) + 1;
+                const rem = Math.max(0, MAX_LEVEL_AD_VIDEOS - levelAdMovesUsedCount);
+                executeClutchRecovery(5, `⚡ +5 VİDEO HAMLESİ! (Kalan Hak: ${rem}/${MAX_LEVEL_AD_VIDEOS}) ⚡`);
                 saveActiveMatchSession();
             }, 'extra_move');
         }

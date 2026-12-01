@@ -1,6 +1,7 @@
 package com.mythic.jewels;
 
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
@@ -223,6 +224,26 @@ public class MainActivity extends BridgeActivity {
                 appUpdateManager.unregisterListener(installStateUpdatedListener);
             } catch (Exception ignored) {}
         }
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        applyImmersiveSticky();
+        final boolean isLandscape = (newConfig.orientation == Configuration.ORIENTATION_LANDSCAPE);
+        try {
+            WebView webView = getBridge().getWebView();
+            if (webView != null) {
+                webView.postDelayed(() -> {
+                    webView.evaluateJavascript(
+                        "if (typeof window.onAndroidOrientationChanged === 'function') { " +
+                        "  window.onAndroidOrientationChanged(" + isLandscape + "); " +
+                        "}",
+                        null
+                    );
+                }, 120);
+            }
+        } catch (Exception ignored) {}
     }
 
     @Override
