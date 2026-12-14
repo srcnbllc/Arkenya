@@ -443,8 +443,8 @@
             animation: lightningGlow 2s infinite alternate;
         }
         @keyframes lightningGlow {
-            0% { filter: drop-shadow(0 0 2px #ffe885); }
-            100% { filter: drop-shadow(0 0 6px #00d2ff); }
+            0% { transform: scale(0.98); opacity: 0.88; }
+            100% { transform: scale(1.03); opacity: 1; }
         }
         .energy-numeric-count {
             font-size: 12px;
@@ -719,11 +719,15 @@
             font-weight: 800;
             letter-spacing: 0.5px;
             cursor: pointer;
-            padding: 4px 10px;
+            padding: 5px 12px;
+            width: auto;
+            min-width: 78px;
+            white-space: nowrap;
+            box-sizing: border-box;
             border-radius: 12px;
             transition: all 0.2s ease-in-out;
             flex: 1;
-            max-width: 76px;
+            max-width: 120px;
         }
 
         .nav-item.active {
@@ -2343,17 +2347,19 @@
 
         /* SCREEN 5: GAMEPLAY WITH CANDY CRUSH & ZEUS EXPLOSIONS */
         #screen-gameplay {
-            background: linear-gradient(180deg, rgba(6, 10, 20, 0.70) 0%, rgba(8, 12, 24, 0.38) 30%, rgba(6, 10, 20, 0.52) 65%, rgba(4, 6, 14, 0.88) 100%), url('Assets/Art/hero_arkenya.jpg') center bottom/cover no-repeat;
+            background: linear-gradient(180deg, rgba(6, 10, 20, 0.70) 0%, rgba(8, 12, 24, 0.38) 30%, rgba(6, 10, 20, 0.52) 65%, rgba(4, 6, 14, 0.88) 100%), url('Assets/Art/hero_arkenya.jpg') center center/cover no-repeat;
             background-size: cover;
-            background-position: center bottom;
+            background-position: center center;
             background-repeat: no-repeat;
-            justify-content: space-between;
-            padding-top: 10px;
-            padding-bottom: 10px;
+            justify-content: flex-start;
+            gap: clamp(4px, 1dvh, 10px);
+            padding-top: max(env(safe-area-inset-top, 0px), 6px);
+            padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+            box-sizing: border-box;
         }
 
         .gameplay-hud {
-            padding-top: 30px;
+            padding-top: 4px;
             padding-left: 10px;
             padding-right: 10px;
             display: flex;
@@ -2361,9 +2367,14 @@
             align-items: center;
             gap: 8px;
             width: 100%;
-            max-width: 440px;
+            max-width: 520px;
             margin: 0 auto;
             box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
+        #game-grid {
+            contain: layout style paint;
         }
 
         .stat-box-game {
@@ -3773,8 +3784,8 @@
         }
 
         @keyframes runeSigilPulse {
-            0% { transform: scale(0.9); opacity: 0.7; filter: drop-shadow(0 0 2px #ffd700); }
-            100% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 7px #fff); }
+            0% { transform: scale(0.92); opacity: 0.78; }
+            100% { transform: scale(1.08); opacity: 1; }
         }
 
         .altar-title-txt {
@@ -4464,8 +4475,8 @@
         }
 
         @keyframes chestGlowPulse {
-            0% { transform: scale(0.96); filter: drop-shadow(0 0 5px rgba(0,210,255,0.5)); }
-            100% { transform: scale(1.04); filter: drop-shadow(0 0 12px rgba(255,215,0,0.8)); }
+            0% { transform: scale(0.96); opacity: 0.86; }
+            100% { transform: scale(1.04); opacity: 1; }
         }
 
         .treasures-label-wrap {
@@ -5310,14 +5321,30 @@
 
             /* Store Landscape */
             #screen-store {
-                overflow-y: auto !important;
-                -webkit-overflow-scrolling: touch !important;
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: 0 !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                height: 100dvh !important;
+                overflow: hidden !important;
+                box-sizing: border-box !important;
             }
 
             #screen-store-scroll {
-                max-width: 880px !important;
-                margin: 0 auto !important;
-                padding: 10px 16px 40px 16px !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 12px 14px calc(env(safe-area-inset-bottom, 0px) + 84px) 14px !important;
+                box-sizing: border-box !important;
+                overflow-x: hidden !important;
+                scrollbar-width: none !important;
+            }
+            #screen-store-scroll::-webkit-scrollbar {
+                display: none !important;
+                width: 0 !important;
             }
 
             /* ALL 22 MODALS IN LANDSCAPE */
@@ -6722,27 +6749,27 @@
                         <span>ARKENYA</span>
                     </div>
                     <div class="hero-tab-btn" id="tab-asterion" onclick="viewHeroTab('asterion')">
-                        <div class="tab-avatar-mini" style="background-image: url('Assets/Art/hero_asterion_1789032622044.png');"></div>
+                        <div class="tab-avatar-mini" style="background-image: url('Assets/Art/hero_asterion_1789032622044.webp');"></div>
                         <span>ASTERION</span>
                         <div class="hero-tab-lock-icon" id="lock-icon-asterion">🔒</div>
                     </div>
                     <div class="hero-tab-btn" id="tab-nyra" onclick="viewHeroTab('nyra')">
-                        <div class="tab-avatar-mini" style="background-image: url('Assets/Art/hero_nyra_1789032644250.png');"></div>
+                        <div class="tab-avatar-mini" style="background-image: url('Assets/Art/hero_nyra_1789032644250.webp');"></div>
                         <span>NYRA</span>
                         <div class="hero-tab-lock-icon" id="lock-icon-nyra">🔒</div>
                     </div>
                     <div class="hero-tab-btn" id="tab-thalor" onclick="viewHeroTab('thalor')">
-                        <div class="tab-avatar-mini" style="background-image: url('Assets/Art/hero_thalor_1789032663594.png');"></div>
+                        <div class="tab-avatar-mini" style="background-image: url('Assets/Art/hero_thalor_1789032663594.webp');"></div>
                         <span>THALOR</span>
                         <div class="hero-tab-lock-icon" id="lock-icon-thalor">🔒</div>
                     </div>
                     <div class="hero-tab-btn" id="tab-athena" onclick="viewHeroTab('athena')">
-                        <div class="tab-avatar-mini" style="background-image: url('Assets/Art/hero_athena_1789032003209.png');"></div>
+                        <div class="tab-avatar-mini" style="background-image: url('Assets/Art/hero_athena_1789032003209.webp');"></div>
                         <span>ATHENA</span>
                         <div class="hero-tab-lock-icon" id="lock-icon-athena">🔒</div>
                     </div>
                     <div class="hero-tab-btn" id="tab-zeus" onclick="viewHeroTab('zeus')">
-                        <div class="tab-avatar-mini" style="background-image: url('Assets/Art/hero_zeus_1789031982831.png');"></div>
+                        <div class="tab-avatar-mini" style="background-image: url('Assets/Art/hero_zeus_1789031982831.webp');"></div>
                         <span>ZEUS</span>
                         <div class="hero-tab-lock-icon" id="lock-icon-zeus">🔒</div>
                     </div>
@@ -6798,34 +6825,35 @@
             <!-- SCREEN: STORE (Zeus'un Kutsal Hazinesi) -->
             <!-- SCREEN: STORE (Zeus'un Kutsal Hazinesi) -->
             <!-- SCREEN: STORE (Zeus'un Kutsal Hazinesi) -->
-            <div class="screen" id="screen-store" style="background: linear-gradient(180deg, #070b14 0%, #0d1527 50%, #060913 100%);">
-                <!-- Fixed / Sticky Top Store Header with Two-Tier Hierarchy -->
-                <div style="position: sticky; top: 0; left: 0; right: 0; z-index: 50; background: rgba(10, 15, 28, 0.98); /* hardware accelerated */ border-bottom: 1.5px solid rgba(245, 197, 66, 0.25); padding: 12px 14px 10px 14px; box-shadow: 0 4px 25px rgba(0,0,0,0.7);">
-                    <!-- 1. Tier: En Üstte Net ve Görkemli Başlık -->
-                    <div style="text-align: center; margin-bottom: 8px;">
-                        <div style="font-size: 16px; font-weight: 900; color: var(--gold-light); letter-spacing: 0.8px; text-shadow: 0 0 12px rgba(245,197,66,0.4);" data-i18n="store_header_title">🏛️ KUTSAL HAZİNE</div>
-                        <div style="font-size: 10px; color: var(--gold-primary); font-weight: 700; letter-spacing: 1px; opacity: 0.9;" data-i18n="store_header_subtitle">TAPINAK PAZARI</div>
-                    </div>
-
-                    <!-- 2. Tier: Altında Sol: Puanlar (Altın & Elmas) | Sağ: Geri Dön Butonu -->
-                    <div style="display: flex; align-items: center; justify-content: space-between;">
-                        <div style="display: flex; gap: 8px; align-items: center;">
-                            <div style="background: rgba(245, 197, 66, 0.15); border: 1.5px solid rgba(245, 197, 66, 0.4); border-radius: 10px; padding: 4px 10px; font-size: 12px; font-weight: 900; color: var(--gold-primary); display: flex; align-items: center; gap: 4px;">
-                                <span>💰</span> <span id="store-screen-gold">0</span>
-                            </div>
-                            <div style="background: rgba(0, 210, 255, 0.15); border: 1.5px solid rgba(0, 210, 255, 0.4); border-radius: 10px; padding: 4px 10px; font-size: 12px; font-weight: 900; color: #00d2ff; display: flex; align-items: center; gap: 4px;">
-                                <span>💎</span> <span id="store-screen-gems">0</span>
+            <div class="screen" id="screen-store" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100vw; height: 100dvh; background: linear-gradient(180deg, #070b14 0%, #0d1527 50%, #060913 100%); padding: 0 !important; margin: 0 !important; justify-content: flex-start; overflow: hidden !important; box-sizing: border-box;">
+                <!-- Compact Mythic Sticky Top Store Header (Zero Dead Space) -->
+                <div style="position: sticky; top: 0; left: 0; right: 0; z-index: 50; background: linear-gradient(180deg, rgba(12, 18, 34, 0.98) 0%, rgba(8, 12, 24, 0.96) 100%); border-bottom: 1.5px solid rgba(245, 197, 66, 0.32); padding: max(env(safe-area-inset-top, 0px), 10px) 14px 10px 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.75); flex-shrink: 0;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 18h16M6 18V9M10 18V9M14 18V9M18 18V9M2 9l10-6 10 6H2z"/></svg>
+                            <div style="text-align: left;">
+                                <div style="font-size: 15px; font-weight: 900; color: var(--gold-light); letter-spacing: 0.7px; line-height: 1.1;" data-i18n="store_header_title">KUTSAL HAZİNE</div>
+                                <div style="font-size: 9.5px; color: var(--gold-primary); font-weight: 700; letter-spacing: 1px; opacity: 0.85;" data-i18n="store_header_subtitle">TAPINAK PAZARI</div>
                             </div>
                         </div>
-
-                        <button class="mythic-btn-sub" style="width: auto; padding: 0 14px; height: 34px; font-size: 11.5px; font-weight: 800; border-color: rgba(245, 197, 66, 0.4); color: #f1f5f9; display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.08); border-radius: 8px; margin-left: auto;" onclick="navigateBack()">
+                        <button class="mythic-btn-sub" style="width: auto; min-width: 84px; padding: 0 12px; height: 32px; font-size: 11px; font-weight: 800; border: 1px solid rgba(245, 197, 66, 0.45); color: #f8fafc; display: flex; align-items: center; justify-content: center; gap: 5px; background: rgba(255,255,255,0.07); border-radius: 9px; margin: 0;" onclick="navigateBack()">
                             <span data-i18n="btn_back_store">GERİ DÖN ✕</span>
                         </button>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="background: rgba(245, 197, 66, 0.14); border: 1px solid rgba(245, 197, 66, 0.42); border-radius: 9px; padding: 4px 10px; font-size: 12px; font-weight: 900; color: var(--gold-light); display: flex; align-items: center; gap: 5px;">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="#f5c542"><circle cx="12" cy="12" r="9" stroke="#fde047" stroke-width="1.5"/></svg>
+                            <span id="store-screen-gold">0</span>
+                        </div>
+                        <div style="background: rgba(0, 210, 255, 0.14); border: 1px solid rgba(0, 210, 255, 0.42); border-radius: 9px; padding: 4px 10px; font-size: 12px; font-weight: 900; color: #38bdf8; display: flex; align-items: center; gap: 5px;">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2L3 9l9 13 9-13-9-7z"/></svg>
+                            <span id="store-screen-gems">0</span>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Scrollable Store Content Area -->
-                <div id="screen-store-scroll" style="flex: 1; overflow-y: auto; padding: 14px 14px 110px 14px; -webkit-overflow-scrolling: touch;">
+                <div id="screen-store-scroll" style="flex: 1; width: 100%; max-width: 100%; box-sizing: border-box; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding: 12px 14px calc(env(safe-area-inset-bottom, 0px) + 84px) 14px; -webkit-overflow-scrolling: touch;">
                     
                     <!-- ==========================================
                          KATEGORİ 1: GÜNLÜK TAPINAK HAZİNELERİ & ÖDÜLLER
@@ -6833,8 +6861,9 @@
                          ========================================== -->
                     <div style="margin-bottom: 22px;">
                         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 1.5px solid rgba(245, 197, 66, 0.35); padding-bottom: 7px;">
-                            <div style="font-size: 13.5px; font-weight: 900; color: var(--gold-light); display: flex; align-items: center; gap: 7px; letter-spacing: 0.5px;">
-                                <span>👑</span> <span data-i18n="store_cat1_title">1. GÜNLÜK TAPINAK HAZİNELERİ</span>
+                            <div style="font-size: 13px; font-weight: 900; color: var(--gold-light); display: flex; align-items: center; gap: 7px; letter-spacing: 0.5px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5.2L20 8l-4 3.9.9 5.6L12 14.8 7.1 17.5 8 11.9 4 8l5.6-.8L12 2z"/></svg>
+                                <span data-i18n="store_cat1_title">1. GÜNLÜK TAPINAK HAZİNELERİ</span>
                             </div>
                             <div style="display: flex; align-items: center; gap: 6px;">
                                 <button id="btn-store-drop-rates" onclick="openChestDropRatesModal()" style="background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: #38bdf8; border-radius: 8px; padding: 3px 8px; font-size: 10px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 3px;" title="Sandık ve Ödül Olasılıkları">
@@ -6851,7 +6880,7 @@
                             <!-- KART A: GÜNÜN ÜCRETSİZ HEDİYESİ (7 Günlük Seri İle Birleşik) -->
                             <div id="store-card-free-gift" style="background: linear-gradient(135deg, rgba(245,197,66,0.12) 0%, rgba(14,20,34,0.95) 100%); border: 1.5px solid rgba(245, 197, 66, 0.4); border-radius: 14px; padding: 12px 10px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.5);">
                                 <div>
-                                    <div style="font-size: 26px; margin-bottom: 3px; filter: drop-shadow(0 0 10px #f5c542);">🎁</div>
+                                    <div style="display:flex; justify-content:center; margin-bottom:6px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l1 5H6l1-5z"/><path d="M5 9h14v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9z"/><path d="M12 9v11"/><circle cx="12" cy="13" r="1.5" fill="#f5c542"/></svg></div>
                                     <div class="store-gift-title" style="font-size: 12px; font-weight: 900; color: var(--gold-light);" data-i18n="store_gift_title">Günün Armağanı</div>
                                     <div id="store-free-gift-desc" style="font-size: 10px; color: #cbd5e1; margin: 4px 0; line-height: 1.25;">50 💰 Altın</div>
                                 </div>
@@ -6863,7 +6892,7 @@
                             <!-- KART B: REKLAMLI KUTSAL SANDIK (+50 ALTIN) -->
                             <div id="store-card-ad-chest" style="background: linear-gradient(135deg, rgba(245,197,66,0.12) 0%, rgba(14,20,34,0.95) 100%); border: 1.5px solid rgba(245, 197, 66, 0.4); border-radius: 14px; padding: 12px 10px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.5);">
                                 <div>
-                                    <div style="font-size: 26px; margin-bottom: 3px; filter: drop-shadow(0 0 10px #f5c542);">📺</div>
+                                    <div style="display:flex; justify-content:center; margin-bottom:6px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="#f5c542" stroke="#f5c542"/></svg></div>
                                     <div style="font-size: 12px; font-weight: 900; color: var(--gold-light);" data-i18n="store_ad_chest_title">+50 Altın Sandığı</div>
                                     <div style="font-size: 10px; color: #cbd5e1; margin: 4px 0;" data-i18n="store_ad_chest_desc">50 💰 Altın (Günde 3 Kez: 150 💰)</div>
                                 </div>
@@ -6876,7 +6905,7 @@
                         <!-- KART C: ENTEGRE GÜNLÜK GÖREVLER & BÜYÜK SANDIK AFİŞİ (Full Width) -->
                         <div id="store-card-daily-quests-banner" style="background: linear-gradient(90deg, rgba(168,85,247,0.14) 0%, rgba(15,23,42,0.95) 100%); border: 1.5px solid rgba(168,85,247,0.4); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 16px rgba(0,0,0,0.5);">
                             <div style="display: flex; align-items: center; gap: 10px; flex: 1;">
-                                <div style="font-size: 26px; filter: drop-shadow(0 0 10px rgba(168,85,247,0.6));">📜</div>
+                                <div style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:10px; background:rgba(168,85,247,0.18); border:1px solid rgba(168,85,247,0.45); flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e9d5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
                                 <div>
                                     <div style="display: flex; align-items: center; gap: 6px;">
                                         <div style="font-size: 12.5px; font-weight: 900; color: #e9d5ff;" data-i18n="store_quests_title">Günlük Görev Sandığı</div>
@@ -6907,10 +6936,10 @@
                     </div>
 
                     <!-- ==========================================
-                         KATEGORİ 1: TAPINAK GÜÇLENDİRİCİLERİ & CAN (OYUN İÇİ ALTIN İLE)
+                         KATEGORİ 2: TAPINAK GÜÇLENDİRİCİLERİ & CAN (OYUN İÇİ ALTIN İLE)
                          ========================================== -->
-                    <div style="font-size: 12.5px; font-weight: 800; color: #cbd5e1; margin-bottom: 10px; border-bottom: 1.5px solid rgba(245, 197, 66, 0.3); padding-bottom: 5px; display: flex; align-items: center; justify-content: space-between;">
-                        <span data-i18n="store_cat1_title">🧪 1. GÜÇLENDİRİCİLER & CAN (ALTIN İLE)</span>
+                    <div style="font-size: 12.5px; font-weight: 800; color: #e2e8f0; margin-bottom: 10px; border-bottom: 1.5px solid rgba(245, 197, 66, 0.3); padding-bottom: 6px; display: flex; align-items: center; justify-content: space-between;">
+                        <span style="display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#facc15"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><span>2. OLİMPOS GÜÇLENDİRİCİLERİ</span></span>
                         <span style="font-size: 10px; color: var(--gold-primary); font-weight: 700;">Temel Envanter</span>
                     </div>
 
@@ -7034,10 +7063,10 @@
                             <div style="flex: 1; padding-right: 10px;">
                                 <div style="display: inline-block; background: rgba(245, 197, 66, 0.2); color: var(--gold-light); border: 1px solid var(--gold-primary); font-size: 8.5px; font-weight: 800; padding: 1px 5px; border-radius: 4px; margin-bottom: 3px;" data-i18n="store_special_offer">ÖZEL TEKLİF</div>
                                 <div style="font-weight: 800; font-size: 13.5px; color: var(--gold-primary);" data-i18n="store_starter_name">⚡ Başlangıç Destek Paketi</div>
-                                <div style="font-size: 11px; color: #cbd5e1; margin-top: 2px;" data-i18n="store_starter_desc">250 💎 + 2.500 💰 + 2x Şimşek + 2x Kalkan</div>
-                                <div style="font-size: 10px; color: #4ade80; font-weight: 700; margin-top: 2px;" data-i18n="store_starter_bonus">+ 2 Saat Sınırsız Can</div>
+                                <div style="font-size: 11px; color: #cbd5e1; margin-top: 2px;" data-i18n="store_starter_desc">15 💎 + 2x Şimşek + 2x Kalkan</div>
+                                <div style="font-size: 10px; color: #4ade80; font-weight: 700; margin-top: 2px;" data-i18n="store_starter_bonus">+ Tam Can Yenileme (Tek Seferlik)</div>
                             </div>
-                            <button class="btn-action" style="width: auto; min-width: 78px; padding: 0 12px; height: 36px; font-size: 12.5px; font-weight: 800; background: linear-gradient(180deg, #ffe885 0%, #f5c542 100%); color: #000;" onclick="purchaseIAP('starter_bundle', '350 🪙', 'Başlangıç Destek Paketi', ['250 Kutsal Elmas', '2.500 Altın', '2x Zeus Şimşeği', '2x Athena Hamlesi', '2 Saat Sınırsız Can'])">350 🪙</button>
+                            <button class="btn-action" style="width: auto; min-width: 78px; padding: 0 12px; height: 36px; font-size: 12.5px; font-weight: 800; background: linear-gradient(180deg, #ffe885 0%, #f5c542 100%); color: #000;" onclick="purchaseStoreBundleWithCurrency('starter_bundle', 'gold', 800, 'Başlangıç Destek Paketi', true)">800 🪙</button>
                         </div>
 
                         <!-- NO ADS PASS -->
@@ -7045,18 +7074,17 @@
                             <div style="flex: 1; padding-right: 10px;">
                                 <div style="font-weight: 800; font-size: 13.5px; color: #d8b4fe;" data-i18n="store_noads_name">🚫 Reklamsız Macera Pass</div>
                                 <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;" data-i18n="store_noads_desc">Kalıcı kesintisiz oyun deneyimi</div>
-                                <div style="font-size: 10px; color: var(--gold-light); font-weight: 700; margin-top: 2px;">+50 💎 Elmas Hediye</div>
                             </div>
-                            <button class="btn-action" style="width: auto; min-width: 78px; padding: 0 12px; height: 36px; font-size: 12.5px; font-weight: 800; background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%); color: #fff;" onclick="purchaseIAP('no_ads', '500 🪙', 'Reklamsız Macera Pass', ['Kalıcı Reklamsız Deneyim', '50 Kutsal Elmas'])">500 🪙</button>
+                            <button class="btn-action" style="width: auto; min-width: 78px; padding: 0 12px; height: 36px; font-size: 12.5px; font-weight: 800; background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%); color: #fff;" onclick="purchaseNoAdsWithGems(250)">250 💎</button>
                         </div>
 
                         <!-- GEMS CHEST -->
                         <div style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(15, 22, 38, 0.95) 100%); border: 1px solid rgba(14, 165, 233, 0.4); border-radius: 12px; padding: 12px; display: flex; align-items: center; justify-content: space-between;">
                             <div style="flex: 1; padding-right: 10px;">
                                 <div style="font-weight: 800; font-size: 13.5px; color: #7dd3fc;" data-i18n="store_gemchest_name">💎 Kutsal Elmas Sandığı</div>
-                                <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;" data-i18n="store_gemchest_desc">250 Kutsal Elmas + 1x Zeus Şimşeği</div>
+                                <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;" data-i18n="store_gemchest_desc">25 Kutsal Elmas + 1x Zeus Şimşeği</div>
                             </div>
-                            <button class="btn-action" style="width: auto; min-width: 78px; padding: 0 12px; height: 36px; font-size: 12.5px; font-weight: 800; background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); color: #000;" onclick="purchaseIAP('gems_chest', '750 🪙', '250 Kutsal Elmas Sandığı', ['250 Kutsal Elmas', '1x Zeus Şimşeği'])">750 🪙</button>
+                            <button class="btn-action" style="width: auto; min-width: 78px; padding: 0 12px; height: 36px; font-size: 12.5px; font-weight: 800; background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); color: #000;" onclick="purchaseStoreBundleWithCurrency('gems_chest', 'gold', 1000, 'Kutsal Elmas Sandığı')">1.000 🪙</button>
                         </div>
                     </div>
                 </div>
@@ -7094,8 +7122,8 @@
                         </div>
                     </div>
 
-                    <div class="stat-box-game">
-                        <div class="stat-lbl" id="game-level-lbl">BÖLÜM ...</div>
+                    <div class="stat-box-game" style="min-width: 78px;">
+                        <div class="stat-lbl" id="game-level-lbl" style="white-space: nowrap; overflow: visible; text-overflow: clip;">BÖLÜM 1</div>
                         <div class="stat-num" id="game-score">0</div>
                     </div>
                     <button class="btn-header-home" style="padding: 6px 10px; font-size: 13px; display: flex; align-items: center; justify-content: center;" onclick="openModal('modal-pause')" title="Oyunu Duraklat">
@@ -7469,7 +7497,7 @@
                         <div class="preview-saga-box" style="background: radial-gradient(circle at top, rgba(15, 23, 42, 0.95) 0%, rgba(4, 7, 15, 0.98) 100%); border: 1.5px solid rgba(245, 197, 66, 0.35); border-radius: 14px; padding: 11px 13px; margin-bottom: 10px; text-align: left; position: relative; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5), 0 4px 15px rgba(0,0,0,0.3);">
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
                                 <span id="preview-theme-title" style="font-size: 11px; font-weight: 800; color: var(--gold-primary); text-transform: uppercase; letter-spacing: 0.5px;">📜 KADİM DESTAN</span>
-                                <span id="preview-theme-status" style="font-size: 9.5px; background: rgba(245, 197, 66, 0.15); color: var(--gold-light); padding: 2px 7px; border-radius: 6px; font-weight: 700;">DURAK BİLGİSİ</span>
+                                <span id="preview-theme-status" style="font-size: 10px; background: linear-gradient(135deg, rgba(245, 197, 66, 0.22), rgba(245, 197, 66, 0.08)); border: 1px solid rgba(245, 197, 66, 0.5); color: #fde047; padding: 3px 9px; border-radius: 8px; font-weight: 800; letter-spacing: 0.4px; white-space: nowrap;">DURAK BİLGİSİ</span>
                             </div>
                             <div id="preview-story" style="font-size: 13px; color: #f8fafc; line-height: 1.55;">
                                 "Olimpos'un kadim kristalleri bu durakta parıldıyor..."
@@ -7532,20 +7560,20 @@
                         <div id="preview-preboosters-wrap" style="margin-bottom: 10px; background: rgba(0,0,0,0.3); border: 1px solid rgba(245, 197, 66, 0.2); border-radius: 12px; padding: 8px 10px;">
                             <div style="font-size: 10px; font-weight: 800; color: var(--gold-primary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;">
                                 <span data-i18n="preview_boosters_lbl">⚡ BÖLÜM TAKVİYELERİ</span>
-                                <span id="preview-difficulty-advice" style="font-size: 9px; color: #38bdf8; font-weight: 800;">İsteğe Bağlı</span>
+                                <span id="preview-difficulty-advice" style="font-size: 9px; color: #38bdf8; font-weight: 800;">Bölüm Başlarken Otomatik Aktif</span>
                             </div>
                             <div style="display: flex; gap: 8px;">
-                                <div id="chip-prebooster-moves" class="prebooster-chip" onclick="togglePreBooster('moves')" style="flex: 1; padding: 6px 6px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); cursor: pointer; text-align: center; transition: all 0.2s;">
-                                    <div style="font-size: 11px; font-weight: 700; color: #cbd5e1;">🏹 +3 Hamle</div>
-                                    <div style="font-size: 9.5px; color: var(--gold-light); font-weight: 800; margin-top: 2px;">180 Altın</div>
+                                <div id="chip-prebooster-moves" class="prebooster-chip" onclick="togglePreBooster('moves')" style="flex: 1; padding: 9px 6px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05); cursor: pointer; text-align: center; transition: all 0.2s;">
+                                    <div style="font-size: 12.5px; font-weight: 800; color: #f1f5f9;">🏹 +3 Hamle</div>
+                                    <div style="font-size: 11px; color: var(--gold-light); font-weight: 800; margin-top: 3px;">180 Altın</div>
                                 </div>
-                                <div id="chip-prebooster-bomb" class="prebooster-chip" onclick="togglePreBooster('bomb')" style="flex: 1; padding: 6px 6px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); cursor: pointer; text-align: center; transition: all 0.2s;">
-                                    <div style="font-size: 11px; font-weight: 700; color: #cbd5e1;" data-i18n="preview_booster_flame_seal">🔥 Ares Alev Mührü</div>
-                                    <div style="font-size: 9.5px; color: var(--gold-light); font-weight: 800; margin-top: 2px;">240 Altın</div>
+                                <div id="chip-prebooster-bomb" class="prebooster-chip" onclick="togglePreBooster('bomb')" style="flex: 1; padding: 9px 6px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05); cursor: pointer; text-align: center; transition: all 0.2s;">
+                                    <div style="font-size: 12.5px; font-weight: 800; color: #f1f5f9;" data-i18n="preview_booster_flame_seal">🔥 Ares Mührü</div>
+                                    <div style="font-size: 11px; color: var(--gold-light); font-weight: 800; margin-top: 3px;">240 Altın</div>
                                 </div>
-                                <div id="chip-prebooster-armor" class="prebooster-chip" onclick="togglePreBooster('armor')" style="flex: 1; padding: 6px 6px; border-radius: 9px; border: 1px solid rgba(245,197,66,0.35); background: rgba(245,197,66,0.08); cursor: pointer; text-align: center; transition: all 0.2s;">
-                                    <div style="font-size: 11px; font-weight: 700; color: #ffe885;">🛡️ Olimpos Zırhı</div>
-                                    <div style="font-size: 9.5px; color: #4ade80; font-weight: 800; margin-top: 2px;">+%25 Skor • 320💰</div>
+                                <div id="chip-prebooster-armor" class="prebooster-chip" onclick="togglePreBooster('armor')" style="flex: 1; padding: 9px 6px; border-radius: 10px; border: 1.5px solid rgba(245,197,66,0.4); background: rgba(245,197,66,0.09); cursor: pointer; text-align: center; transition: all 0.2s;">
+                                    <div style="font-size: 12.5px; font-weight: 800; color: #ffe885;">🛡️ Olimpos Zırhı</div>
+                                    <div style="font-size: 11px; color: #4ade80; font-weight: 800; margin-top: 3px;">+%25 Skor • 320💰</div>
                                 </div>
                             </div>
                         </div>
@@ -7921,6 +7949,10 @@
                     </div>
 
                     <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;">
+                        <!-- Hazır Kahraman Yeteneği / Ekipman ile Son Şans -->
+                        <button id="btn-save-me-rescue" class="btn-action-gold" style="min-height: 46px; height: auto; padding: 10px 12px; font-size: 13px; font-weight: 900; display: none; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; line-height: 1.25;" onclick="useReadyRescueFromSaveMe()">
+                            <span>⚔️</span><span id="btn-save-me-rescue-text">HAZIR EKİPMANI KULLAN!</span>
+                        </button>
                         <!-- Günlük 1x Ücretsiz Zeus Lütfu -->
                         <button id="btn-save-me-free" class="btn-action-gold" style="min-height: 46px; height: auto; padding: 10px 12px; font-size: 13px; font-weight: 900; display: none; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; line-height: 1.25;" onclick="claimFreeZeusSaveMe()">
                             <span>⚡</span><span data-i18n="saveme_zeus_grace">ZEUS'UN LÜTFU (+3 Hamle & Şimşek) [ÜCRETSİZ]</span>
@@ -8289,11 +8321,11 @@
 
             const heroList = [
                 { key: 'arkenya', name: 'Arkenya', title: (gameState && gameState.language === 'en') ? 'Guardian of Light' : 'Işığın Muhafızı', img: 'Assets/Art/hero_arkenya.jpg' },
-                { key: 'asterion', name: 'Asterion', title: (gameState && gameState.language === 'en') ? 'Bull Warrior' : 'Boğa Savaşçısı', img: 'Assets/Art/hero_asterion_1789032622044.png' },
-                { key: 'nyra', name: 'Nyra', title: (gameState && gameState.language === 'en') ? 'Storm Huntress' : 'Fırtına Avcısı', img: 'Assets/Art/hero_nyra_1789032644250.png' },
-                { key: 'thalor', name: 'Thalor', title: (gameState && gameState.language === 'en') ? 'Titan of the Depths' : 'Derinliklerin Devi', img: 'Assets/Art/hero_thalor_1789032663594.png' },
-                { key: 'athena', name: 'Athena', title: (gameState && gameState.language === 'en') ? 'Goddess of Wisdom' : 'Bilgelik Tanrıçası', img: 'Assets/Art/hero_athena_1789032003209.png' },
-                { key: 'zeus', name: 'Zeus', title: (gameState && gameState.language === 'en') ? 'Lord of the Skies' : 'Göklerin Efendisi', img: 'Assets/Art/hero_zeus_1789031982831.png' }
+                { key: 'asterion', name: 'Asterion', title: (gameState && gameState.language === 'en') ? 'Bull Warrior' : 'Boğa Savaşçısı', img: 'Assets/Art/hero_asterion_1789032622044.webp' },
+                { key: 'nyra', name: 'Nyra', title: (gameState && gameState.language === 'en') ? 'Storm Huntress' : 'Fırtına Avcısı', img: 'Assets/Art/hero_nyra_1789032644250.webp' },
+                { key: 'thalor', name: 'Thalor', title: (gameState && gameState.language === 'en') ? 'Titan of the Depths' : 'Derinliklerin Devi', img: 'Assets/Art/hero_thalor_1789032663594.webp' },
+                { key: 'athena', name: 'Athena', title: (gameState && gameState.language === 'en') ? 'Goddess of Wisdom' : 'Bilgelik Tanrıçası', img: 'Assets/Art/hero_athena_1789032003209.webp' },
+                { key: 'zeus', name: 'Zeus', title: (gameState && gameState.language === 'en') ? 'Lord of the Skies' : 'Göklerin Efendisi', img: 'Assets/Art/hero_zeus_1789031982831.webp' }
             ];
 
             grid.innerHTML = heroList.map(h => {
@@ -8842,6 +8874,22 @@
 
             // Kullanıcının gerçek kaydını ekle (Tam 20 yarışmacı)
             records = records.filter(r => !r.isMe && r.userId !== myProfile.userId);
+
+            // Gerçekçi Rekabet Ölçekleme: Oyuncunun puanı simüle rakiplerden çok yüksekse rakipleri gerçekçi bir rekabet bandına ölçekle
+            if (records.length > 0 && myScore > 1500) {
+                const topSimScore = Math.max(...records.map(r => type === 'aylik' ? (r.scoreMonthly || 0) : (type === 'haftalik' ? (r.scoreWeekly || 0) : (r.scoreAllTime || 0))));
+                if (topSimScore > 0 && myScore > topSimScore * 1.45) {
+                    records.forEach((r, idx) => {
+                        // 1. rakip oyuncunun ~%4 üstünde veya çok yakınında, diğerleri kademeli olarak %96 -> %48 bandında
+                        const spread = 1.03 - (idx * 0.029) + ((idx % 3 === 0) ? 0.012 : -0.008);
+                        const scaled = Math.max(500, Math.round(myScore * spread));
+                        if (type === 'aylik') r.scoreMonthly = scaled;
+                        else if (type === 'haftalik') r.scoreWeekly = scaled;
+                        else r.scoreAllTime = scaled;
+                    });
+                }
+            }
+
             records.push({
                 userId: myProfile.userId || 'me',
                 username: myProfile.username || (_isEnLb ? 'You' : 'Sen'),
@@ -8866,11 +8914,11 @@
 
             const heroAvatars = {
                 arkenya: 'Assets/Art/hero_arkenya.jpg',
-                asterion: 'Assets/Art/hero_asterion_1789032622044.png',
-                nyra: 'Assets/Art/hero_nyra_1789032644250.png',
-                thalor: 'Assets/Art/hero_thalor_1789032663594.png',
-                athena: 'Assets/Art/hero_athena_1789032003209.png',
-                zeus: 'Assets/Art/hero_zeus_1789031982831.png'
+                asterion: 'Assets/Art/hero_asterion_1789032622044.webp',
+                nyra: 'Assets/Art/hero_nyra_1789032644250.webp',
+                thalor: 'Assets/Art/hero_thalor_1789032663594.webp',
+                athena: 'Assets/Art/hero_athena_1789032003209.webp',
+                zeus: 'Assets/Art/hero_zeus_1789031982831.webp'
             };
 
             // 20 Kişilik lig tablosunu oluştur
@@ -8879,7 +8927,8 @@
                 const rank = idx + 1;
                 const score = type === 'aylik' ? entry.scoreMonthly : (type === 'haftalik' ? entry.scoreWeekly : entry.scoreAllTime);
                 const isMe = entry.isMe;
-                const avatarSrc = heroAvatars[entry.avatarHero] || 'Assets/Art/hero_arkenya.jpg';
+                const heroKey = String(entry.avatarHero || 'arkenya').toLowerCase();
+                const avatarSrc = heroAvatars[heroKey] || 'Assets/Art/hero_arkenya.jpg';
 
                 let medal = rank;
                 let rankBadgeStyle = 'color: #94a3b8; font-weight: 700; font-size: 13px;';
@@ -8929,7 +8978,7 @@
                 `;
             });
 
-            listEl.innerHTML = _seasonBannerHtml + html;
+            listEl.innerHTML = (typeof _seasonBannerHtml !== 'undefined' ? _seasonBannerHtml : '') + html;
 
             // Alt Sabit Kullanıcı Kartı
             if (playerCardEl) {
@@ -9033,109 +9082,113 @@
 
         function sfxLaser() {
             if (!isSfxEnabled) return;
-            // Saf mitolojik Web Audio şimşek sentezi (eski generic striped_explode.wav kaldırıldı)
+            // Klas ve efsanevi Olimpos Arpı Glissando + Yumuşak Rüzgâr Esintisi (mekanik sawtooth tamamen kaldırıldı)
             try {
                 const ctx = getAudioContext();
                 if (!ctx || _activeSfxVoices >= MAX_ACTIVE_SFX_VOICES) return;
                 if (ctx.state === 'suspended') ctx.resume().catch(() => {});
                 const now = ctx.currentTime;
                 _activeSfxVoices += 2;
-                setTimeout(() => { _activeSfxVoices = Math.max(0, _activeSfxVoices - 2); }, 300);
+                setTimeout(() => { _activeSfxVoices = Math.max(0, _activeSfxVoices - 2); }, 360);
 
-                // Layer 1: High-voltage plasma beam sweep
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(1120, now);
-                osc.frequency.exponentialRampToValueAtTime(135, now + 0.26);
-                gain.gain.setValueAtTime(0.28, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-                osc.start(now);
-                osc.stop(now + 0.26);
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1900, now);
+                filter.Q.setValueAtTime(0.6, now);
+                filter.connect(ctx.destination);
 
-                // Layer 2: Electric harmonic snap & highpass spark crackle
-                const osc2 = ctx.createOscillator();
-                const gain2 = ctx.createGain();
-                osc2.connect(gain2);
-                gain2.connect(ctx.destination);
-                osc2.type = 'triangle';
-                osc2.frequency.setValueAtTime(2240, now);
-                osc2.frequency.exponentialRampToValueAtTime(420, now + 0.16);
-                gain2.gain.setValueAtTime(0.18, now);
-                gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-                osc2.start(now);
-                osc2.stop(now + 0.16);
+                // Yükselen göksel arp arpeji (Do4 - Mi4 - Sol4 - Do5)
+                const arpNotes = [261.63, 329.63, 392.00, 523.25];
+                arpNotes.forEach((freq, i) => {
+                    const t = now + i * 0.032;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, t);
+                    osc.connect(gain);
+                    gain.connect(filter);
+                    gain.gain.setValueAtTime(0.0001, t);
+                    gain.gain.linearRampToValueAtTime(0.14, t + 0.008);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.24);
+                    osc.start(t);
+                    osc.stop(t + 0.25);
+                });
 
+                // Hafif ipeksi hava geçişi
                 const noiseBuf = getExplosionNoiseBuffer(ctx);
                 if (noiseBuf && typeof ctx.createBufferSource === 'function') {
                     const nSrc = ctx.createBufferSource();
                     nSrc.buffer = noiseBuf;
                     const nGain = ctx.createGain();
-                    nGain.gain.setValueAtTime(0.22, now);
-                    nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-                    if (typeof ctx.createBiquadFilter === 'function') {
-                        const hp = ctx.createBiquadFilter();
-                        hp.type = 'highpass';
-                        hp.frequency.setValueAtTime(1800, now);
-                        nSrc.connect(hp);
-                        hp.connect(nGain);
-                    } else {
-                        nSrc.connect(nGain);
-                    }
+                    nGain.gain.setValueAtTime(0.0001, now);
+                    nGain.gain.linearRampToValueAtTime(0.09, now + 0.03);
+                    nGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
+                    const bp = ctx.createBiquadFilter();
+                    bp.type = 'bandpass';
+                    bp.frequency.setValueAtTime(900, now);
+                    bp.Q.setValueAtTime(1.2, now);
+                    nSrc.connect(bp);
+                    bp.connect(nGain);
                     nGain.connect(ctx.destination);
                     nSrc.start(now);
-                    nSrc.stop(now + 0.18);
+                    nSrc.stop(now + 0.23);
                 }
             } catch(e) {}
         }
 
         function sfxBomb() {
             if (!isSfxEnabled) return;
-            // Saf mitolojik Web Audio Titan deprem & ateş sentezi (eski generic explosive_explode.mp3 kaldırıldı)
+            // Sıcak orkestral Timpani davulu + Altın Olimpos Akoru (mekanik cızırtı yok)
             try {
                 const ctx = getAudioContext();
                 if (!ctx || _activeSfxVoices >= MAX_ACTIVE_SFX_VOICES) return;
                 if (ctx.state === 'suspended') ctx.resume().catch(() => {});
                 const now = ctx.currentTime;
                 _activeSfxVoices += 3;
-                setTimeout(() => { _activeSfxVoices = Math.max(0, _activeSfxVoices - 3); }, 480);
+                setTimeout(() => { _activeSfxVoices = Math.max(0, _activeSfxVoices - 3); }, 460);
 
-                // Layer 1: Deep booming sub-bass seismic punch
+                // Katman 1: Sıcak orkestral Timpani darbesi (115 Hz -> 52 Hz)
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(115, now);
+                osc.frequency.exponentialRampToValueAtTime(52, now + 0.34);
                 osc.connect(gain);
                 gain.connect(ctx.destination);
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(195, now);
-                osc.frequency.exponentialRampToValueAtTime(26, now + 0.46);
-                gain.gain.setValueAtTime(0.58, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.32, now + 0.01);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.38);
                 osc.start(now);
-                osc.stop(now + 0.46);
+                osc.stop(now + 0.39);
 
-                // Layer 2: Explosive magma midrange transient
-                const osc2 = ctx.createOscillator();
-                const gain2 = ctx.createGain();
-                osc2.connect(gain2);
-                gain2.connect(ctx.destination);
-                osc2.type = 'triangle';
-                osc2.frequency.setValueAtTime(280, now);
-                osc2.frequency.exponentialRampToValueAtTime(38, now + 0.32);
-                gain2.gain.setValueAtTime(0.38, now);
-                gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-                osc2.start(now);
-                osc2.stop(now + 0.32);
+                // Katman 2: Zengin altın beşli akor (Do4 + Sol4)
+                const chordFilter = ctx.createBiquadFilter();
+                chordFilter.type = 'lowpass';
+                chordFilter.frequency.setValueAtTime(1400, now);
+                chordFilter.connect(ctx.destination);
+                [261.63, 392.00].forEach((freq, idx) => {
+                    const cOsc = ctx.createOscillator();
+                    const cGain = ctx.createGain();
+                    cOsc.type = 'sine';
+                    cOsc.frequency.setValueAtTime(freq, now + idx * 0.018);
+                    cOsc.connect(cGain);
+                    cGain.connect(chordFilter);
+                    cGain.gain.setValueAtTime(0.0001, now + idx * 0.018);
+                    cGain.gain.linearRampToValueAtTime(0.13, now + idx * 0.018 + 0.012);
+                    cGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.36);
+                    cOsc.start(now + idx * 0.018);
+                    cOsc.stop(now + 0.38);
+                });
 
-                // Layer 3: Filtered physical shockwave noise burst
+                // Katman 3: Yumuşak alçak-geçiren yankılı darbe nefesi
                 const noiseBuf = getExplosionNoiseBuffer(ctx);
                 if (noiseBuf && typeof ctx.createBufferSource === 'function') {
                     const nSrc = ctx.createBufferSource();
                     nSrc.buffer = noiseBuf;
                     const nGain = ctx.createGain();
-                    nGain.gain.setValueAtTime(0.42, now);
-                    nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+                    nGain.gain.setValueAtTime(0.0001, now);
+                    nGain.gain.linearRampToValueAtTime(0.16, now + 0.015);
+                    nGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
                     if (typeof ctx.createBiquadFilter === 'function') {
                         const lp = ctx.createBiquadFilter();
                         lp.type = 'lowpass';
@@ -9161,45 +9214,52 @@
                 if (ctx.state === 'suspended') ctx.resume().catch(() => {});
                 const now = ctx.currentTime;
                 _activeSfxVoices += 2;
-                setTimeout(() => { _activeSfxVoices = Math.max(0, _activeSfxVoices - 2); }, 180);
+                setTimeout(() => { _activeSfxVoices = Math.max(0, _activeSfxVoices - 2); }, 240);
 
-                // Layer 1: Crisp snappy crystal pop body
+                // Sıcak ve doğal Orta-Pest Pentatonik Dizi (C4 - E5: kulağı yormayan marimba/arp tınısı)
+                const warmScale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+                const noteIdx = Math.max(0, Math.min(warmScale.length - 1, Math.round(comboMultiplier) - 1));
+                const basePitch = warmScale[noteIdx];
+
+                // Yumuşak alçak geçiren filtre (tiz dijital sertliği tamamen törpüler)
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1650, now);
+                filter.Q.setValueAtTime(0.7, now);
+                filter.connect(ctx.destination);
+
+                // Katman 1: Doğal ahşap marimba / antik lir ana gövdesi (sabit temiz nota, "viyu" kayması yok)
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-
-                osc.type = 'triangle';
-                // Yükselen Pentatonik Kombo Notaları (Do5 -> Re5 -> Mi5 -> Sol5 -> La5 -> Do6 -> Re6 -> Mi6)
-                const musicalScale = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
-                const noteIdx = Math.max(0, Math.min(musicalScale.length - 1, Math.round(comboMultiplier) - 1));
-                const basePitch = musicalScale[noteIdx];
+                osc.type = 'sine';
                 osc.frequency.setValueAtTime(basePitch, now);
-                osc.frequency.exponentialRampToValueAtTime(135, now + 0.11);
+                osc.connect(gain);
+                gain.connect(filter);
 
-                const vol = Math.min(0.34, 0.19 + (gemCount * 0.02));
-                gain.gain.setValueAtTime(vol, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+                const vol = Math.min(0.24, 0.14 + (gemCount * 0.014));
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(vol, now + 0.008);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
 
                 osc.start(now);
-                osc.stop(now + 0.13);
+                osc.stop(now + 0.23);
 
-                // Layer 2: High crystal harmonic ping (Candy Crush / Royal Match sparkle)
-                const pingOsc = ctx.createOscillator();
-                const pingGain = ctx.createGain();
-                pingOsc.connect(pingGain);
-                pingGain.connect(ctx.destination);
-                pingOsc.type = 'sine';
-                const shimmerPitch = Math.min(2600, basePitch * 2.0);
-                pingOsc.frequency.setValueAtTime(shimmerPitch, now);
-                pingOsc.frequency.exponentialRampToValueAtTime(shimmerPitch * 1.18, now + 0.09);
-                pingGain.gain.setValueAtTime(vol * 0.45, now);
-                pingGain.gain.exponentialRampToValueAtTime(0.001, now + 0.10);
-                pingOsc.start(now);
-                pingOsc.stop(now + 0.10);
+                // Katman 2: Hafif 1 oktav üstü yumuşak arp harmoniği (kristal parlaklık, tiz cırtlama yok)
+                const harmOsc = ctx.createOscillator();
+                const harmGain = ctx.createGain();
+                harmOsc.type = 'triangle';
+                harmOsc.frequency.setValueAtTime(basePitch * 2.0, now);
+                harmOsc.connect(harmGain);
+                harmGain.connect(filter);
 
-                // Ascending pentatonic melody cascade
-                sfxMatchCascade(comboMultiplier);
+                harmGain.gain.setValueAtTime(0.0001, now);
+                harmGain.gain.linearRampToValueAtTime(vol * 0.22, now + 0.006);
+                harmGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.14);
+
+                harmOsc.start(now);
+                harmOsc.stop(now + 0.15);
+
+                // Eski mekanik tile_combo_0*.wav devre dışı — saf doğal arp/marimba sentezi aktif
             } catch(e) {}
         }
 
@@ -9213,10 +9273,11 @@
                 const gain = ctx.createGain();
                 osc.connect(gain);
                 gain.connect(ctx.destination);
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(1400, ctx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(320, ctx.currentTime + 0.18);
-                gain.gain.setValueAtTime(0.24, ctx.currentTime);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.16, ctx.currentTime + 0.008);
+                gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 0.22);
                 gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.20);
                 osc.start(ctx.currentTime);
                 osc.stop(ctx.currentTime + 0.20);
@@ -9233,10 +9294,11 @@
                 const gain = ctx.createGain();
                 osc.connect(gain);
                 gain.connect(ctx.destination);
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(620, ctx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + 0.22);
-                gain.gain.setValueAtTime(0.26, ctx.currentTime);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(392.00, ctx.currentTime);
+                gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.16, ctx.currentTime + 0.008);
+                gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 0.24);
                 gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
                 osc.start(ctx.currentTime);
                 osc.stop(ctx.currentTime + 0.24);
@@ -10397,6 +10459,11 @@
         function playEpicCallout(type) {
             if (!isSfxEnabled) return;
             const now = Date.now();
+            if (type === 'clutch') {
+                const stageKey = `${(gameState && gameState.currentPlayingLevel) || 1}_${window._stageSessionSeq || 0}`;
+                if (window._clutchCalloutPlayedKey === stageKey) return;
+                window._clutchCalloutPlayedKey = stageKey;
+            }
             if (type !== 'victory' && now - lastCalloutTimestamp < 9000) return; // Sürekli seslendirmeyi önleyen ferah soğuma süresi (9 sn)
             lastCalloutTimestamp = now;
 
@@ -10815,9 +10882,8 @@
                 // 4'lü kombinasyon: Elektrik yükselişi (0.40 sn)
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(340, now);
-                osc.frequency.exponentialRampToValueAtTime(1280, now + 0.36);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(392.00, now);
                 const filter = ctx.createBiquadFilter();
                 filter.type = 'lowpass';
                 filter.frequency.setValueAtTime(2400, now);
@@ -11469,7 +11535,7 @@
                 villain: "Hades'in Öncüleri",
                 badge: "BÖLGE 1 • KRİSTAL VADİ",
                 title: "IŞIĞIN ŞAFAĞI",
-                mechanicTitle: "Saf Eşleştirme & Kaskad:",
+                mechanicTitle: "Eşleştirme & Zincirleme Kombo",
                 mechanicDesc: "Rahatlatıcı ve akıcı ritim. 3'lü ve 4'lü taşları birleştirerek kadim güçleri uyandır.",
                 storyText: "Gözlerini aç evlat... Kristal Vadi burası. Sessizliğe sakın aldanma; her taşın altında uyuyan kadim bir güç var. Üç taşı yan yana getirmek kolaydır... Mesele, fırtına koptuğunda o zinciri kurabilmektir! Hades'in gölgeleri kapıda bekler. Vur taşlara, ışık yayılsın vadinin bağrına!",
                 bossStoryText: "Dikkat et yeğen... Hades'in Kapı Bekçisi devasa kalkanıyla geçidi tıkamış! Kristal Vadi'nin kaderi bu savaşta mühürlenecek. Zeus'un şimşeklerini kuşan, taşları parçala ve Fırtına Kanyonu'nun kapısını arala!",
@@ -11538,7 +11604,7 @@
                 badge: "BÖLGE 5 • OLİMPOS ZİRVESİ",
                 title: "İLÂHİ ZEUS ÇARPANI",
                 mechanicTitle: "x2, x3, x5 İlahi Çarpan:",
-                mechanicDesc: "Her kaskadda puan çarpanı katlanır! Ekran Zeus'un altın şimşekleriyle aydınlanır.",
+                mechanicDesc: "Her zincirleme komboda puan çarpanı katlanır! Ekran Zeus'un altın şimşekleriyle aydınlanır.",
                 storyText: "İşte geldik yolun sonuna yeğen... Olimpos'un zirvesindeyiz! Tanrılar Meclisi susmuş, seni izliyor. Bütün o dövüştüğün savaşlar, geçtiğin fırtınalar bu an içindi. Ya bir efsane olarak kalacaksın gök kubbede, ya da tarihin unuttuğu bir gölge... Şimdi vur son darbeni; Olimpos'un ebedi tahtı senin olsun!",
                 bossStoryText: "Ve işte zamanın tükendiği yerdeyiz... Kaos Lordu Kronos son hamlesini yapıyor! Bütün tanrılar nefesini tutmuş seni izliyor. Şimdiye dek öğrendiğin her şeyi, bütün komboları, bütün ilahi yetenekleri serbest bırak! Zafer ebedi şampiyonun olsun!",
                 audioFile: "assets/audio/biome_5.mp3",
@@ -11673,7 +11739,7 @@
                 ability: "Bull Rush", 
                 desc: "Tahtanın en yoğun bölgesine 3x3 boğa darbesi indirir ve 1 Mitolojik Bomba bırakır.",
                 perk: "4'lü Eşleşmelerde %30 Bomba Şansı",
-                bg: "Assets/Art/hero_asterion_1789032622044.png",
+                bg: "Assets/Art/hero_asterion_1789032622044.webp",
                 unlockReqLvl: 5,
                 unlockGoldCost: 350,
                 unlockGemsCost: 15,
@@ -11689,7 +11755,7 @@
                 ability: "Prism Rush", 
                 desc: "Tahtadaki en yaygın tek renkten en fazla 8 taşı siler ve 1 Renk Bombası üretir.",
                 perk: "Renk Küresi Ekstra 4 Taş Siler & Hızlı Şarj",
-                bg: "Assets/Art/hero_nyra_1789032644250.png",
+                bg: "Assets/Art/hero_nyra_1789032644250.webp",
                 unlockReqLvl: 15,
                 unlockGoldCost: 850,
                 unlockGemsCost: 25,
@@ -11705,7 +11771,7 @@
                 ability: "Tide Shield", 
                 desc: "Kriz anında +2 ila +3 Ekstra Hamle kazandırır ve alt sırayı süpürür.",
                 perk: "+2 Ekstra Başlangıç Hamlesi Lütfu",
-                bg: "Assets/Art/hero_thalor_1789032663594.png",
+                bg: "Assets/Art/hero_thalor_1789032663594.webp",
                 unlockReqLvl: 25,
                 unlockGoldCost: 1500,
                 unlockGemsCost: 45,
@@ -11721,7 +11787,7 @@
                 ability: "Aegis Tactic", 
                 desc: "8 taktiksel hedefi patlatır ve tahtaya 1 Bomba + 1 Çizgi Kristali yükler.",
                 perk: "Son 5 Hamlede +%20 Kriz Skoru",
-                bg: "Assets/Art/hero_athena_1789032003209.png",
+                bg: "Assets/Art/hero_athena_1789032003209.webp",
                 unlockReqLvl: 35,
                 unlockGoldCost: 2400,
                 unlockGemsCost: 65,
@@ -11737,7 +11803,7 @@
                 ability: "Thunder Wrath", 
                 desc: "Tahtaya 10–12 şimşek darbesi indirir ve 1 Renk Bombası bırakır.",
                 perk: "Çapraz Çizgi Şimşeği & +%30 Özel Taş Skoru",
-                bg: "Assets/Art/hero_zeus_1789031982831.png",
+                bg: "Assets/Art/hero_zeus_1789031982831.webp",
                 unlockReqLvl: 45,
                 unlockGoldCost: 3500,
                 unlockGemsCost: 90,
@@ -11915,10 +11981,10 @@
 
         var ZONE_HEROES = {
             1: { name: "Arkenya", title: "Kadim Şampiyon", avatar: "Assets/Art/hero_arkenya.jpg", icon: "🏛️" },
-            2: { name: "Thalor", title: "Okyanus Komutanı", avatar: "Assets/Art/hero_thalor_1789032663594.png", icon: "🌊" },
-            3: { name: "Asterion", title: "Labirent Muhafızı", avatar: "Assets/Art/hero_asterion_1789032622044.png", icon: "🔥" },
-            4: { name: "Nyra", title: "Prizma Tanrıçası", avatar: "Assets/Art/hero_nyra_1789032644250.png", icon: "❄️" },
-            5: { name: "Athena", title: "Bilgelik Tanrıçası", avatar: "Assets/Art/hero_athena_1789032003209.png", icon: "⚡" }
+            2: { name: "Thalor", title: "Okyanus Komutanı", avatar: "Assets/Art/hero_thalor_1789032663594.webp", icon: "🌊" },
+            3: { name: "Asterion", title: "Labirent Muhafızı", avatar: "Assets/Art/hero_asterion_1789032622044.webp", icon: "🔥" },
+            4: { name: "Nyra", title: "Prizma Tanrıçası", avatar: "Assets/Art/hero_nyra_1789032644250.webp", icon: "❄️" },
+            5: { name: "Athena", title: "Bilgelik Tanrıçası", avatar: "Assets/Art/hero_athena_1789032003209.webp", icon: "⚡" }
         };
 
         // BESPOKE GREEK MYTHOLOGICAL GOLDEN VECTOR EMBLEMS (1-to-1 Matched to All 50 Stage Titles)
@@ -12032,10 +12098,10 @@
 
         var ZONE_HERO_BACKGROUNDS = {
             1: 'Assets/Art/hero_arkenya.jpg',                  // Bölge 1 (1-10): Arkenya (Işığın Muhafızı & Kadim Şampiyon)
-            2: 'Assets/Art/hero_thalor_1789032663594.png',     // Bölge 2 (11-20): Thalor (Okyanus Komutanı / Poseidon Titanı)
-            3: 'Assets/Art/hero_asterion_1789032622044.png',   // Bölge 3 (21-30): Asterion (Labirent Muhafızı / Tartarus Devi)
-            4: 'Assets/Art/hero_nyra_1789032644250.png',       // Bölge 4 (31-40): Nyra (Fırtına Avcısı / Prizma Tanrıçası)
-            5: 'Assets/Art/hero_zeus_1789031982831.png'        // Bölge 5 (41-50): Zeus & Athena (Olimpos Panteonu Zirvesi)
+            2: 'Assets/Art/hero_thalor_1789032663594.webp',     // Bölge 2 (11-20): Thalor (Okyanus Komutanı / Poseidon Titanı)
+            3: 'Assets/Art/hero_asterion_1789032622044.webp',   // Bölge 3 (21-30): Asterion (Labirent Muhafızı / Tartarus Devi)
+            4: 'Assets/Art/hero_nyra_1789032644250.webp',       // Bölge 4 (31-40): Nyra (Fırtına Avcısı / Prizma Tanrıçası)
+            5: 'Assets/Art/hero_zeus_1789031982831.webp'        // Bölge 5 (41-50): Zeus & Athena (Olimpos Panteonu Zirvesi)
         };
 
         var ZONE_BACKGROUNDS = {
@@ -12104,11 +12170,11 @@
             const lvl = levelNum || (typeof gameState !== 'undefined' && gameState.currentPlayingLevel) || 1;
             const zone = getZoneForLevel(lvl);
             if (zone === 1) return 'Assets/Art/hero_arkenya.jpg';
-            if (zone === 2) return 'Assets/Art/hero_thalor_1789032663594.png';
-            if (zone === 3) return 'Assets/Art/hero_asterion_1789032622044.png';
-            if (zone === 4) return 'Assets/Art/hero_nyra_1789032644250.png';
+            if (zone === 2) return 'Assets/Art/hero_thalor_1789032663594.webp';
+            if (zone === 3) return 'Assets/Art/hero_asterion_1789032622044.webp';
+            if (zone === 4) return 'Assets/Art/hero_nyra_1789032644250.webp';
             if (zone === 5) {
-                return (lvl <= 45) ? 'Assets/Art/hero_athena_1789032003209.png' : 'Assets/Art/hero_zeus_1789031982831.png';
+                return (lvl <= 45) ? 'Assets/Art/hero_athena_1789032003209.webp' : 'Assets/Art/hero_zeus_1789031982831.webp';
             }
             return 'Assets/Art/hero_arkenya.jpg';
         }
@@ -13332,44 +13398,49 @@
         const PENTATONIC_SCALE = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
         // getAudioContext declared in audio engine above
         function sfxMatchCascade(comboLevel = 1) {
-            const comboFile = 'tile_combo_0' + Math.min(Math.max(1, comboLevel), 4) + '.wav';
-            playCachedSound(comboFile, 0.55);
+            if (!isSfxEnabled) return;
+            // Eski mekanik tile_combo_0*.wav devre dışı — saf doğal arp/marimba akoru aktif
             try {
                 const ctx = getAudioContext();
                 if (!ctx || _activeSfxVoices >= MAX_ACTIVE_SFX_VOICES) return;
                 const now = ctx.currentTime;
 
-                const idx = Math.min(Math.max(0, comboLevel - 1), PENTATONIC_SCALE.length - 1);
-                const freq = PENTATONIC_SCALE[idx];
+                const warmCascade = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+                const idx = Math.min(Math.max(0, comboLevel - 1), warmCascade.length - 1);
+                const freq = warmCascade[idx];
+
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1500, now);
+                filter.connect(ctx.destination);
 
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(freq, now);
-                osc.frequency.exponentialRampToValueAtTime(freq * 1.018, now + 0.18);
+                osc.connect(gain);
+                gain.connect(filter);
 
-                gain.gain.setValueAtTime(0.24, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.16, now + 0.01);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.26);
 
                 osc.start(now);
-                osc.stop(now + 0.28);
+                osc.stop(now + 0.27);
 
-                // Harmonic fifth overtone on combo cascades (x2 and above)
+                // Kombo x2 ve üzerinde yumuşak beşli arp akoru
                 if (comboLevel >= 2) {
                     const harmOsc = ctx.createOscillator();
                     const harmGain = ctx.createGain();
+                    harmOsc.type = 'sine';
+                    harmOsc.frequency.setValueAtTime(freq * 1.498, now + 0.035);
                     harmOsc.connect(harmGain);
-                    harmGain.connect(ctx.destination);
-                    harmOsc.type = 'triangle';
-                    const fifthFreq = freq * 1.498;
-                    harmOsc.frequency.setValueAtTime(fifthFreq, now + 0.03);
-                    harmGain.gain.setValueAtTime(0.11, now + 0.03);
-                    harmGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-                    harmOsc.start(now + 0.03);
-                    harmOsc.stop(now + 0.26);
+                    harmGain.connect(filter);
+                    harmGain.gain.setValueAtTime(0.0001, now + 0.035);
+                    harmGain.gain.linearRampToValueAtTime(0.08, now + 0.045);
+                    harmGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
+                    harmOsc.start(now + 0.035);
+                    harmOsc.stop(now + 0.29);
                 }
             } catch(e) {}
         }
@@ -14588,6 +14659,13 @@
             if (modal) {
                 modal.classList.remove('active');
                 modal.style.display = '';
+            }
+            if (modalId === 'modal-save-me' && isLevelEnding && gameMoves <= 0 && !window._saveMeResolved) {
+                if (typeof declineSaveMe === 'function') {
+                    declineSaveMe();
+                } else {
+                    isLevelEnding = false;
+                }
             }
         }
 
@@ -15815,14 +15893,20 @@
 
         function getStageMathematicalGemValue(lvl) {
             lvl = Math.max(1, Math.min(50, Number(lvl || (typeof gameState !== 'undefined' && gameState ? gameState.currentPlayingLevel : 1) || 1)));
-            // 1-50. Bölümler için bölüm bölüm artan zorluk eğrisi:
-            // Her bölümde temel taş değeri kademeli düşer; 31+ bölümlerde kombo, 36-50 arası Zırh / Ek Hamle stratejisi belirleyici olur.
+            // 1-50. Bölümler için dengeli zorluk eğrisi (18-27 hamlelik kısa mobil oturumlara tam uyumlu):
+            // 1-35 arası ekipmansız 3-15 hamle kala geçilebilir; 36-50 (özellikle 40 & 50 Boss) Zırh + Güçlendirme ile 4+ hamle kala geçilebilir.
             const ld = (typeof LEVEL_DATA !== 'undefined' && LEVEL_DATA[lvl]) ? LEVEL_DATA[lvl] : { targetScore: 4500, maxMoves: 18 };
             const avgPerMove = (ld.targetScore || 4500) / Math.max(12, ld.maxMoves || 18);
-            const progressiveDifficulty = Math.max(0.50, 1.0 - Math.max(0, lvl - 1) * 0.0102);
-            // Kademe kalibrasyonu: 31-35 heyecanlı (1-3 hamle kala), 36-40 near-miss (%85-95 / reklam-zırh teşviki), 41-50 ustalık + takviye odaklı
-            const tierCalib = (lvl >= 45) ? 0.72 : (lvl >= 41 ? 0.76 : (lvl >= 36 ? 0.82 : (lvl >= 31 ? 0.90 : 1.0)));
-            return Math.max(25, Math.round(((avgPerMove * 0.42) / 3) * progressiveDifficulty * tierCalib));
+            const effGemsPerMove = 6.24; // 5.2 taş/hamle * 1.20 ortalama kombo
+            let targetRatio;
+            if (lvl <= 35) {
+                // Bölüm 1'de ~1.42x (rahat başlangıç) -> Bölüm 35'te ~1.22x (heyecanlı 3-5 hamle kala bitiş)
+                targetRatio = 1.42 - ((lvl - 1) / 34) * 0.20;
+            } else {
+                // Bölüm 36-50: Ekipmansız çok zor (~0.94x - 0.90x), Olimpos Zırhı + Güçlendirme ile %100 geçilebilir (4-8 hamle kala)
+                targetRatio = 0.96 - ((lvl - 36) / 14) * 0.06;
+            }
+            return Math.max(25, Math.round((avgPerMove / effGemsPerMove) * targetRatio));
         }
 
         function addCappedMoveScore(rawEarned) {
@@ -17259,19 +17343,25 @@
 
                 renderGrid();
 
-                // Smooth GPU falling cascade animation on refilled & fallen gems
+                // Smooth GPU falling cascade animation batched via rAF on refilled & fallen gems
                 if (cells && droppedIndices.length > 0) {
-                    droppedIndices.forEach(idx => {
-                        if (cells[idx]) {
-                            cells[idx].classList.remove('exploding');
-                            cells[idx].classList.add('falling');
+                    requestAnimationFrame(() => {
+                        for (let i = 0; i < droppedIndices.length; i++) {
+                            const cEl = cells[droppedIndices[i]];
+                            if (cEl) {
+                                cEl.classList.remove('exploding');
+                                cEl.classList.add('falling');
+                            }
                         }
                     });
                     setTimeout(() => {
-                        droppedIndices.forEach(idx => {
-                            if (cells[idx]) cells[idx].classList.remove('falling');
+                        requestAnimationFrame(() => {
+                            for (let i = 0; i < droppedIndices.length; i++) {
+                                const cEl = cells[droppedIndices[i]];
+                                if (cEl) cEl.classList.remove('falling');
+                            }
                         });
-                    }, 200);
+                    }, 185);
                 }
                 
                 // Check matches again for cascade!
@@ -17855,6 +17945,7 @@
             try {
                 const gridEl = document.getElementById('game-grid');
                 if (!gridEl) return;
+                if (gridEl.querySelectorAll('.sky-lightning-bolt-svg').length >= 6) return;
                 const cellW = (gridEl.clientWidth || 320) / 8;
                 const cellH = (gridEl.clientHeight || 320) / 8;
                 const tx = Math.round((targetC + 0.5) * cellW);
@@ -17905,6 +17996,7 @@
             try {
                 const gridEl = document.getElementById('game-grid');
                 if (!gridEl) return;
+                if (gridEl.querySelectorAll('.elemental-impact-burst').length >= 6) return;
                 const cellW = (gridEl.clientWidth || 320) / 8;
                 const cellH = (gridEl.clientHeight || 320) / 8;
                 const cx = Math.round((targetC + 0.5) * cellW);
@@ -17983,7 +18075,16 @@
         }
 
         function usePowerup(godType) {
-            if (isLevelEnding) return;
+            if (isLevelEnding) {
+                const saveMeOpen = document.getElementById('modal-save-me')?.classList.contains('active');
+                const defeatOpen = document.getElementById('modal-defeat')?.classList.contains('active');
+                const victoryOpen = document.getElementById('modal-victory')?.classList.contains('active');
+                if (gameMoves <= 0 && !saveMeOpen && !defeatOpen && !victoryOpen && gameScore < gameTarget) {
+                    isLevelEnding = false;
+                } else {
+                    return;
+                }
+            }
 
             // Mobil Kilit Çözücü: Eğer tahtada patlayan hücre yoksa ama bayraklar takılı kalmışsa zorla aç!
             if (isSwapping || isCascading) {
@@ -18310,14 +18411,45 @@
 
             // 30. Bölüm öncesi: 3 seçenekten YALNIZCA 1 tanesi seçilebilir (otomatik dağıtım yok)
             const willSelect = !preLevelBoosters[type];
+            const preBoosterCosts = { moves: 180, bomb: 240, armor: 320 };
+            const reqGold = preBoosterCosts[type] || 180;
+            if (willSelect && ((gameState && gameState.gold) || 0) < reqGold) {
+                const isEn = (typeof gameState !== 'undefined' && gameState && gameState.language === 'en');
+                if (typeof showToast === 'function') {
+                    showToast(
+                        isEn
+                            ? `💰 Not enough Gold! You need ${reqGold} Gold for this boost.`
+                            : `💰 Yetersiz Altın! Bu takviye için ${reqGold} Altın gerekli.`,
+                        'warning'
+                    );
+                }
+                return;
+            }
             ['moves', 'bomb', 'armor'].forEach(k => {
                 preLevelBoosters[k] = (k === type) ? willSelect : false;
                 const c = document.getElementById(`chip-prebooster-${k}`);
                 if (c) {
-                    if (preLevelBoosters[k]) c.classList.add('selected');
-                    else c.classList.remove('selected');
+                    if (preLevelBoosters[k]) {
+                        c.classList.add('selected');
+                        c.style.borderColor = '#facc15';
+                        c.style.background = 'rgba(245, 197, 66, 0.22)';
+                        c.style.boxShadow = '0 0 12px rgba(245, 197, 66, 0.4)';
+                    } else {
+                        c.classList.remove('selected');
+                        c.style.borderColor = (k === 'armor') ? 'rgba(245,197,66,0.4)' : 'rgba(255,255,255,0.18)';
+                        c.style.background = (k === 'armor') ? 'rgba(245,197,66,0.09)' : 'rgba(255,255,255,0.05)';
+                        c.style.boxShadow = 'none';
+                    }
                 }
             });
+            if (willSelect && typeof showToast === 'function') {
+                const labels = {
+                    moves: '🏹 +3 Hamle seçildi — bölüm başlarken eklenecek!',
+                    bomb: '🔥 Ares Alev Mührü seçildi — başlangıçta tahtaya yerleşecek!',
+                    armor: '🛡️ Olimpos Zırhı seçildi — bölümde +%25 skor aktif olacak!'
+                };
+                showToast(labels[type] || '⚡ Takviye seçildi!', 'success');
+            }
         }
 
         function renderGrid() {
@@ -18376,7 +18508,16 @@
                 showToast(t('toast_hero_ability_charge_hint', { gauge: Math.floor(gameGauge) }), "info");
                 return;
             }
-            if (isLevelEnding) return;
+            if (isLevelEnding) {
+                const saveMeOpen = document.getElementById('modal-save-me')?.classList.contains('active');
+                const defeatOpen = document.getElementById('modal-defeat')?.classList.contains('active');
+                const victoryOpen = document.getElementById('modal-victory')?.classList.contains('active');
+                if (gameMoves <= 0 && !saveMeOpen && !defeatOpen && !victoryOpen && gameScore < gameTarget) {
+                    isLevelEnding = false;
+                } else {
+                    return;
+                }
+            }
             if (isSwapping || isCascading) {
                 const activePops = document.querySelectorAll('.cell.exploding, .cell.falling');
                 if (activePops.length === 0) {
@@ -18726,6 +18867,11 @@
         }
 
         function updateMovesDisplay() {
+            const lvlLblEl = document.getElementById('game-level-lbl');
+            if (lvlLblEl && (lvlLblEl.innerText.includes('...') || !lvlLblEl.innerText.trim())) {
+                const curL = (gameState && (gameState.currentPlayingLevel || gameState.unlockedLevel)) || 1;
+                lvlLblEl.innerText = ((typeof gameState !== 'undefined' && gameState.language === 'en') ? `STAGE ${curL}` : `BÖLÜM ${curL}`);
+            }
             const el = document.getElementById('game-moves');
             if (!el) return;
             el.innerText = gameMoves; el.textContent = gameMoves;
@@ -18851,7 +18997,8 @@
                 if (window._processedMoveTxIds.has(txId)) return false;
                 window._processedMoveTxIds.add(txId);
             }
-            closeModal('modal-save-me');
+            window._saveMeResolved = true;
+            closeModal('modal-save-me', true);
             modifyGameMoves(movesToAdd, 'clutch_recovery');
             isLevelEnding = false;
             spawnFloatingCombo(comboText);
@@ -18908,8 +19055,51 @@
                 }
                 sfxDefeat();
                 triggerHaptic('medium');
+                window._saveMeResolved = false;
                 prepareSaveMeModal(isNearMiss);
+                updateSaveMeRescueButton();
                 openModal('modal-save-me');
+            }
+        }
+
+        function updateSaveMeRescueButton() {
+            const btn = document.getElementById('btn-save-me-rescue');
+            const lbl = document.getElementById('btn-save-me-rescue-text');
+            if (!btn || !lbl) return;
+            const curLvl = (gameState && gameState.currentPlayingLevel) || 1;
+            const activeHId = (gameState && gameState.selectedHero) || 'arkenya';
+            const hProf = (typeof getHeroAbilityProfile === 'function') ? getHeroAbilityProfile(activeHId) : { maxUses: 1 };
+            const heroReady = (curLvl >= 5) && (typeof gameGauge !== 'undefined' && gameGauge >= 100) && ((window._heroAbilityUsesThisStage || 0) < hProf.maxUses);
+            const boosterKeys = ['zeus', 'athena', 'hermes', 'ares'];
+            const readyBooster = boosterKeys.find(k => (gameState && gameState.inventory && (gameState.inventory[k] || 0) > 0) && curLvl >= ((typeof BOOSTER_UNLOCKS !== 'undefined' && BOOSTER_UNLOCKS[k]) || 1));
+            const isEn = (typeof gameState !== 'undefined' && gameState.language === 'en');
+            if (heroReady) {
+                btn.style.display = 'flex';
+                btn.dataset.rescueMode = 'hero';
+                lbl.textContent = isEn ? 'USE READY HERO ABILITY!' : 'HAZIR KAHRAMAN GÜCÜNÜ KULLAN!';
+            } else if (readyBooster) {
+                btn.style.display = 'flex';
+                btn.dataset.rescueMode = 'booster';
+                btn.dataset.rescueBooster = readyBooster;
+                lbl.textContent = isEn ? `USE READY ${readyBooster.toUpperCase()} BOOSTER!` : `HAZIR ${readyBooster.toUpperCase()} EKİPMANINI KULLAN!`;
+            } else {
+                btn.style.display = 'none';
+                btn.dataset.rescueMode = '';
+            }
+        }
+
+        function useReadyRescueFromSaveMe() {
+            const btn = document.getElementById('btn-save-me-rescue');
+            if (!btn) return;
+            const mode = btn.dataset.rescueMode;
+            const booster = btn.dataset.rescueBooster;
+            window._saveMeResolved = true;
+            closeModal('modal-save-me', true);
+            isLevelEnding = false;
+            if (mode === 'hero' && typeof useAbility === 'function') {
+                useAbility();
+            } else if (mode === 'booster' && booster && typeof usePowerup === 'function') {
+                usePowerup(booster);
             }
         }
 
@@ -19336,6 +19526,28 @@
             const banner = document.getElementById('bonus-time-banner');
             if (banner) banner.remove();
 
+            // Tahtada kalan tüm 4'lü, Bomba ve 5'li özel taşların puanlarını eksiksiz ekle
+            if (typeof specialGrid !== 'undefined' && Array.isArray(specialGrid)) {
+                let clearedSpecials = false;
+                for (let sr = 0; sr < 8; sr++) {
+                    for (let sc = 0; sc < 8; sc++) {
+                        const st = specialGrid[sr] && specialGrid[sr][sc];
+                        if (st) {
+                            const bonus = (st === 'color_bomb' || st === 'zeus_orb' || st === 'color') ? 750 : ((st === 'bomb' || st === 'wrapped') ? 500 : 350);
+                            gameScore += bonus;
+                            specialGrid[sr][sc] = null;
+                            clearedSpecials = true;
+                        }
+                    }
+                }
+                if (clearedSpecials) {
+                    const scoreElS = document.getElementById('game-score');
+                    if (scoreElS) scoreElS.innerText = gameScore.toLocaleString();
+                    updateStarProgressBar();
+                    if (typeof renderGrid === 'function') renderGrid();
+                }
+            }
+
             // Kullanılmamış özellikleri de atlamadan ek puana çevir ve sağ panelden temizle
             const curLvlSkip = (typeof gameState === 'object' && gameState && gameState.currentPlayingLevel) ? gameState.currentPlayingLevel : 1;
             const skipBoosterMeta = [
@@ -19377,19 +19589,27 @@
 
         function triggerEndLevelCascade() {
             const screen = document.getElementById('screen-gameplay');
-            if (screen && !document.getElementById('bonus-time-banner') && gameMoves > 0) {
+            let hasBoardSpecials = false;
+            if (typeof specialGrid !== 'undefined' && Array.isArray(specialGrid)) {
+                for (let sr = 0; sr < 8 && !hasBoardSpecials; sr++) {
+                    for (let sc = 0; sc < 8 && !hasBoardSpecials; sc++) {
+                        if (specialGrid[sr] && specialGrid[sr][sc]) hasBoardSpecials = true;
+                    }
+                }
+            }
+            if (screen && !document.getElementById('bonus-time-banner') && (gameMoves > 0 || hasBoardSpecials)) {
                 const banner = document.createElement('div');
                 banner.id = 'bonus-time-banner';
                 banner.className = 'bonus-time-banner';
                 banner.onclick = skipBonusTimeCelebration;
                 banner.innerHTML = `
                     <div style="font-size: 14.5px; font-weight: 900; color: #ffe885; text-shadow: 0 0 10px #f5c542; letter-spacing: 1px;">⚡ OLİMPOS KUTSAMASI! ⚡</div>
-                    <div style="font-size: 10px; color: #ffffff; opacity: 0.9; margin-top: 4px;">Kalan Hamleler Skora Dönüşüyor • Dokun ve Geç ⏩</div>
+                    <div style="font-size: 10px; color: #ffffff; opacity: 0.9; margin-top: 4px;">Kombolar & Kalan Hamleler Skora Dönüşüyor • Dokun ve Geç ⏩</div>
                 `;
                 screen.appendChild(banner);
             }
 
-            // FAZ 1: Önce tahtada oyuncunun ürettiği mevcut özel taşları (Şimşek, Bomba, Zeus Küresi) sırayla patlat!
+            // FAZ 1: Önce tahtada oyuncunun ürettiği mevcut özel taşları (4'lü Çizgili, Bomba, 5'li Zeus Küresi) gerçek efektleriyle patlat!
             const cells = document.getElementById('game-grid') ? document.getElementById('game-grid').children : null;
             let foundSpecial = null;
             if (typeof specialGrid !== 'undefined' && Array.isArray(specialGrid)) {
@@ -19405,20 +19625,64 @@
             if (foundSpecial) {
                 const { r, c, type } = foundSpecial;
                 specialGrid[r][c] = null;
-                const idx = r * 8 + c;
-                if (cells && cells[idx]) {
-                    cells[idx].classList.add('exploding');
-                    spawnLaserBeam(r, 'h');
-                    spawnLaserBeam(c, 'v');
-                    setTimeout(() => {
-                        if (cells[idx]) cells[idx].classList.remove('exploding');
-                    }, 320);
+                const affectedIndices = new Set([r * 8 + c]);
+                let specialBonus = 350;
+                let bonusLabel = "⚡ +350 4'LÜ KOMBO!";
+
+                if (type === 'color_bomb' || type === 'zeus_orb' || type === 'color') {
+                    specialBonus = 750;
+                    bonusLabel = "⚡ +750 5'Lİ ZEUS KÜRESİ!";
+                    const targetColor = (gridData[r] && gridData[r][c]) || (GEM_TYPES && GEM_TYPES[0]);
+                    let bolts = 0;
+                    for (let tr = 0; tr < 8; tr++) {
+                        for (let tc = 0; tc < 8; tc++) {
+                            if (gridData[tr] && gridData[tr][tc] === targetColor) {
+                                affectedIndices.add(tr * 8 + tc);
+                                if (bolts < 6 && typeof spawnSkyLightningBolt === 'function') {
+                                    spawnSkyLightningBolt(tr, tc, '#ffe885');
+                                    bolts++;
+                                }
+                            }
+                        }
+                    }
+                    try { if (typeof sfxZeusOrb === 'function') sfxZeusOrb(); } catch(e) {}
+                    try { if (typeof triggerScreenShake === 'function') triggerScreenShake('heavy'); } catch(e) {}
+                } else if (type === 'bomb' || type === 'wrapped') {
+                    specialBonus = 500;
+                    bonusLabel = "💥 +500 BOMBA PATLAMASI!";
+                    for (let dr = -1; dr <= 1; dr++) {
+                        for (let dc = -1; dc <= 1; dc++) {
+                            const nr = r + dr, nc = c + dc;
+                            if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                                affectedIndices.add(nr * 8 + nc);
+                            }
+                        }
+                    }
+                    if (typeof spawnElementalImpactVfx === 'function') spawnElementalImpactVfx('fire', r, c);
+                    try { if (typeof triggerScreenShake === 'function') triggerScreenShake('medium'); } catch(e) {}
+                } else if (type === 'line_v') {
+                    specialBonus = 350;
+                    bonusLabel = "⚡ +350 DİKEY 4'LÜ KOMBO!";
+                    for (let nr = 0; nr < 8; nr++) affectedIndices.add(nr * 8 + c);
+                    if (typeof spawnLaserBeam === 'function') spawnLaserBeam(c, 'v');
+                } else {
+                    specialBonus = 350;
+                    bonusLabel = "⚡ +350 YATAY 4'LÜ KOMBO!";
+                    for (let nc = 0; nc < 8; nc++) affectedIndices.add(r * 8 + nc);
+                    if (typeof spawnLaserBeam === 'function') spawnLaserBeam(r, 'h');
                 }
-                const specialBonus = (type === 'zeus_orb' || type === 'color') ? 600 : ((type === 'bomb' || type === 'wrapped') ? 450 : 350);
+
+                if (cells) {
+                    affectedIndices.forEach(idx => {
+                        if (cells[idx]) cells[idx].classList.add('exploding');
+                    });
+                }
+
                 gameScore += specialBonus;
-                document.getElementById('game-score').innerText = gameScore.toLocaleString();
+                const scoreElSp = document.getElementById('game-score');
+                if (scoreElSp) scoreElSp.innerText = gameScore.toLocaleString();
                 updateStarProgressBar();
-                spawnFloatingScore("⚡ +" + specialBonus + " ÖZEL PATLAMA!");
+                spawnFloatingScore(bonusLabel);
                 triggerHaptic('medium');
                 try {
                     const ctx = getAudioContext();
@@ -19436,7 +19700,16 @@
                         osc.stop(ctx.currentTime + 0.28);
                     }
                 } catch(e) {}
-                setTimeout(triggerEndLevelCascade, 260);
+
+                setTimeout(() => {
+                    if (cells) {
+                        affectedIndices.forEach(idx => {
+                            if (cells[idx]) cells[idx].classList.remove('exploding');
+                        });
+                    }
+                    if (typeof renderGrid === 'function') renderGrid();
+                    triggerEndLevelCascade();
+                }, 320);
                 return;
             }
 
@@ -19619,7 +19892,8 @@
             setTimeout(triggerEndLevelCascade, 200);
         }
 
-                function declineSaveMe() {
+        function declineSaveMe() {
+            window._saveMeResolved = true;
             clearActiveMatchSession();
             closeModal('modal-save-me', true);
             if (gameState) {
@@ -20640,20 +20914,65 @@
             updateStoreUI();
         }
 
+        function purchaseNoAdsWithGems(gemCost = 250) {
+            if (gameState && gameState.noAds) {
+                showToast("👑 Reklamsız Macera Pass zaten aktif!", "info");
+                return;
+            }
+            if ((gameState.gems || 0) < gemCost) {
+                showToast(`💎 Yetersiz Kutsal Elmas! Gereken: ${gemCost} 💎`, "error");
+                return;
+            }
+            gameState.gems -= gemCost;
+            applyIAPBundle('no_ads');
+            try { localStorage.setItem('arkenya_has_no_ads', 'true'); } catch(e) {}
+            triggerHaptic('heavy');
+            saveGame();
+            syncAllHUDs();
+            if (typeof updateStoreUI === 'function') updateStoreUI();
+            showToast("🚫 Reklamsız Macera Pass başarıyla aktif edildi!", "success");
+        }
+
+        function purchaseStoreBundleWithCurrency(bundleId, currency, cost, title, oneTime = false) {
+            if (oneTime) {
+                if (!Array.isArray(gameState.purchasedBundles)) gameState.purchasedBundles = [];
+                if (gameState.purchasedBundles.includes(bundleId)) {
+                    showToast("⚡ Bu paket hesap başına yalnızca 1 kez alınabilir!", "info");
+                    return;
+                }
+            }
+            if (currency === 'gold') {
+                if ((gameState.gold || 0) < cost) {
+                    showToast(`🪙 Yetersiz Altın! Gereken: ${cost.toLocaleString()} 🪙`, "error");
+                    return;
+                }
+                gameState.gold -= cost;
+            } else if (currency === 'gems') {
+                if ((gameState.gems || 0) < cost) {
+                    showToast(`💎 Yetersiz Kutsal Elmas! Gereken: ${cost.toLocaleString()} 💎`, "error");
+                    return;
+                }
+                gameState.gems -= cost;
+            }
+            if (oneTime) gameState.purchasedBundles.push(bundleId);
+            applyIAPBundle(bundleId);
+            triggerHaptic('heavy');
+            saveGame();
+            syncAllHUDs();
+            if (typeof updateStoreUI === 'function') updateStoreUI();
+            showToast(`${title} başarıyla hesabına tanımlandı! ⚡`, "success");
+        }
+
         function applyIAPBundle(bundleId) {
             if (bundleId === 'starter_bundle') {
-                gameState.gems = (gameState.gems || 0) + 250;
-                gameState.gold = (gameState.gold || 0) + 2500;
+                gameState.gems = (gameState.gems || 0) + 15;
                 if (!gameState.inventory) gameState.inventory = { zeus: 0, athena: 0 };
                 gameState.inventory.zeus = (gameState.inventory.zeus || 0) + 2;
                 gameState.inventory.athena = (gameState.inventory.athena || 0) + 2;
-                gameState.inventory.hermes = (gameState.inventory.hermes || 0) + 2;
-                gameState.inventory.ares = (gameState.inventory.ares || 0) + 1;
                 gameState.energy = gameState.maxEnergy || 5;
                 spawnFloatingCombo("⚡ BAŞLANGIÇ PAKETİ KAZANILDI!");
             } else if (bundleId === 'no_ads') {
                 gameState.noAds = true;
-                gameState.gems = (gameState.gems || 0) + 50;
                 spawnFloatingCombo("🚫 REKLAMLAR KALDIRILDI!");
             } else if (bundleId === 'infinite_energy') {
                 gameState.energy = (gameState.maxEnergy || 5) + 20;
@@ -20662,7 +20981,7 @@
                 gameState.gems = (gameState.gems || 0) + 60;
                 spawnFloatingCombo("💎 60 KUTSAL ELMAS EKLENDİ!");
             } else if (bundleId === 'gems_chest') {
-                gameState.gems = (gameState.gems || 0) + 250;
+                gameState.gems = (gameState.gems || 0) + 25;
                 if (!gameState.inventory) gameState.inventory = { zeus: 0, athena: 0 };
                 gameState.inventory.zeus = (gameState.inventory.zeus || 0) + 1;
                 spawnFloatingCombo("💎 KUTSAL ELMAS SANDIĞI AÇILDI!");
@@ -21559,20 +21878,20 @@
             // AdMob Production & Test Unit IDs
             adUnitIds: {
                 rewarded: {
-                    android: 'ca-app-pub-5447184164278795/1119736397', // Arkenya_Rewarded_Life (Ek Can & Ödül)
+                    android: 'ca-app-pub-5447184164278795/4652766578', // Arkenya_Rewarded (Ek Can & Ödül)
                     ios: 'ca-app-pub-3940256099942544/1712485313'
                 },
                 rewardedExtraMove: {
-                    android: 'ca-app-pub-5447184164278795/3554328047', // Arkenya_Rewarded_ExtraMove (Ek Hamle)
+                    android: 'ca-app-pub-5447184164278795/4652766578', // Arkenya_Rewarded (Ek Hamle)
                     ios: 'ca-app-pub-3940256099942544/1712485313'
                 },
                 rewardedCoins: {
-                    android: 'ca-app-pub-5447184164278795/1127560974', // Arkenya_Rewarded_Coins (Altın Kazanma & 2X Zafer Ödülü)
+                    android: 'ca-app-pub-5447184164278795/4652766578', // Arkenya_Rewarded (Altın Kazanma & 2X Zafer Ödülü)
                     ios: 'ca-app-pub-3940256099942544/1712485313'
                 },
                 interstitial: {
-                    android: 'ca-app-pub-3940256099942544/1033173712', // Google Official Test Interstitial
-                    ios: 'ca-app-pub-3940256099942544/4411468910'
+                    android: '', // Kullanıcı dostu mod: zorunlu ara geçiş reklamı kapalı
+                    ios: ''
                 }
             },
 
@@ -21630,6 +21949,9 @@
 
             // INTERSTITIAL ADS (Geçiş Reklamları - Bölüm Aralarında)
             showInterstitialAd: async function(placement = 'map_return', onClosed = null) {
+                // Kullanıcı dostu politika: oyuna giriş/çıkış ve bölüm aralarında zorunlu geçiş reklamı gösterilmez
+                if (typeof onClosed === 'function') onClosed();
+                return false;
                 // KURAL 1: Reklamsız paket (No-Ads / VIP Pass) sahiplerine ASLA geçiş reklamı gösterilmez!
                 if (gameState && gameState.noAds) {
                     if (typeof onClosed === 'function') onClosed();
