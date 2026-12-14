@@ -86,7 +86,7 @@
             display: flex;
             flex-direction: column;
             padding-top: max(env(safe-area-inset-top, 0px), 0px);
-            padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px);
+            padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px);
             padding-left: max(env(safe-area-inset-left, 0px), 0px);
             padding-right: max(env(safe-area-inset-right, 0px), 0px);
             border-radius: 0 !important;
@@ -2473,7 +2473,7 @@
 
         .emulator-container {
             padding-top: max(env(safe-area-inset-top, 0px), 0px);
-            padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px);
+            padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px);
             padding-left: max(env(safe-area-inset-left, 0px), 0px);
             padding-right: max(env(safe-area-inset-right, 0px), 0px);
         }
@@ -2670,7 +2670,7 @@
             pointer-events: none;
             z-index: 120;
             will-change: transform, opacity;
-            animation: zeusArrowFlashH 0.25s cubic-bezier(0.15, 0.9, 0.3, 1.2) forwards;
+            animation: zeusArrowFlashH 0.44s cubic-bezier(0.15, 0.9, 0.3, 1.2) forwards;
         }
         .zeus-arrow-v {
             position: absolute;
@@ -2682,7 +2682,7 @@
             pointer-events: none;
             z-index: 120;
             will-change: transform, opacity;
-            animation: zeusArrowFlashV 0.25s cubic-bezier(0.15, 0.9, 0.3, 1.2) forwards;
+            animation: zeusArrowFlashV 0.44s cubic-bezier(0.15, 0.9, 0.3, 1.2) forwards;
         }
         @keyframes zeusArrowFlashH {
             0% { opacity: 0; transform: scaleY(0.2) translate3d(0, 0, 0); }
@@ -2708,7 +2708,7 @@
             pointer-events: none;
             z-index: 115;
             will-change: transform, opacity;
-            animation: quakeWaveExpand 0.26s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+            animation: quakeWaveExpand 0.46s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
         }
         @keyframes quakeWaveExpand {
             0% { transform: translate3d(-50%, -50%, 0) scale(0.2); opacity: 1; }
@@ -2728,7 +2728,7 @@
             pointer-events: none;
             z-index: 125;
             will-change: transform, opacity;
-            animation: flameBurstAnim 0.26s cubic-bezier(0.1, 0.9, 0.2, 1.2) forwards;
+            animation: flameBurstAnim 0.46s cubic-bezier(0.1, 0.9, 0.2, 1.2) forwards;
         }
         @keyframes flameBurstAnim {
             0% { transform: translate3d(-50%, -50%, 0) scale(0.3); opacity: 1; }
@@ -6069,7 +6069,7 @@
             pointer-events: none;
             z-index: 95;
             overflow: visible;
-            animation: skyBoltFlash 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: skyBoltFlash 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             will-change: transform, opacity;
         }
         @keyframes skyBoltFlash {
@@ -6172,7 +6172,6 @@
 </style>
     <!-- Stüdyo Kalitesinde Çift Dilli (TR & EN) Kahraman & Anlatıcı Ses Paketi (Android Case-Sensitive Assets + Fallback) -->
     <script src="Assets/audio/narrator_audio_data.js"></script>
-    <script src="assets/audio/narrator_audio_data.js" defer></script>
         </head>
 <body class="mainmenu-view">
 
@@ -7103,7 +7102,7 @@
                 <!-- MYTHIC BOSS BATTLE HUD (Sadece Boss Bölümlerinde: 10, 20, 30, 40, 50) -->
                 <div class="boss-battle-hud" id="boss-battle-hud" style="display: none;">
                     <div class="boss-avatar-frame" id="boss-avatar-frame">
-                        <span class="boss-avatar-icon" id="boss-avatar-icon">💀</span>
+                        <span class="boss-avatar-icon" id="boss-avatar-icon">🔮</span>
                     </div>
                     <div class="boss-hud-info">
                         <div class="boss-hud-name-row">
@@ -7180,7 +7179,7 @@
                         <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 6px;">
                             <div style="display: flex; align-items: center; gap: 4px;">
                                 <span id="game-hero-icon" style="font-size: 13px;">⚔️</span>
-                                <span style="font-size: 9.5px; color: var(--gold-light); font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase;" id="game-ability-name">İlahi Darbe</span>
+                                <span style="font-size: 9.5px; color: var(--gold-light); font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase;" id="game-ability-name">Olimpos Kılıcı</span>
                             </div>
                             <div style="font-size: 9px; color: #cbd5e1; font-weight: 800;" id="game-gauge-txt">0%</div>
                         </div>
@@ -7222,7 +7221,7 @@
             <!-- MODAL: SETTINGS (Ayarlar ve Oyun Sıfırlama) -->
             <div class="modal-overlay" id="modal-settings">
                 <div class="modal-card" style="width: 90%; max-width: 380px; padding: 20px 18px; box-sizing: border-box; text-align: center; border: 1.5px solid var(--gold-primary); background: radial-gradient(circle at top, #151e33 0%, #090e1c 100%); box-shadow: 0 16px 45px rgba(0,0,0,0.9), 0 0 25px rgba(245,197,66,0.15); border-radius: 20px; max-height: 94vh; overflow-y: auto;">
-                    <div class="modal-close" onclick="closeModal('modal-settings')">✕</div>
+                    <div class="modal-close" onclick="closeModal('modal-settings', true)">✕</div>
                     <div style="margin-bottom: 6px;">
                         <svg viewBox="0 0 24 24" style="width: 36px; height: 36px; fill: none; stroke: url(#mythicGoldGrad); stroke-width: 1.8; filter: drop-shadow(0 0 8px rgba(245, 197, 66, 0.6));">
                             <circle cx="12" cy="12" r="8" stroke-dasharray="2 2"/>
@@ -7254,7 +7253,7 @@
                         </div>
                         <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.04); padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08);">
                             <span style="font-size: 12.5px; font-weight: 700; color: #cbd5e1;" data-i18n="settings_profile">👤 Profil & Kahraman</span>
-                            <button class="btn-action-gold" style="padding: 4px 12px; font-size: 11.5px; height: 30px; width: auto; border-radius: 8px;" onclick="closeModal('modal-settings'); openProfileModal();" data-i18n="btn_edit">DÜZENLE</button>
+                            <button class="btn-action-gold" style="padding: 4px 12px; font-size: 11.5px; height: 30px; width: auto; border-radius: 8px;" onclick="closeModal('modal-settings', true); openProfileModal();" data-i18n="btn_edit">DÜZENLE</button>
                         </div>
                         <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.04); padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08);">
                             <span style="font-size: 12.5px; font-weight: 700; color: #cbd5e1;" data-i18n="settings_language">🌐 Oyun Dili (Language)</span>
@@ -7264,14 +7263,14 @@
 
                     <!-- OLİMPOS BAŞARIM VİTRİNİ -->
                     <div style="width: 100%; margin-bottom: 8px;">
-                        <button class="btn-action-sub" style="width: 100%; min-height: 44px; height: auto; padding: 10px 14px; font-size: 12px; font-weight: 800; background: rgba(245, 197, 66, 0.14); border: 1px solid rgba(245, 197, 66, 0.45); color: var(--gold-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 0; line-height: 1.25;" onclick="closeModal('modal-settings'); openAchievementsModal();">
+                        <button class="btn-action-sub" style="width: 100%; min-height: 44px; height: auto; padding: 10px 14px; font-size: 12px; font-weight: 800; background: rgba(245, 197, 66, 0.14); border: 1px solid rgba(245, 197, 66, 0.45); color: var(--gold-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 0; line-height: 1.25;" onclick="closeModal('modal-settings', true); openAchievementsModal();">
                             <span>🏅</span> <span data-i18n="btn_achievements">OLİMPOS BAŞARIM VİTRİNİ</span>
                         </button>
                     </div>
 
                     <!-- 12 OLİMPOSLU PANTEON REHBERİ -->
                     <div style="width: 100%; margin-bottom: 8px;">
-                        <button class="btn-action-sub" style="width: 100%; min-height: 44px; height: auto; padding: 10px 14px; font-size: 12px; font-weight: 800; background: rgba(0, 210, 255, 0.12); border: 1px solid rgba(0, 210, 255, 0.4); color: #38bdf8; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 0; line-height: 1.25;" onclick="closeModal('modal-settings'); openPantheonModal();">
+                        <button class="btn-action-sub" style="width: 100%; min-height: 44px; height: auto; padding: 10px 14px; font-size: 12px; font-weight: 800; background: rgba(0, 210, 255, 0.12); border: 1px solid rgba(0, 210, 255, 0.4); color: #38bdf8; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 0; line-height: 1.25;" onclick="closeModal('modal-settings', true); openPantheonModal();">
                             <span>🏛️</span> <span data-i18n="btn_pantheon_guide">12 OLİMPOSLU PANTEON REHBERİ</span>
                         </button>
                     </div>
@@ -7290,12 +7289,12 @@
                     </div>
 
                     <div style="width: 100%; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; margin-bottom: 8px;">
-                        <button class="btn-action" style="width: 100%; min-height: 44px; height: auto; padding: 10px 14px; font-size: 12px; font-weight: 800; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; border-radius: 10px; line-height: 1.25;" onclick="closeModal('modal-settings'); openModal('modal-confirm-reset');" data-i18n="btn_reset_game">
+                        <button class="btn-action" style="width: 100%; min-height: 44px; height: auto; padding: 10px 14px; font-size: 12px; font-weight: 800; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; border-radius: 10px; line-height: 1.25;" onclick="closeModal('modal-settings', true); openModal('modal-confirm-reset');" data-i18n="btn_reset_game">
                             🗑️ OYUNU & İLERLEMEYİ SIFIRLA
                         </button>
                     </div>
 
-                    <button class="btn-action-sub" style="width: 100%; min-height: 42px; height: auto; padding: 10px 14px; font-size: 12.5px; font-weight: 800; border-radius: 10px; margin-top: 0; line-height: 1.25;" onclick="closeModal('modal-settings')" data-i18n="btn_close">
+                    <button class="btn-action-sub" style="width: 100%; min-height: 42px; height: auto; padding: 10px 14px; font-size: 12.5px; font-weight: 800; border-radius: 10px; margin-top: 0; line-height: 1.25;" onclick="closeModal('modal-settings', true)" data-i18n="btn_close">
                         ✕ KAPAT
                     </button>
 
@@ -7510,7 +7509,7 @@
                             <div style="display: flex; align-items: center; gap: 8px;">
                                 <div id="preview-hero-icon" style="font-size: 22px;">⚡</div>
                                 <div style="flex: 1;">
-                                    <div id="preview-ability-title" style="font-size: 12px; font-weight: 900; color: #fff;">İLAHİ DARBE</div>
+                                    <div id="preview-ability-title" style="font-size: 12px; font-weight: 900; color: #fff;">OLİMPOS KILICI</div>
                                     <div id="preview-ability-desc" style="font-size: 10.5px; color: #cbd5e1; line-height: 1.3; margin-top: 2px;">
                                         Kombolarla sayacı %100 doldur, engelleri patlat!
                                     </div>
@@ -7522,7 +7521,7 @@
                         <div id="preview-preboosters-wrap" style="margin-bottom: 10px; background: rgba(0,0,0,0.3); border: 1px solid rgba(245, 197, 66, 0.2); border-radius: 12px; padding: 8px 10px;">
                             <div style="font-size: 10px; font-weight: 800; color: var(--gold-primary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;">
                                 <span>⚡ BÖLÜM TAKVİYELERİ</span>
-                                <span style="font-size: 9px; color: #94a3b8; font-weight: 600;">İsteğe Bağlı</span>
+                                <span id="preview-difficulty-advice" style="font-size: 9px; color: #38bdf8; font-weight: 800;">İsteğe Bağlı</span>
                             </div>
                             <div style="display: flex; gap: 8px;">
                                 <div id="chip-prebooster-moves" class="prebooster-chip" onclick="togglePreBooster('moves')" style="flex: 1; padding: 6px 6px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); cursor: pointer; text-align: center; transition: all 0.2s;">
@@ -7571,8 +7570,8 @@
 
                     <!-- Sticky Bottom Action Footer (Always Visible on Any Mobile Viewport) -->
                     <div class="modal-preview-footer-actions">
-                        <button id="btn-preview-start-play" class="btn-action btn-action-gold" style="height: 48px; font-size: 14.5px; width: 100%; margin-bottom: 6px;" onclick="startGameplay();">⚔️ OYUNA BAŞLA (⚡ 1 Can)</button>
-                        <button id="btn-preview-next-stage" class="btn-action-gold" style="display: none; height: 44px; font-size: 13.5px; width: 100%; margin-bottom: 6px; border-radius: 12px; background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); border: 1.5px solid #7dd3fc; color: #ffffff;" onclick="playNextStageFromPreview();">⏩ SONRAKİ BÖLÜME GEÇ ➔</button>
+                        <button id="btn-preview-start-play" class="btn-action btn-action-gold" style="min-height: 48px; height: auto; padding: 10px 14px; font-size: 13.5px; line-height: 1.25; white-space: normal; width: 100%; margin-bottom: 6px; display: flex; align-items: center; justify-content: center; text-align: center;" onclick="startGameplay();">⚔️ OYUNA BAŞLA (⚡ 1 Can)</button>
+                        <button id="btn-preview-next-stage" class="btn-action-gold" style="display: none; min-height: 44px; height: auto; padding: 10px 14px; font-size: 13px; line-height: 1.25; white-space: normal; width: 100%; margin-bottom: 6px; border-radius: 12px; background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); border: 1.5px solid #7dd3fc; color: #ffffff; text-align: center;" onclick="playNextStageFromPreview();">⏩ SONRAKİ BÖLÜME GEÇ ➔</button>
                         <button class="btn-action-sub" id="btn-preview-map" style="min-height: 42px; height: auto; padding: 10px 14px; font-size: 13px; font-weight: 800; border-radius: 12px; width: 100%; display: flex; align-items: center; justify-content: center; letter-spacing: 0.5px; line-height: 1.25;" onclick="closeModal('modal-level-preview', true);">⬅️ GERİ / ANA HARİTAYA DÖN</button>
                     </div> <!-- end .modal-preview-footer-actions -->
                 </div>
@@ -7902,7 +7901,8 @@
 
                         <!-- MODAL: SAVE ME (Ek Hamle & Zeus İlahi Kurtarışı) -->
             <div class="modal-overlay" id="modal-save-me">
-                <div class="modal-card" style="width: 90%; max-width: 380px; padding: 20px 18px; box-sizing: border-box; text-align: center; border: 1.5px solid var(--gold-primary); background: radial-gradient(circle at top, #151e33 0%, #090e1c 100%); box-shadow: 0 16px 45px rgba(0,0,0,0.9), 0 0 25px rgba(245,197,66,0.15); border-radius: 20px; max-height: 94vh; overflow-y: auto;">
+                <div class="modal-card" style="position: relative; width: 90%; max-width: 380px; padding: 20px 18px; box-sizing: border-box; text-align: center; border: 1.5px solid var(--gold-primary); background: radial-gradient(circle at top, #151e33 0%, #090e1c 100%); box-shadow: 0 16px 45px rgba(0,0,0,0.9), 0 0 25px rgba(245,197,66,0.15); border-radius: 20px; max-height: 94vh; overflow-y: auto;">
+                    <div class="modal-close" onclick="declineSaveMe()" aria-label="Kapat" style="position:absolute; top:12px; right:12px; z-index:5;">✕</div>
                     <div style="font-size: 42px; margin-bottom: 2px; animation: pulse 1s infinite alternate;">⚡</div>
                     <div class="modal-title" style="color: var(--gold-light); font-size: 19px; font-weight: 900; margin-bottom: 4px;">HAMLEN BİTTİ!</div>
                     <div id="save-me-status-msg" style="font-size: 12px; color: #e2e8f0; margin-bottom: 14px; line-height: 1.45;">
@@ -8509,33 +8509,33 @@
             return OLYMPUS_LEAGUES[0];
         }
 
-        // 19 Simüle Mitolojik Rakip Havuzu (Kullanıcı ile Birlikte Tam 20 Kişilik Menajerlik Ligi)
+        // 19 Gerçekçi Oyuncu Havuzu (Kullanıcı ile Birlikte Tam 20 Kişilik Dinamik Lig)
         const OLYMPUS_RIVALS_POOL = [
-            { name: "Alkeus", hero: "zeus", trait: "🔥 Formda" },
-            { name: "Kassandra", hero: "athena", trait: "⭐ Taktikçi" },
-            { name: "Leonidas", hero: "asterion", trait: "⚔️ Agresif" },
-            { name: "Helena", hero: "nyra", trait: "⚡ Çevik" },
-            { name: "Thales", hero: "thalor", trait: "🛡️ Savunmacı" },
-            { name: "Damon", hero: "arkenya", trait: "✨ Muhafız" },
-            { name: "Orion", hero: "zeus", trait: "🎯 Keskin" },
-            { name: "Hermia", hero: "athena", trait: "📖 Bilge" },
-            { name: "Aethel", hero: "nyra", trait: "🌪️ Fırtına" },
-            { name: "Perseus", hero: "asterion", trait: "🗡️ Avcı" },
-            { name: "Achilles", hero: "zeus", trait: "👑 Şampiyon" },
-            { name: "Atalanta", hero: "nyra", trait: "🏹 Rüzgar" },
-            { name: "Hector", hero: "thalor", trait: "🏰 Kale" },
-            { name: "Icarus", hero: "arkenya", trait: "☀️ Cesur" },
-            { name: "Midas", hero: "athena", trait: "💰 Zengin" },
-            { name: "Callisto", hero: "nyra", trait: "🌙 Gizemli" },
-            { name: "Castor", hero: "asterion", trait: "🐎 Hızlı" },
-            { name: "Pollux", hero: "zeus", trait: "⚡ Güçlü" },
-            { name: "Evander", hero: "thalor", trait: "⛰️ Dev" }
+            { name: "Kaan_TR", hero: "zeus", trait: "🔥 Formda" },
+            { name: "ZeynepM", hero: "athena", trait: "⭐ Taktikçi" },
+            { name: "EmreK34", hero: "asterion", trait: "⚔️ Agresif" },
+            { name: "Selin_Art", hero: "nyra", trait: "⚡ Çevik" },
+            { name: "Mertcan06", hero: "thalor", trait: "🛡️ Savunmacı" },
+            { name: "ElifY", hero: "arkenya", trait: "✨ Muhafız" },
+            { name: "Burak_Pro", hero: "zeus", trait: "🎯 Keskin" },
+            { name: "DenizS", hero: "athena", trait: "📖 Bilge" },
+            { name: "Caner_99", hero: "nyra", trait: "🌪️ Fırtına" },
+            { name: "Ece_K", hero: "asterion", trait: "🗡️ Avcı" },
+            { name: "HakanB", hero: "zeus", trait: "👑 Şampiyon" },
+            { name: "DeryaN", hero: "nyra", trait: "🏹 Rüzgar" },
+            { name: "Oguzhan", hero: "thalor", trait: "🏰 Kale" },
+            { name: "Yagmur_X", hero: "arkenya", trait: "☀️ Cesur" },
+            { name: "Kerem_G", hero: "athena", trait: "💎 Usta" },
+            { name: "AylinT", hero: "nyra", trait: "🌙 Gizemli" },
+            { name: "Sinan_07", hero: "asterion", trait: "🐎 Hızlı" },
+            { name: "Buse_V", hero: "zeus", trait: "⚡ Güçlü" },
+            { name: "TarikM", hero: "thalor", trait: "⛰️ Kararlı" }
         ];
 
-        // Menajerlik Tarzı Gerçekçi Aylık İlerleme & Simüle Rakipler
+        // Menajerlik Tarzı Gerçekçi Aylık İlerleme & Pasiflik Bazlı Sıralama Düşüşü
         function getSimulatedLeagueParticipants(league, isRefresh = false) {
             const season = getCurrentSeasonInfo();
-            const cacheKey = `arkenya_sim_league_v3_${league.id}_${season.key}`;
+            const cacheKey = `arkenya_sim_league_v4_${league.id}_${season.key}`;
             let rivals = [];
 
             if (!isRefresh) {
@@ -8543,6 +8543,21 @@
                     const raw = localStorage.getItem(cacheKey);
                     if (raw) rivals = JSON.parse(raw);
                 } catch(e) {}
+            }
+
+            // Pasiflik kontrolü: Oyuncu uzun süre oynamadıysa rakipler saatlik gerçekçi puan kazanır (sıralama düşüşü)
+            const nowTs = Date.now();
+            const lastAct = (gameState && gameState.lastLeagueActivityTs) ? gameState.lastLeagueActivityTs : nowTs;
+            const idleHours = Math.min(72, Math.max(0, Math.floor((nowTs - lastAct) / 3600000)));
+            if (rivals && rivals.length >= 19 && idleHours >= 4) {
+                rivals.forEach((r, idx) => {
+                    const gain = Math.floor(idleHours * (18 + (idx % 5) * 6));
+                    r.scoreWeekly += gain;
+                    r.scoreMonthly += gain;
+                    r.scoreAllTime += gain;
+                });
+                if (gameState) gameState.lastLeagueActivityTs = nowTs;
+                try { localStorage.setItem(cacheKey, JSON.stringify(rivals)); } catch(e) {}
             }
 
             if (!rivals || rivals.length < 19) {
@@ -8616,6 +8631,7 @@
         // Skor Güncelleme & Menajerlik Ligi Senkronizasyonu
         function syncScoreToLeaderboard(forcedScore = null) {
             if (!gameState) return;
+            gameState.lastLeagueActivityTs = Date.now();
             checkAndApplyMonthlySeasonRollover();
             checkAndApplyWeeklyRollover();
             const scoreAllTime = forcedScore !== null ? forcedScore : (gameState.totalScore || 0);
@@ -8789,6 +8805,12 @@
             };
 
             // 20 Kişilik lig tablosunu oluştur
+            const renderSig = `${currentLvl}|${boosterMeta.map(b => `${b.id}:${(gameState.inventory && gameState.inventory[b.id]) || 0}`).join(',')}`;
+            if (dock.dataset.renderSig === renderSig && dock.children.length > 0) {
+                return;
+            }
+            dock.dataset.renderSig = renderSig;
+
             let html = '';
             records.forEach((entry, idx) => {
                 const rank = idx + 1;
@@ -9519,6 +9541,9 @@
 
         var isSavingGame = false;
         function saveGame() {
+            if (typeof gameState === 'object' && gameState) {
+                gameState.schemaVersion = 2;
+            }
             if (isSavingGame) return;
             isSavingGame = true;
             try {
@@ -9593,6 +9618,7 @@
             isVfxEnabled = !isVfxEnabled;
             if (typeof gameState !== 'undefined' && gameState) {
                 gameState.vfxEnabled = isVfxEnabled;
+                gameState.reduceMotion = !isVfxEnabled;
             }
             try {
                 localStorage.setItem('arkenya_vfx_enabled', isVfxEnabled ? 'true' : 'false');
@@ -10168,8 +10194,45 @@
             });
         }
 
+        let _activeStudioVoiceSource = null;
+        let _activeStudioHtmlAudio = null;
+
+        function stopActiveStudioVoice() {
+            try {
+                if (_activeStudioVoiceSource) {
+                    _activeStudioVoiceSource.stop(0);
+                    _activeStudioVoiceSource.disconnect();
+                    _activeStudioVoiceSource = null;
+                }
+            } catch(e) { _activeStudioVoiceSource = null; }
+            try {
+                if (_activeStudioHtmlAudio) {
+                    _activeStudioHtmlAudio.pause();
+                    _activeStudioHtmlAudio.currentTime = 0;
+                    _activeStudioHtmlAudio = null;
+                }
+            } catch(e) { _activeStudioHtmlAudio = null; }
+        }
+
+        function pauseGameForBackground() {
+            try { if (typeof stopActiveStudioVoice === 'function') stopActiveStudioVoice(); } catch(e) {}
+            try { if (typeof saveGame === 'function') saveGame(); } catch(e) {}
+            try {
+                const gp = document.getElementById('screen-gameplay');
+                const isAdPlaying = (typeof window !== 'undefined' && window.__arkenyaAdGuardActive);
+                if (gp && gp.classList.contains('active') && !isAdPlaying && !isLevelEnding) {
+                    const pauseModal = document.getElementById('modal-pause');
+                    if (pauseModal && !pauseModal.classList.contains('active') && typeof openModal === 'function') {
+                        openModal('modal-pause');
+                    }
+                }
+            } catch(e) {}
+        }
+        window.pauseGameForBackground = pauseGameForBackground;
+
         function playStudioVoiceAudio(audioKey, volume = 0.95) {
             if (!isSfxEnabled) return;
+            stopActiveStudioVoice();
             const isEn = (typeof gameState === 'object' && gameState && gameState.language === 'en');
             const baseKey = String(audioKey || '').replace(/_en$/i, '');
             const resolvedKey = isEn ? (baseKey + '_en') : baseKey;
@@ -10182,6 +10245,7 @@
                     const audioPath = 'Assets/audio/' + resolvedKey + ext;
                     const a = new Audio(audioPath);
                     a.volume = volume;
+                    _activeStudioHtmlAudio = a;
                     a.play().catch(() => {});
                 } catch(e) {}
                 return;
@@ -10195,12 +10259,15 @@
                 }
                 if (_decodedVoiceBuffers[resolvedKey]) {
                     try {
+                        stopActiveStudioVoice();
                         const src = ctx.createBufferSource();
                         src.buffer = _decodedVoiceBuffers[resolvedKey];
                         const gain = ctx.createGain();
                         gain.gain.setValueAtTime(volume, ctx.currentTime);
                         src.connect(gain);
                         gain.connect(ctx.destination);
+                        _activeStudioVoiceSource = src;
+                        src.onended = () => { if (_activeStudioVoiceSource === src) _activeStudioVoiceSource = null; };
                         src.start(0);
                         return;
                     } catch(e) {}
@@ -10218,12 +10285,15 @@
                     ctx.decodeAudioData(bytes.buffer.slice(0), (buf) => {
                         _decodedVoiceBuffers[resolvedKey] = buf;
                         try {
+                            stopActiveStudioVoice();
                             const src = ctx.createBufferSource();
                             src.buffer = buf;
                             const gain = ctx.createGain();
                             gain.gain.setValueAtTime(volume, ctx.currentTime);
                             src.connect(gain);
                             gain.connect(ctx.destination);
+                            _activeStudioVoiceSource = src;
+                            src.onended = () => { if (_activeStudioVoiceSource === src) _activeStudioVoiceSource = null; };
                             src.start(0);
                         } catch(playErr) {
                             playHtmlVoiceFallback(b64Data, volume);
@@ -10241,6 +10311,7 @@
 
         function playHtmlVoiceFallback(b64Data, volume = 0.9) {
             try {
+                stopActiveStudioVoice();
                 const mimeCorrected = b64Data.replace('data:audio/mp3;', 'data:audio/mpeg;');
                 if (!_htmlVoiceAudioPool[mimeCorrected]) {
                     _htmlVoiceAudioPool[mimeCorrected] = new Audio(mimeCorrected);
@@ -10248,6 +10319,7 @@
                 const a = _htmlVoiceAudioPool[mimeCorrected];
                 a.currentTime = 0;
                 a.volume = volume;
+                _activeStudioHtmlAudio = a;
                 a.play().catch(() => {});
             } catch(e) {}
         }
@@ -10262,7 +10334,7 @@
         function playEpicCallout(type) {
             if (!isSfxEnabled) return;
             const now = Date.now();
-            if (now - lastCalloutTimestamp < 1800) return; // Temiz ses aralığı
+            if (type !== 'victory' && now - lastCalloutTimestamp < 9000) return; // Sürekli seslendirmeyi önleyen ferah soğuma süresi (9 sn)
             lastCalloutTimestamp = now;
 
             const isEn = (typeof gameState === 'object' && gameState && gameState.language === 'en');
@@ -10625,70 +10697,53 @@
         }
 
         // ==========================================
-        // DYNAMIC MOBILE PERFORMANCE & ADAPTIVE FPS ENGINE
-        // Ensures rock-solid 60 FPS across low/mid/high-tier mobile devices
+        // STANDARDIZED 60 FPS ENGINE (ALL 50 LEVELS)
+        // Locks consistent 60 FPS pacing & particle budget across every level
         // ==========================================
         const ArkenyaPerformance = {
-            quality: 'auto', // 'auto', 'high', 'eco'
+            targetFps: 60,
+            frameIntervalMs: 1000 / 60,
+            quality: 'standard', // Sabit standart 60 FPS modu (tüm bölümlerde eşit)
             currentFps: 60,
             frameCount: 0,
             lastTime: (typeof performance !== 'undefined' ? performance.now() : Date.now()),
             isEcoMode: false,
             frameHistory: [],
-            
+
             init() {
                 if (typeof window === 'undefined') return;
-                this.measureFps();
+                this.applyStandardFps();
             },
-            
-            measureFps() {
-                if (typeof window === 'undefined' || !window.requestAnimationFrame) return;
-                const updateFps = (now) => {
-                    this.frameCount++;
-                    const delta = now - this.lastTime;
-                    if (delta >= 1000) {
-                        this.currentFps = Math.round((this.frameCount * 1000) / delta);
-                        this.frameCount = 0;
-                        this.lastTime = now;
-                        this.frameHistory.push(this.currentFps);
 
-                        // Dynamic adaptation: if average FPS < 45 on auto quality, engage eco mode
-                        if (this.quality === 'auto') {
-                            const avgFps = this.frameHistory.reduce((a, b) => a + b, 0) / this.frameHistory.length;
-                            if (avgFps < 45 && !this.isEcoMode) {
-                                this.isEcoMode = true;
-                            } else if (avgFps >= 55 && this.isEcoMode) {
-                                this.isEcoMode = false;
-                            }
-                        }
-                    }
-                    // Stop continuous rAF polling after 3 samples so idle menus & World Map use 0% CPU
-                    if (this.frameHistory.length < 3 && typeof requestAnimationFrame === 'function') {
-                        requestAnimationFrame(updateFps);
-                    }
-                };
-                if (typeof requestAnimationFrame === 'function') {
-                    requestAnimationFrame(updateFps);
+            applyStandardFps() {
+                this.targetFps = 60;
+                this.frameIntervalMs = 1000 / 60;
+                this.quality = 'standard';
+                this.isEcoMode = false;
+                this.currentFps = 60;
+                if (typeof PIXI !== 'undefined' && PIXI.Ticker && PIXI.Ticker.shared) {
+                    PIXI.Ticker.shared.maxFPS = 60;
+                    PIXI.Ticker.shared.minFPS = 30;
                 }
             },
-            
+
+            shouldRenderFrame(lastFrameTs, nowTs) {
+                return (nowTs - lastFrameTs) >= (this.frameIntervalMs - 1);
+            },
+
             setQuality(mode) {
-                this.quality = mode;
-                if (mode === 'eco') {
-                    this.isEcoMode = true;
-                } else if (mode === 'high') {
-                    this.isEcoMode = false;
-                }
+                // Tüm bölümlerde standart 60 FPS akıcılığını koru
+                this.quality = mode || 'standard';
+                this.isEcoMode = (this.quality === 'eco');
             },
-            
+
             getParticleCount() {
-                if (this.isEcoMode) return 2;
                 return 4;
             },
 
             getMetrics() {
                 return {
-                    fps: this.currentFps,
+                    fps: this.targetFps,
                     quality: this.quality,
                     isEcoMode: this.isEcoMode
                 };
@@ -11359,56 +11414,56 @@
         }
 
         const LEVEL_DATA = {
-            1: { title: "Herkül'ün Uyanışı", desc: "Olimpos'a ilk adım! Taşları kaydırarak 3 aynı taşı yan yana getir.", targetScore: 3500, maxMoves: 24, tip: "👉 Kutuları kaydırarak 3'lü eşleştirme yap!" },
-            2: { title: "Kiklop Mağarası", desc: "İlahi Zeus Şimşeğini kullan ve 4 taşı birleştirerek Yıldırım Kristali yarat!", targetScore: 4600, maxMoves: 24, tip: "⚡ Sağdaki Deneme Şimşeğini kullan & 4'lü eşleştir!" },
-            3: { title: "Minotor'un Labirenti", desc: "T veya L şeklinde 5 taşı eşleştirerek ardışık Kombo ve 3x3 Bomba patlat!", targetScore: 6200, maxMoves: 25, tip: "🔥 T-şeklinde 5 taş eşleştirerek Kombo & Bomba patlat!" },
-            4: { title: "Medusa'nın Gözyaşları", desc: "5 taşı düz birleştirerek tek rengi yok eden ZEUS KÜRESİ yarat!", targetScore: 8200, maxMoves: 25, tip: "🌈 Düz 5'li eşleştirerek Zeus Küresi yarat!" },
-            5: { title: "Pegasus'un Kanatları", desc: "Kahramanının ilahi gücünü serbest bırak ve Onboarding eğitimini tamamla!", targetScore: 10500, maxMoves: 26, tip: "🛡️ 'Yetenek Kullan' butonuna basarak kahraman gücünü patlat!" },
-            6: { title: "İkarus'un Düşüşü", desc: "Güneşe çok yaklaşmadan hedefine ulaşmaya çalış, hamlelerini dikkatli seç.", targetScore: 12200, maxMoves: 26 },
-            7: { title: "Nemea Aslanı", desc: "Yenilmez postu aşmak için büyük kombolar yaparak aslanı dize getir.", targetScore: 14000, maxMoves: 26 },
-            8: { title: "Lerna Ejderhası", desc: "Kesilen her başın yerine iki tane çıkmadan seri eşleştirmeler yap.", targetScore: 15800, maxMoves: 27 },
-            9: { title: "Erymanthos Yaban Domuzu", desc: "Öfkeli canavarı yormak için tahtadaki toprak elementlerini temizle.", targetScore: 17600, maxMoves: 27 },
-            10: { title: "Hades'in Kapıları (BOSS)", desc: "Yeraltı dünyasının lordunu geçmek için en büyük Zeus patlamalarını tetikle!", targetScore: 21000, maxMoves: 28 },
-            11: { title: "Styx Nehri", desc: "Kayıp ruhları karşıya geçirmek için nehrin akışını kontrol eden kristalleri bul.", targetScore: 20500, maxMoves: 27 },
-            12: { title: "Kerberos'un Üç Başı", desc: "Cehennem tazısını sakinleştirmek için üçlü kombolarla et parçaları topla.", targetScore: 22200, maxMoves: 28 },
-            13: { title: "Tartarus'un Derinlikleri", desc: "Karanlık hapishaneden kaçmak için zincirli taşların kilidini kır.", targetScore: 24000, maxMoves: 28 },
-            14: { title: "Titanların Ayaklanması", desc: "Kadim devlerin öfkesini dindirmek için element dengesini sağla.", targetScore: 25800, maxMoves: 28 },
-            15: { title: "Atlas'ın Yükü", desc: "Dünyanın ağırlığını hafifletmek için tahtanın altındaki kaya taşlarını yok et.", targetScore: 27800, maxMoves: 29 },
-            16: { title: "Prometheus'un Ateşi", desc: "İnsanlığa ateşi ulaştırmak için buzlu taşları erit.", targetScore: 29500, maxMoves: 29 },
-            17: { title: "Pandora'nın Kutusu", desc: "Kutudan çıkan kötülükleri geri hapsetmek için hızlı ve keskin oyna.", targetScore: 31500, maxMoves: 29 },
-            18: { title: "Sirenlerin Şarkısı", desc: "Büyülü sese aldanmamak için mavi safirleri toplayıp zihnini koru.", targetScore: 33500, maxMoves: 29 },
-            19: { title: "Scylla ve Charybdis", desc: "İki canavar arasından gemini sağ salim geçirmek için orta sütunu temizle.", targetScore: 35500, maxMoves: 30 },
-            20: { title: "Poseidon'un Öfkesi (BOSS)", desc: "Denizler tanrısının fırtınalarını dindirmek için üçlü eşleştirmelerle okyanusu sakinleştir!", targetScore: 41000, maxMoves: 31 },
-            21: { title: "Apollon'un Liri", desc: "Altın telleri titreterek melodiyi tamamla ve güneşin doğmasını sağla.", targetScore: 38500, maxMoves: 30 },
-            22: { title: "Artemis'in Yayı", desc: "Ormanın derinliklerinde gümüş okları toplayarak avını yakala.", targetScore: 40500, maxMoves: 30 },
-            23: { title: "Ares'in Savaş Arabası", desc: "Savaş alanında kaos yaratmak için kırmızı yakutlarla zincirleme patlamalar yap.", targetScore: 42500, maxMoves: 30 },
-            24: { title: "Afrodit'in Güzelliği", desc: "Aşk tanrıçasını etkilemek için en parlak pembe elmasları bir araya getir.", targetScore: 44500, maxMoves: 30 },
-            25: { title: "Hermes'in Kanatlı Sandaletleri", desc: "Haberci tanrıya yetişmek için en az hamleyle en yüksek puanı topla.", targetScore: 47000, maxMoves: 31 },
-            26: { title: "Hephaistos'un Örsü", desc: "Ateş ve metali döverek yeni efsanevi silahlar yaratmak için taşları erit.", targetScore: 49500, maxMoves: 31 },
-            27: { title: "Demeter'in Bereketi", desc: "Kurak toprakları yeşertmek için zümrütleri toplayıp doğayı canlandır.", targetScore: 52000, maxMoves: 31 },
-            28: { title: "Dionysos'un Şöleni", desc: "Kutlamalara katılmak için mor ametistleri toplayıp neşeyi artır.", targetScore: 54500, maxMoves: 31 },
-            29: { title: "Athena'nın Zekası", desc: "Baykuşun bilgeliğiyle karmaşık bulmacaları stratejik hamlelerle çöz.", targetScore: 57500, maxMoves: 32 },
-            30: { title: "Zeus'un Yıldırımları (BOSS)", desc: "Tanrıların kralına karşı gücünü kanıtla, gök gürültüsü kombolarıyla tahtayı sars!", targetScore: 66000, maxMoves: 33 },
-            31: { title: "Orpheus'un Hüznü", desc: "Eurydice'yi geri getirmek için karanlık taşları müzik kombolarıyla aydınlat.", targetScore: 61500, maxMoves: 31 },
-            32: { title: "Argonautların Seferi", desc: "Altın Post'u bulmak için zorlu denizlerde mücevher haritasını tamamla.", targetScore: 64500, maxMoves: 32 },
-            33: { title: "Talos'un Bronz Zırhı", desc: "Devasa metal bekçinin zayıf noktasını bulmak için köşe taşlarını patlat.", targetScore: 67500, maxMoves: 32 },
-            34: { title: "Kharon'un Kayığı", desc: "Ölüler nehrini geçmek için altın sikkeleri topla ve kayıkçıya öde.", targetScore: 70500, maxMoves: 32 },
-            35: { title: "Midas'ın Dokunuşu", desc: "Her şeyi altına çeviren lanetten kurtulmak için altın taşları normale döndür.", targetScore: 74000, maxMoves: 32 },
-            36: { title: "Gorgon'un Bakışı", desc: "Taşlaşmış hücreleri kırmak için etraflarındaki mücevherleri arka arkaya patlat.", targetScore: 77500, maxMoves: 33 },
-            37: { title: "Eris'in Altın Elması", desc: "Kaosu önlemek için uyumsuz taşları hızla tahtadan temizle.", targetScore: 81000, maxMoves: 33 },
-            38: { title: "Hesperidlerin Bahçesi", desc: "Ölümsüzlük elmalarını koruyan ejderhayı atlatarak meyveleri topla.", targetScore: 84500, maxMoves: 33 },
-            39: { title: "Nemesis'in Terazisi", desc: "İlahi adaleti sağlamak için tahtanın sağ ve sol tarafındaki renkleri dengele.", targetScore: 88500, maxMoves: 33 },
-            40: { title: "Hades'in Dönüşü (BOSS)", desc: "Yeraltı tanrısı daha güçlü döndü! Zırh ve tüm özel yeteneklerini kullanarak onu mağlup et!", targetScore: 102000, maxMoves: 34 },
-            41: { title: "Olimpos'un Etekleri", desc: "Zirveye yaklaşırken son engelleri aşmak için en uzun eşleştirme zincirlerini kur.", targetScore: 95000, maxMoves: 33 },
-            42: { title: "Kader Tanrıçaları (Moiralar)", desc: "Kader ipliklerini doğru örmek için renk sıralamasına dikkat ederek ilerle.", targetScore: 99000, maxMoves: 33 },
-            43: { title: "Uranüs'ün Yıldızları", desc: "Gökyüzünün ilk tanrısına ulaşmak için astral kristalleri topla.", targetScore: 103000, maxMoves: 34 },
-            44: { title: "Gaia'nın Kalbi", desc: "Toprak ananın enerjisini hissetmek için yeşil taşlarla büyük patlamalar yarat.", targetScore: 108000, maxMoves: 34 },
-            45: { title: "Kronos'un Zamanı", desc: "Zaman daralıyor! Zırh ve güçlendirmelerini kullanarak hedef puana ulaş!", targetScore: 114000, maxMoves: 34 },
-            46: { title: "Eros'un Okları", desc: "Farklı renkteki taşları birbiriyle eşleştirerek sevgi bağları kur.", targetScore: 119000, maxMoves: 34 },
-            47: { title: "Hyperion'un Işığı", desc: "Karanlık bölümleri aydınlatmak için güneş taşlarını patlat.", targetScore: 124000, maxMoves: 35 },
-            48: { title: "Nyx'in Gecesi", desc: "Gecenin karanlığında sadece parlayan mücevherleri bularak yolunu çiz.", targetScore: 130000, maxMoves: 35 },
-            49: { title: "Elysium Çayırları", desc: "Kahramanların cennetinde zırh ve aksesuarlarınla son savaşa hazırlan!", targetScore: 136000, maxMoves: 35 },
-            50: { title: "Olimpos'un Zirvesi (GRAND BOSS)", desc: "Tüm tanrıların gücünü test et! Zırh, kahraman gücü ve özel patlamalar olmadan geçilemez!", targetScore: 158000, maxMoves: 36 },
+            1: { title: "Herkül'ün Uyanışı", desc: "Olimpos'a ilk adım! Taşları kaydırarak 3 aynı taşı yan yana getir.", targetScore: 4500, maxMoves: 18, tip: "👉 Kutuları kaydırarak 3'lü eşleştirme yap!" },
+            2: { title: "Kiklop Mağarası", desc: "4 taşı birleştirerek Yıldırım Kristali yarat ve satır/sütunu temizle!", targetScore: 5800, maxMoves: 18, tip: "⚡ 4'lü eşleştirerek Yıldırım Kristali yarat!" },
+            3: { title: "Minotor'un Labirenti", desc: "T veya L şeklinde 5 taşı eşleştirerek ardışık Kombo ve 3x3 Bomba patlat!", targetScore: 7200, maxMoves: 19, tip: "🔥 T-şeklinde 5 taş eşleştirerek 3x3 Bomba patlat!" },
+            4: { title: "Medusa'nın Gözyaşları", desc: "5 taşı düz birleştirerek tek rengi yok eden ZEUS KÜRESİ yarat!", targetScore: 8600, maxMoves: 19, tip: "🌈 Düz 5'li eşleştirerek Zeus Küresi yarat!" },
+            5: { title: "Pegasus'un Kanatları", desc: "Büyük kombolarla kanatlan ve ilk 5 bölüm eğitimini ustalıkla tamamla!", targetScore: 10200, maxMoves: 20, tip: "🧠 Tahtanın tamamına bak, 4'lü ve 5'li fırsatları yakala!" },
+            6: { title: "İkarus'un Düşüşü", desc: "Güneşe çok yaklaşmadan hedefine ulaşmaya çalış, hamlelerini dikkatli seç.", targetScore: 9500, maxMoves: 18 },
+            7: { title: "Nemea Aslanı", desc: "Yenilmez postu aşmak için büyük kombolar yaparak aslanı dize getir.", targetScore: 10800, maxMoves: 19 },
+            8: { title: "Lerna Ejderhası", desc: "Kesilen her başın yerine iki tane çıkmadan seri eşleştirmeler yap.", targetScore: 11200, maxMoves: 21 },
+            9: { title: "Erymanthos Yaban Domuzu", desc: "Öfkeli canavarı yormak için tahtadaki elementleri stratejik temizle.", targetScore: 12400, maxMoves: 22 },
+            10: { title: "Hades'in Kapıları (BOSS)", desc: "Yeraltı dünyasının lordunu geçmek için en büyük Zeus patlamalarını tetikle!", targetScore: 14200, maxMoves: 24 },
+            11: { title: "Styx Nehri", desc: "Yeni diyar açıldı! Kayıp ruhları karşıya geçirmek için özel güçlerini akıllıca kullan.", targetScore: 14800, maxMoves: 22 },
+            12: { title: "Kerberos'un Üç Başı", desc: "Cehennem tazısını sakinleştirmek için üçlü kombolarla ritmi yakala.", targetScore: 16000, maxMoves: 22 },
+            13: { title: "Tartarus'un Derinlikleri", desc: "Karanlık hapishaneden kaçmak için zincirleme patlamalar kur.", targetScore: 17200, maxMoves: 23 },
+            14: { title: "Titanların Ayaklanması", desc: "Kadim devlerin öfkesini dindirmek için element dengesini sağla.", targetScore: 18500, maxMoves: 23 },
+            15: { title: "Atlas'ın Yükü", desc: "Dünyanın ağırlığını hafifletmek için alt satırlardan büyük şelaleler başlat.", targetScore: 19800, maxMoves: 24 },
+            16: { title: "Prometheus'un Ateşi", desc: "İnsanlığa ateşi ulaştırmak için ardışık kombo zincirleri kur.", targetScore: 22600, maxMoves: 24 },
+            17: { title: "Pandora'nın Kutusu", desc: "Kutudan çıkan kaosu durdurmak için hızlı ve keskin oyna.", targetScore: 24200, maxMoves: 24 },
+            18: { title: "Sirenlerin Şarkısı", desc: "Büyülü sese aldanmamak için mavi safirleri ve özel taşları birleştir.", targetScore: 25800, maxMoves: 24 },
+            19: { title: "Scylla ve Charybdis", desc: "İki canavar arasından gemini sağ salim geçirmek için orta sütunu temizle.", targetScore: 27400, maxMoves: 24 },
+            20: { title: "Poseidon'un Öfkesi (BOSS)", desc: "Denizler tanrısının fırtınalarını dindirmek için özel taşları birleştir!", targetScore: 31000, maxMoves: 25 },
+            21: { title: "Apollon'un Liri", desc: "Güneş Tapınağı'na hoş geldin! Altın telleri titreterek melodiyi tamamla.", targetScore: 31500, maxMoves: 24 },
+            22: { title: "Artemis'in Yayı", desc: "Ormanın derinliklerinde keskin hamlelerle hedef puana ulaş.", targetScore: 33200, maxMoves: 24 },
+            23: { title: "Ares'in Savaş Arabası", desc: "Savaş alanında kaos yaratmak için kırmızı yakutlarla zincirleme patlamalar yap.", targetScore: 35000, maxMoves: 23 },
+            24: { title: "Afrodit'in Güzelliği", desc: "En parlak 5'li komboları bir araya getirerek yüksek çarpan yakala.", targetScore: 36800, maxMoves: 23 },
+            25: { title: "Hermes'in Kanatlı Sandaletleri", desc: "Haberci tanrıya yetişmek için her hamleden maksimum verim al.", targetScore: 38600, maxMoves: 23 },
+            26: { title: "Hephaistos'un Örsü", desc: "Ateş ve metali döverek özel taş kombinasyonları üret.", targetScore: 40500, maxMoves: 24 },
+            27: { title: "Demeter'in Bereketi", desc: "Kurak toprakları yeşertmek için zümrütlerle büyük şelaleler yarat.", targetScore: 42400, maxMoves: 24 },
+            28: { title: "Dionysos'un Şöleni", desc: "Kutlamalara katılmak için mor ametistlerle seri kombolar yap.", targetScore: 44400, maxMoves: 24 },
+            29: { title: "Athena'nın Zekası", desc: "Baykuşun bilgeliğiyle karmaşık tahtayı stratejik hamlelerle çöz.", targetScore: 46500, maxMoves: 25 },
+            30: { title: "Zeus'un Yıldırımları (BOSS)", desc: "Tanrıların kralına karşı gücünü kanıtla, gök gürültüsü kombolarıyla tahtayı sars!", targetScore: 52000, maxMoves: 26 },
+            31: { title: "Orpheus'un Hüznü", desc: "Tartarus Derinliği'nde karanlık taşları müzik kombolarıyla aydınlat.", targetScore: 53500, maxMoves: 26 },
+            32: { title: "Argonautların Seferi", desc: "Altın Post'u bulmak için zorlu denizlerde ustaca ilerle.", targetScore: 56000, maxMoves: 26 },
+            33: { title: "Talos'un Bronz Zırhı", desc: "Devasa metal bekçinin zayıf noktasını bulmak için köşe komboları kur.", targetScore: 58500, maxMoves: 25 },
+            34: { title: "Kharon'un Kayığı", desc: "Ölüler nehrini geçmek için her hamleni yüksek puanla taçlandır.", targetScore: 61200, maxMoves: 25 },
+            35: { title: "Midas'ın Dokunuşu", desc: "Altın dokunuşla özel taşları birleştirip büyük patlamalar yap.", targetScore: 64000, maxMoves: 25 },
+            36: { title: "Gorgon'un Bakışı", desc: "Taşlaşmış engelleri kırmak için etraflarındaki mücevherleri arka arkaya patlat.", targetScore: 67000, maxMoves: 26 },
+            37: { title: "Eris'in Altın Elması", desc: "Kaosu önlemek için tahtayı tek hamlede temizleyen kombolar kur.", targetScore: 70000, maxMoves: 26 },
+            38: { title: "Hesperidlerin Bahçesi", desc: "Ölümsüzlük elmalarını koruyan ejderhayı atlatarak hedefe ulaş.", targetScore: 73200, maxMoves: 26 },
+            39: { title: "Nemesis'in Terazisi", desc: "İlahi adaleti sağlamak için tahtanın sağ ve sol tarafını dengeli patlat.", targetScore: 76500, maxMoves: 27 },
+            40: { title: "Hades'in Dönüşü (BOSS)", desc: "Yeraltı tanrısı daha güçlü döndü! Özel taş kombinasyonlarıyla onu mağlup et!", targetScore: 84000, maxMoves: 28 },
+            41: { title: "Olimpos'un Etekleri", desc: "Elysium Kapıları açıldı! Zirveye yaklaşırken en uzun zincirleri kur.", targetScore: 86000, maxMoves: 28 },
+            42: { title: "Kader Tanrıçaları (Moiralar)", desc: "Kader ipliklerini doğru örmek için renk sıralamasına dikkat et.", targetScore: 89500, maxMoves: 28 },
+            43: { title: "Uranüs'ün Yıldızları", desc: "Gökyüzünün ilk tanrısına ulaşmak için astral kombolar yarat.", targetScore: 93000, maxMoves: 27 },
+            44: { title: "Gaia'nın Kalbi", desc: "Toprak ananın enerjisini hissetmek için büyük alan patlamaları yap.", targetScore: 96800, maxMoves: 27 },
+            45: { title: "Kronos'un Zamanı", desc: "Zaman daralıyor! Her hamlede 4'lü ve 5'li fırsatları değerlendir.", targetScore: 100500, maxMoves: 28 },
+            46: { title: "Eros'un Okları", desc: "Farklı özel taşları birbiriyle eşleştirerek dev kombo bağları kur.", targetScore: 104500, maxMoves: 28 },
+            47: { title: "Hyperion'un Işığı", desc: "Karanlık bölümleri aydınlatmak için güneş kürelerini patlat.", targetScore: 108800, maxMoves: 29 },
+            48: { title: "Nyx'in Gecesi", desc: "Gecenin karanlığında stratejik hamlelerle yolunu çiz.", targetScore: 113200, maxMoves: 29 },
+            49: { title: "Elysium Çayırları", desc: "Kahramanların cennetinde büyük 50. Bölüm finaline hazırlan!", targetScore: 118000, maxMoves: 30 },
+            50: { title: "Olimpos'un Zirvesi (GRAND BOSS)", desc: "Büyük Final! Tüm tanrıların gücünü test et — yalnızca gerçek kombo ustaları zirveye ulaşabilir!", targetScore: 135000, maxMoves: 32 },
         };
         window.LEVEL_DATA = LEVEL_DATA;
 
@@ -12796,15 +12851,23 @@
         }
         window.focusLevelOnMap = focusLevelOnMap;
 
-        function openWorldMap(autoOpenPreview = false) {
+        function openWorldMap(autoOpenPreview = false, forceActiveZone = false) {
             showScreen('screen-worldmap');
             setMapTab(currentMapTab || 'visual', true);
 
             const unlockedLvl = (gameState && gameState.unlockedLevel) ? gameState.unlockedLevel : 1;
-            const activeZone = Math.ceil(unlockedLvl / 10) || 1;
-            const targetZone = currentViewingZone || activeZone;
+            const activeZone = Math.min(5, Math.ceil(unlockedLvl / 10) || 1);
+            const prevZone = currentViewingZone || 1;
+            const shouldAutoSwitch = forceActiveZone || (activeZone > prevZone && unlockedLvl % 10 === 1);
+            const targetZone = shouldAutoSwitch ? activeZone : (currentViewingZone || activeZone);
+            currentViewingZone = targetZone;
 
             renderWorldMapZone(targetZone);
+
+            if (shouldAutoSwitch && activeZone > prevZone) {
+                const realmNames = { 1: 'Olimpos Etekleri', 2: 'Styx Nehri & Yeraltı', 3: 'Güneş Tapınağı', 4: 'Tartarus Derinliği', 5: 'Elysium & Olimpos Zirvesi' };
+                showToast(`✨ YENİ DİYAR AÇILDI: ${realmNames[activeZone] || ('Bölge ' + activeZone)} (Bölüm ${unlockedLvl})!`, "success");
+            }
 
             if (autoOpenPreview && typeof openLevelPreview === 'function') {
                 openLevelPreview(unlockedLvl);
@@ -13600,9 +13663,9 @@
         const HERO_ABILITY_META = {
             arkenya: {
                 icon: '⚔️',
-                name: 'İlahi Darbe',
-                btnText: 'İLAHİ DARBE',
-                guideText: 'Kombolarla sayacı %100 doldur, sıkıştığında tahtadaki 6 engeli patlat!',
+                name: 'Olimpos Kılıcı',
+                btnText: 'OLİMPOS KILICI',
+                guideText: 'Kombolarla sayacı %100 doldur, Olimpos Kılıcı ile 6-8 taşı yıldırım şöleniyle patlat!',
                 themeColor: '#f5c542'
             },
             asterion: {
@@ -13967,6 +14030,22 @@
             const preboostersWrap = document.getElementById('preview-preboosters-wrap');
             if (preboostersWrap) {
                 preboostersWrap.style.display = (!isUnlocked || levelId < 5) ? 'none' : 'block';
+                const diffAdviceEl = document.getElementById('preview-difficulty-advice');
+                if (diffAdviceEl) {
+                    if (levelId >= 38 || (levelId >= 30 && levelId % 10 === 0)) {
+                        diffAdviceEl.textContent = '👑 BOSS / USTALIK • 🛡️ Zırh Önerilir!';
+                        diffAdviceEl.style.color = '#fbbf24';
+                    } else if (levelId >= 26) {
+                        diffAdviceEl.textContent = '🔥 Yüksek Zorluk • Takviye Faydalı';
+                        diffAdviceEl.style.color = '#fb923c';
+                    } else if (levelId >= 11) {
+                        diffAdviceEl.textContent = '⚔️ Dengeli Zorluk • İsteğe Bağlı';
+                        diffAdviceEl.style.color = '#38bdf8';
+                    } else {
+                        diffAdviceEl.textContent = '🌟 Tanıtım • İsteğe Bağlı';
+                        diffAdviceEl.style.color = '#4ade80';
+                    }
+                }
             }
 
             const heroAbilityCard = document.getElementById('preview-hero-ability-card');
@@ -14160,7 +14239,7 @@
         }
 
         const BOSS_DATA = {
-            10: { name: "HADES (YERALTI LORDU)", icon: "💀", color: "#a855f7" },
+            10: { name: "HADES (YERALTI LORDU)", icon: "🔮", color: "#a855f7" },
             20: { name: "POSEİDON (DENİZLER HÂKİMİ)", icon: "🌊", color: "#0ea5e9" },
             30: { name: "ZEUS (GÖKLERİN KRALI)", icon: "⚡", color: "#facc15" },
             40: { name: "HADES'İN İNTİKAMI", icon: "🔥", color: "#ef4444" },
@@ -14233,7 +14312,7 @@
         function updateStarProgressBar() {
             const fill = document.getElementById('game-star-progress-fill');
             if (!fill) return;
-            const pct = Math.min(100, Math.floor((gameScore / gameTarget) * 100));
+            const pct = Math.min(100, Number(((gameScore / Math.max(1, gameTarget)) * 100).toFixed(2)));
             fill.style.width = `${pct}%`;
 
             const s1 = document.getElementById('hud-star-1');
@@ -14286,29 +14365,9 @@
         window.addEventListener('resize', () => { _cachedGridMetrics.timestamp = 0; });
 
         function applyWinStreakBonuses() {
-            if (!gameState || !gameState.winStreak || gameState.winStreak < 2) return;
-            const curLvl = gameState.currentPlayingLevel || 1;
-            // Onboarding levels 1-5 have strict deterministic tutorials; streak bonuses activate from Level 6+
-            if (curLvl <= 5) return;
-            const streak = Math.min(5, gameState.winStreak);
-            if (streak >= 2) {
-                gameMoves += 2; // +2 Ekstra Hamle
-                updateMovesDisplay();
-                spawnFloatingCombo(t('combo_win_streak_moves'));
-            }
-            if (streak >= 3) {
-                // Drop ready special gem on board
-                setTimeout(() => {
-                    if (!Array.isArray(specialGrid) || !specialGrid[2]) return;
-                    const r = Math.floor(Math.random() * 5) + 1;
-                    const c = Math.floor(Math.random() * 5) + 1;
-                    specialGrid[r][c] = (streak >= 4) ? 'color_bomb' : 'bomb';
-                    if (streak >= 4 && Array.isArray(gridData) && gridData[r]) gridData[r][c] = 'yellow';
-                    renderGrid();
-                    spawnFloatingCombo(streak >= 4 ? t('combo_blessing_zeus') : t('combo_blessing_ares'));
-                    triggerHaptic('medium');
-                }, 420);
-            }
+            // Tüm oyuncular ve cihazlar aynı bölümde eşit hamle ve aynı deterministik tahta ile başlar.
+            // Zafer serisi ödülü yalnızca bölüm sonu skor/taç bonusu olarak uygulanır.
+            return;
         }
 
         function startGameplay() {
@@ -14321,7 +14380,8 @@
                 return;
             }
 
-            gameState.currentPlayingLevel = gameState.currentPreviewLevel || gameState.currentPlayingLevel || gameState.unlockedLevel || 1;
+            gameState.currentPlayingLevel = gameState.currentPlayingLevel || gameState.currentPreviewLevel || gameState.unlockedLevel || 1;
+            gameState.currentPreviewLevel = gameState.currentPlayingLevel;
             const lvl = gameState.currentPlayingLevel;
             updateDynamicZoneBackground(lvl);
 
@@ -14427,17 +14487,21 @@
                     if (introMsgs[lvl]) showToast(introMsgs[lvl], "info");
                 }, 700);
             }
-            // Zafer Serisi Ödülü (Olimpos Alevi: 2+ seri kazanan oyuncuya başlangıç bombası!)
-            const activeWinStreak = (gameState && gameState.winStreak) ? gameState.winStreak : 0;
-            if (activeWinStreak >= 2 && lvl >= 3) {
-                applyPreGameBomb = true;
-                showToast(`🔥 ${activeWinStreak}x Olimpos Alevi: Tahtaya Ücretsiz Hazır Bomba Yerleştirildi!`, "success");
-            }
+            // Her bölüm tamamen temiz tahta ve 0 puan ile başlar (otomatik başlangıç bombası/kombo yok)
             saveGame();
             syncAllHUDs();
             gameScore = 0;
             gameTarget = (LEVEL_DATA[lvl] || {targetScore: 7500}).targetScore;
             gameGauge = 0;
+            window._stageInitialMoves = gameMoves;
+            window._stageMovesMade = 0;
+            window._currentMoveEarned = 0;
+            if (typeof ArkenyaPerformance !== 'undefined' && typeof ArkenyaPerformance.applyStandardFps === 'function') {
+                ArkenyaPerformance.applyStandardFps();
+            }
+            const stageMinMoveRatio = Math.min(0.90, 0.62 + (Math.max(1, lvl) - 1) * 0.0085);
+            window._stageMinMoves = Math.max(10, Math.floor(gameMoves * stageMinMoveRatio));
+            window._stageRefillRng = createLevelRng(lvl * 97 + 13);
 
             document.getElementById('game-moves').innerText = gameMoves;
             document.getElementById('game-score').innerText = "0";
@@ -14470,9 +14534,6 @@
                 specialGrid[bombR][bombC] = 'bomb';
                 renderGrid();
             }
-            if (lvl >= 6 && gameState && gameState.winStreak >= 2) {
-                applyWinStreakBonuses();
-            }
             showScreen('screen-gameplay');
             
             // Non-blocking Level 1 guide is handled organically via setupLevel1InteractiveTutorial()
@@ -14487,7 +14548,7 @@
             { name: "Zeus", icon: "⚡", title: "King of the Gods", domain: "Sky, Lightning & Order", desc: "Ruler of Mount Olympus. Maintains universal balance with thunderbolts. Commands yellow gems and lightning crystals.", gem: "Yellow Seal" },
             { name: "Hera", icon: "🦚", title: "Queen of Olympus", domain: "Marriage, Loyalty & Family", desc: "Wife of Zeus, sovereign lady of the skies. Divine grace whose peacock aura shields from vitality loss.", gem: "Sacred Aura" },
             { name: "Poseidon", icon: "🔱", title: "Lord of Seas & Earthquakes", domain: "Oceans, Storms & Horses", desc: "Stirs tempestuous tides with his trident. Rules azure ocean gems and tidal cascades.", gem: "Blue Seal" },
-            { name: "Hades", icon: "💀", title: "Ruler of the Underworld", domain: "Realm of the Dead, Wealth & Night", desc: "Master of underground riches and ancient shades. Commands violet obsidian gems and mystery crystals.", gem: "Purple Seal" },
+            { name: "Hades", icon: "🔮", title: "Ruler of the Underworld", domain: "Realm of the Dead, Wealth & Night", desc: "Master of underground riches and ancient shades. Commands violet obsidian gems and mystery crystals.", gem: "Purple Seal" },
             { name: "Athena", icon: "🦉", title: "Goddess of Wisdom & Just War", domain: "Intellect, Strategy & Crafts", desc: "Born in full armor from Zeus's mind. Clears obstacles with her Aegis shield and provides tactical moves.", gem: "Aegis Shield" },
             { name: "Apollo", icon: "☀️", title: "God of Light & Prophecy", domain: "Sun, Music, Poetry & Healing", desc: "Enchants the heavens with his golden lyre. Summons the divine color bomb to illuminate dark corners of the board.", gem: "Solar Sphere" },
             { name: "Artemis", icon: "🏹", title: "Goddess of Hunt & Moon", domain: "Wilderness, Nature & Crescent", desc: "Twin sister of Apollo, guardian of forests. Striking the board's most critical barriers with her silver arrow.", gem: "Silver Arrow" },
@@ -14504,7 +14565,7 @@
             { name: "Zeus", icon: "⚡", title: "Tanrıların Kralı", domain: "Gökyüzü, Şimşek & Düzen", desc: "Olimpos'un hükümdarı. Yıldırımlarıyla evrenin dengesini korur. Sarı taşları ve şimşek kristallerini yönetir.", gem: "Sarı Mühür" },
             { name: "Hera", icon: "🦚", title: "Olimpos Kraliçesi", domain: "Evlilik, Sadakat & Aile", desc: "Zeus'un eşi, göklerin hanımefendisi. Tavus kuşu aurasıyla can kayıplarını telafi eden ilahi zarafet.", gem: "Kutsal Aura" },
             { name: "Poseidon", icon: "🔱", title: "Denizler ve Depremler Efendisi", domain: "Okyanuslar, Fırtınalar & Atlar", desc: "Üç dişli mızrağıyla denizleri coşturur, depremler yaratır. Mavi okyanus taşlarını ve su dalgalarını yönetir.", gem: "Mavi Mühür" },
-            { name: "Hades", icon: "💀", title: "Yeraltı Dünyasının Hükümdarı", domain: "Ölüler Diyarı, Zenginlik & Gece", desc: "Yerin altındaki madenlerin ve kadim gölgelerin efendisi. Mor obsidyen taşlarını ve gizem kristallerini yönetir.", gem: "Mor Mühür" },
+            { name: "Hades", icon: "🔮", title: "Yeraltı Dünyasının Hükümdarı", domain: "Ölüler Diyarı, Zenginlik & Gece", desc: "Yerin altındaki madenlerin ve kadim gölgelerin efendisi. Mor obsidyen taşlarını ve gizem kristallerini yönetir.", gem: "Mor Mühür" },
             { name: "Athena", icon: "🦉", title: "Bilgelik ve Haklı Savaş Tanrıçası", domain: "Zeka, Strateji & El Sanatları", desc: "Zeus'un zihninden zırhıyla doğan bilge tanrıça. Aegis kalkanıyla engelleri temizler ve taktik hamle sağlar.", gem: "Aegis Kalkanı" },
             { name: "Apollon", icon: "☀️", title: "Işık ve Kehanet Tanrısı", domain: "Güneş, Müzik, Şiir & Şifa", desc: "Altın liriyle tanrıları mest eden güneş tanrısı. Tahtadaki kör noktaları aydınlatan ilahi renk bombasını çağırır.", gem: "Güneş Küresi" },
             { name: "Artemis", icon: "🏹", title: "Ay ve Avcılık Tanrıçası", domain: "Yaban Hayatı, Doğa & Hilal", desc: "Apollon'un ikizi, ormanların bakir avcısı. Gümüş okuyla tahtadaki en kritik engelleri tek hamlede devirir.", gem: "Gümüş Ok" },
@@ -14530,7 +14591,20 @@
             const data = (isEn && typeof OLYMPIAN_PANTHEON_EN !== 'undefined') ? OLYMPIAN_PANTHEON_EN : OLYMPIAN_PANTHEON;
             if (!data || !data.length) return;
 
-            listEl.innerHTML = data.map(god => `
+            const guideSummaryHtml = `
+                <div style="background: linear-gradient(135deg, rgba(245, 197, 66, 0.14) 0%, rgba(15, 23, 42, 0.92) 100%); border: 1.5px solid rgba(245, 197, 66, 0.5); border-radius: 14px; padding: 11px 13px; margin-bottom: 4px; text-align: left;">
+                    <div style="font-size: 12.5px; font-weight: 900; color: #ffe885; margin-bottom: 5px;">
+                        ${isEn ? '⚔️ OLYMPUS BATTLE & GAMEPLAY GUIDE' : '⚔️ OLİMPOS SAVAŞ & OYUN REHBERİ'}
+                    </div>
+                    <div style="font-size: 11px; color: #e2e8f0; line-height: 1.45;">
+                        ${isEn
+                            ? '• <b>50 Stages & 5 Mythic Realms:</b> Defeat Bosses at Stages 10, 20, 30, 40 & 50 to reach the Grand Finale.<br>• <b>Combos & Specials:</b> 4-match/L/T creates a Mythic Bomb (5×5 on combos); 5-match creates a Zeus Orb.<br>• <b>Olympus Armor & Win Streak:</b> Equip Olympus Armor (+25% to +45% Score & opening lightning). 2+ wins in a row grant a free starting Bomb!<br>• <b>Fair Recovery:</b> Up to 2 rewarded videos (+10 extra moves max) per stage.'
+                            : '• <b>50 Bölüm & 5 Mitolojik Tema:</b> 10, 20, 30, 40 ve 50. Boss duraklarını aşarak Büyük Final Ödül Törenine ulaş.<br>• <b>Kombo & Özel Taşlar:</b> 4\'lü/L/T eşleşme Mitolojik Bomba (komboda 5×5 patlar), 5\'li eşleşme Zeus Küresi üretir.<br>• <b>Olimpos Zırhı & Zafer Serisi:</b> Olimpos Zırhı +%25–%45 skor ve açılış yıldırımı verir. Üst üste 2+ zafer ücretsiz başlangıç bombası kazandırır!<br>• <b>Adil Devam Kuralı:</b> Her bölümde en fazla 2 video (toplam +10 ek hamle) kullanılabilir.'}
+                    </div>
+                </div>
+            `;
+
+            listEl.innerHTML = guideSummaryHtml + data.map(god => `
                 <div style="background: rgba(18, 28, 48, 0.85); border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 14px; padding: 10px 12px; display: flex; gap: 12px; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
                     <div style="font-size: 28px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid var(--gold-primary); flex-shrink: 0;">
                         ${god.icon}
@@ -15035,19 +15109,78 @@
             }
         }
 
+        // Deterministik ve Adil Bölüm PRNG (Her cihazda & kullanıcıda eşit zorluk dengesi)
+        function createLevelRng(levelNum) {
+            let s = ((levelNum || 1) * 2654435761) >>> 0;
+            return function() {
+                s = (s + 0x6D2B79F5) | 0;
+                let t = Math.imul(s ^ (s >>> 15), 1 | s);
+                t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        // Tahtaya zeka ve gözlem gerektiren 1 adet 4'lü + 1 adet 5'li (T/L) kombo fırsatı yerleştirir (otomatik patlamaz)
+        function seedStrategicComboOpportunities(rng) {
+            if (!gridData || gridData.length < 8) return;
+            const pickType = () => GEM_TYPES[Math.floor(rng() * GEM_TYPES.length)];
+            // 1) Yatay 4'lü fırsat: [c, c+1, _, c+3] + (r-1 veya r+1, c+2) aynı renk
+            const r4 = 1 + Math.floor(rng() * 5);
+            const c4 = Math.floor(rng() * 4);
+            const t4 = pickType();
+            const alt4 = GEM_TYPES.find(t => t !== t4) || 'blue';
+            gridData[r4][c4] = t4;
+            gridData[r4][c4 + 1] = t4;
+            gridData[r4][c4 + 2] = alt4;
+            gridData[r4][c4 + 3] = t4;
+            gridData[r4 + 1][c4 + 2] = t4;
+
+            // 2) T-şekli 5'li fırsat: farklı bölgede
+            const r5 = (r4 < 4) ? 5 : 1;
+            const c5 = (c4 < 2) ? 4 : 1;
+            const t5 = GEM_TYPES.find(t => t !== t4) || 'purple';
+            const alt5 = GEM_TYPES.find(t => t !== t5 && t !== t4) || 'green';
+            if (r5 + 2 < 8 && c5 + 2 < 8) {
+                gridData[r5][c5] = t5;
+                gridData[r5][c5 + 1] = alt5;
+                gridData[r5][c5 + 2] = t5;
+                gridData[r5 + 1][c5 + 1] = t5;
+                gridData[r5 + 2][c5 + 1] = t5;
+            }
+        }
+
         function initGrid() {
             isSwapping = false;
             isCascading = false;
             isLevelEnding = false;
             disarmCascadeWatchdog();
             clearTimeout(swapWatchdogTimer);
+            if (typeof tutorialSetupTimer !== 'undefined' && tutorialSetupTimer) clearTimeout(tutorialSetupTimer);
+            if (typeof idleHintTimer !== 'undefined' && idleHintTimer) clearTimeout(idleHintTimer);
+
+            const lvl = gameState.currentPlayingLevel || 1;
+            const levelRng = createLevelRng(lvl);
 
             const gridEl = document.getElementById('game-grid');
             gridEl.innerHTML = '';
             gridData = [];
             specialGrid = Array(8).fill(null).map(() => Array(8).fill(null));
 
-            // Generate random gems with ZERO initial 3-in-a-row matches
+            // Dengeli torba (Balanced Bag) ile adil taş üretimi - başlangıçta 0 otomatik 3'lü
+            let colorBag = [];
+            const nextBalancedGem = (availableTypes) => {
+                if (colorBag.length === 0) {
+                    colorBag = [...GEM_TYPES, ...GEM_TYPES];
+                    for (let i = colorBag.length - 1; i > 0; i--) {
+                        const j = Math.floor(levelRng() * (i + 1));
+                        [colorBag[i], colorBag[j]] = [colorBag[j], colorBag[i]];
+                    }
+                }
+                const idx = colorBag.findIndex(t => availableTypes.includes(t));
+                if (idx >= 0) return colorBag.splice(idx, 1)[0];
+                return availableTypes[Math.floor(levelRng() * availableTypes.length)];
+            };
+
             for (let r = 0; r < 8; r++) {
                 gridData[r] = [];
                 for (let c = 0; c < 8; c++) {
@@ -15058,7 +15191,7 @@
                     if (r >= 2 && gridData[r - 1][c] === gridData[r - 2][c]) {
                         availableTypes = availableTypes.filter(t => t !== gridData[r - 1][c]);
                     }
-                    const type = availableTypes[Math.floor(Math.random() * availableTypes.length)];
+                    const type = nextBalancedGem(availableTypes);
                     gridData[r][c] = type;
 
                     const cell = document.createElement('div');
@@ -15079,7 +15212,6 @@
             }
 
             // Display Progressive Onboarding Guidance & Interactive Tutorial (Levels 1-4)
-            const lvl = gameState.currentPlayingLevel || 1;
             if (lvl <= 5 && (!gameState.completedTutorials || !gameState.completedTutorials[lvl])) {
                 if (typeof tutorialSetupTimer !== 'undefined' && tutorialSetupTimer) clearTimeout(tutorialSetupTimer);
                 tutorialSetupTimer = setTimeout(() => {
@@ -15094,6 +15226,7 @@
             // GARANTİ EMNİYET: Oyun başlarken normal tahtada ASLA yan yana veya alt alta 3 aynı taş kalamaz!
             const isTutorialActive = (lvl <= 5 && (!gameState.completedTutorials || !gameState.completedTutorials[lvl]));
             if (!isTutorialActive) {
+                seedStrategicComboOpportunities(levelRng);
                 let sanitizePass = 0;
                 while (checkGridHasMatches() && sanitizePass < 15) {
                     sanitizePass++;
@@ -15101,7 +15234,7 @@
                         for (let c = 0; c < 6; c++) {
                             if (gridData[r][c] && gridData[r][c] === gridData[r][c+1] && gridData[r][c] === gridData[r][c+2]) {
                                 const avoid = gridData[r][c];
-                                const candidate = GEM_TYPES.find(t => t !== avoid && t !== (gridData[r-1] ? gridData[r-1][c+1] : null)) || 'ruby';
+                                const candidate = GEM_TYPES.find(t => t !== avoid && t !== (gridData[r-1] ? gridData[r-1][c+1] : null)) || 'red';
                                 gridData[r][c+1] = candidate;
                             }
                         }
@@ -15110,7 +15243,7 @@
                         for (let r = 0; r < 6; r++) {
                             if (gridData[r][c] && gridData[r+1][c] === gridData[r][c] && gridData[r+2][c] === gridData[r][c]) {
                                 const avoid = gridData[r][c];
-                                const candidate = GEM_TYPES.find(t => t !== avoid) || 'sapphire';
+                                const candidate = GEM_TYPES.find(t => t !== avoid) || 'blue';
                                 gridData[r+1][c] = candidate;
                             }
                         }
@@ -15119,8 +15252,8 @@
                 renderGrid();
             }
 
-            // Start idle hint timer for first move guidance
-            startIdleHintTimer(4500);
+            // Start idle hint timer (7.5s: oyuncunun zekasını kullanması için yeterli süre)
+            startIdleHintTimer(7500);
 
             // NOTE: Absolutely NO auto-explosion! The board stays stable at 0 score waiting for player moves.
         }
@@ -15171,7 +15304,8 @@
                         for (let c = 0; c < 8; c++) {
                             if (gridData[r][c] === null || gridData[r][c] === undefined) {
                                 hasNullCells = true;
-                                gridData[r][c] = GEM_TYPES[Math.floor(Math.random() * GEM_TYPES.length)];
+                                const _rngA = (typeof window._stageRefillRng === 'function') ? window._stageRefillRng : createLevelRng((gameState && gameState.currentPlayingLevel) || 1);
+                                gridData[r][c] = GEM_TYPES[Math.floor(_rngA() * GEM_TYPES.length)];
                                 if (specialGrid && specialGrid[r]) specialGrid[r][c] = null;
                             }
                         }
@@ -15219,41 +15353,58 @@
             return { role: 'tactical_ramp', sawtoothMod: 1.03, label: '⚔️ Taktiksel Tırmanış' };
         }
 
-        // Silent Pacing Assistant (Invisible to player — ensures smooth 2-3 min adventure & prevents dead-board frustration)
+        // Deterministik Son Hamle Desteği (Gizli puan freni yok — sadece son hamlelerde adil final ivmesi)
         function getSilentPacingAssistantMultiplier(lvl, curScore, targetScore, movesLeft, maxMoves) {
             if (!targetScore || targetScore <= 0 || !maxMoves || maxMoves <= 0) return 1.0;
-            const progressRatio = curScore / targetScore;
-            const movesUsedRatio = Math.max(0, Math.min(1, (maxMoves - movesLeft) / maxMoves));
-            // Late/Boss levels (38-50): Keep strict challenge when player has no armor equipped
-            if (lvl >= 38 && !(typeof levelArmorActive !== 'undefined' && levelArmorActive)) {
-                return 1.0;
-            }
-            // If player is falling moderately behind mid-game despite active combos, gently assist (+8% to +14%)
-            if (movesUsedRatio >= 0.45 && progressRatio < movesUsedRatio - 0.18 && progressRatio > 0.12) {
-                return 1.12;
-            }
-            // If player is blazing far ahead too early (would finish in < 45 seconds), gently temper to preserve 2-3 min pacing
-            if (movesUsedRatio < 0.25 && progressRatio > 0.65 && lvl >= 8) {
-                return 0.92;
-            }
+            if (movesLeft <= 2) return 1.20;
+            if (movesLeft <= 4) return 1.10;
             return 1.0;
         }
 
         function getStageMathematicalGemValue(lvl) {
             lvl = Math.max(1, Math.min(50, Number(lvl || (typeof gameState !== 'undefined' && gameState ? gameState.currentPlayingLevel : 1) || 1)));
-            // Smooth, simulation-verified gem value curve:
-            // Levels 8-35: Winnable with 5-15 moves remaining on skilled combo play (2-3 min pacing).
-            // Levels 38-50 & Late Bosses: Mathematically tightened so Olimpos Armor / Hero Powers / Boosters are essential!
-            if (lvl <= 5) return 52 + (lvl - 1) * 6;
-            const pacing = getStagePacingRole(lvl);
-            const rawBase = 78 + (lvl - 5) * 7.2;
-            const lateTightening = (lvl >= 38) ? 0.94 : 1.0;
-            return Math.max(52, Math.round(rawBase * pacing.sawtoothMod * lateTightening));
+            // 1-50. Bölümler için bölüm bölüm artan zorluk eğrisi:
+            // Her bölümde temel taş değeri kademeli düşer; 30+ bölümlerde sadece 3'lü eşleşme yetmez, kombo şart olur.
+            const ld = (typeof LEVEL_DATA !== 'undefined' && LEVEL_DATA[lvl]) ? LEVEL_DATA[lvl] : { targetScore: 4500, maxMoves: 18 };
+            const avgPerMove = (ld.targetScore || 4500) / Math.max(12, ld.maxMoves || 18);
+            const progressiveDifficulty = Math.max(0.68, 1.0 - Math.max(0, lvl - 1) * 0.0065);
+            // Deterministik, her oyuncu için %100 eşit kademe kalibrasyonu:
+            // 30-35: ekipmansız +1 / 0 / -1 (kıl payı) | 36-40: -2 / -3 / -4 | 41-50: -4..-7 (ekipmansız), +4/+5 (Zırh+1 Güç)
+            const tierCalib = (lvl >= 30 && lvl <= 35) ? 1.07 : 1.0;
+            return Math.max(25, Math.round(((avgPerMove * 0.58) / 3) * progressiveDifficulty * tierCalib));
         }
+
+        function addCappedMoveScore(rawEarned) {
+            const amount = Math.max(0, Math.round(rawEarned || 0));
+            if (amount <= 0) return 0;
+            const curLvl = (typeof gameState === 'object' && gameState && gameState.currentPlayingLevel) || 1;
+            // Band-aware soft cap: büyük komboların ve özel taş zincirlerinin puanını çöpe atmadan dengeyi korur
+            let bandMaxShare = 0.24;
+            if (curLvl <= 7) bandMaxShare = 0.35;
+            else if (curLvl <= 15) bandMaxShare = 0.30;
+            else if (curLvl <= 30) bandMaxShare = 0.26;
+            const clutchCapBoost = (typeof gameMoves !== 'undefined' && gameMoves <= 3) ? 1.35 : 1.0;
+            const perMoveScoreCap = Math.max(350, Math.floor((gameTarget || 4500) * bandMaxShare * clutchCapBoost));
+            const remainingMoveBudget = Math.max(0, perMoveScoreCap - (window._currentMoveEarned || 0));
+            const applied = Math.min(amount, remainingMoveBudget);
+            window._currentMoveEarned = (window._currentMoveEarned || 0) + applied;
+            gameScore += applied;
+            return applied;
+        }
+
+        window._processedMoveTxIds = window._processedMoveTxIds || new Set();
+        function modifyGameMoves(delta, source = 'gameplay') {
+            const d = Math.round(Number(delta) || 0);
+            if (d === 0) return gameMoves;
+            gameMoves = Math.max(0, (typeof gameMoves === 'number' ? gameMoves : 0) + d);
+            if (typeof updateMovesDisplay === 'function') updateMovesDisplay();
+            return gameMoves;
+        }
+        window.modifyGameMoves = modifyGameMoves;
 
         function triggerDualSpecialCombo(r1, c1, r2, c2, s1, s2) {
             try {
-                armCascadeWatchdog(3500);
+                armCascadeWatchdog(6500);
                 isSwapping = true;
                 isCascading = true;
 
@@ -15404,10 +15555,20 @@
                     }
                 });
 
-                // Batch 2: Controlled particles capped at 5 epicenter gems
+                // Batch 2: Controlled particles capped at 5 epicenter gems + Elemental Spectacle (Yıldırım, Ateş, Şok Dalgası)
                 const dualParticleTargets = popArray.slice(0, 5);
-                dualParticleTargets.forEach(pos => {
+                dualParticleTargets.forEach((pos, idx) => {
                     spawnGemParticles(pos.r, pos.c, gridData[pos.r][pos.c], cellW, cellH);
+                    if (idx < 4) {
+                        setTimeout(() => {
+                            if (typeof spawnSkyLightningBolt === 'function') {
+                                const boltColors = ['#38bdf8', '#ffe885', '#ff7043', '#c084fc'];
+                                spawnSkyLightningBolt(pos.r, pos.c, boltColors[idx % boltColors.length]);
+                            }
+                            if (typeof spawnMythicFlame === 'function') spawnMythicFlame(pos.r, pos.c);
+                            if (idx < 2 && typeof spawnMythicQuake === 'function') spawnMythicQuake(pos.r, pos.c);
+                        }, idx * 75);
+                    }
                 });
 
                 // Batch 3: State cleanup
@@ -15418,8 +15579,7 @@
 
                 const destroyedCount = popArray.length;
                 const stageGemVal = getStageMathematicalGemValue(gameState ? gameState.currentPlayingLevel : 1);
-                const earned = destroyedCount * stageGemVal;
-                gameScore += earned;
+                const earned = addCappedMoveScore(destroyedCount * stageGemVal);
                 const scoreEl = document.getElementById('game-score');
                 if (scoreEl) scoreEl.textContent = gameScore.toLocaleString();
 
@@ -15462,7 +15622,7 @@
 
             // 1. DUAL SPECIAL COMBOS (Two specials swapped directly)
             if (s1 && s2) {
-                gameMoves--; updateMovesDisplay();
+                gameMoves--; window._stageMovesMade = (window._stageMovesMade || 0) + 1; window._currentMoveEarned = 0; updateMovesDisplay();
                 triggerDualSpecialCombo(r1, c1, r2, c2, s1, s2);
                 return;
             }
@@ -15473,7 +15633,7 @@
                 const otherPos = (bombPos.r === r1 && bombPos.c === c1) ? {r: r2, c: c2} : {r: r1, c: c1};
                 const targetColor = gridData[otherPos.r][otherPos.c];
 
-                gameMoves--; updateMovesDisplay();
+                gameMoves--; window._stageMovesMade = (window._stageMovesMade || 0) + 1; window._currentMoveEarned = 0; updateMovesDisplay();
                 triggerZeusWrathColorBomb(bombPos, otherPos, targetColor);
                 return;
             }
@@ -15557,7 +15717,7 @@
 
         function triggerZeusWrathColorBomb(bombPos, otherPos, targetColor) {
             try {
-                armCascadeWatchdog(3500);
+                armCascadeWatchdog(6500);
                 isSwapping = true;
                 isCascading = true;
 
@@ -15589,8 +15749,7 @@
                 }
 
                 const stageGemVal = getStageMathematicalGemValue(gameState ? gameState.currentPlayingLevel : 1);
-                const earned = destroyedCount * Math.max(60, Math.round(stageGemVal * 1.33));
-                gameScore += earned;
+                const earned = addCappedMoveScore(destroyedCount * Math.max(60, Math.round(stageGemVal * 1.33)));
                 const scoreEl = document.getElementById('game-score');
                 if (scoreEl) scoreEl.textContent = gameScore.toLocaleString();
 
@@ -15800,7 +15959,7 @@
             for (let r = 0; r < 8; r++) {
                 for (let c = 0; c < 8; c++) {
                     allCells.push({
-                        type: gridData[r][c] || GEM_TYPES[Math.floor(Math.random() * GEM_TYPES.length)],
+                        type: gridData[r][c] || GEM_TYPES[Math.floor(((typeof window._stageRefillRng === 'function') ? window._stageRefillRng : Math.random)() * GEM_TYPES.length)],
                         special: (specialGrid && specialGrid[r]) ? specialGrid[r][c] : null
                     });
                 }
@@ -15808,7 +15967,8 @@
 
             let attempts = 0;
             do {
-                allCells.sort(() => Math.random() - 0.5);
+                const _shufRng = (typeof window._stageRefillRng === 'function') ? window._stageRefillRng : createLevelRng((gameState && gameState.currentPlayingLevel) || 1);
+                allCells.sort(() => _shufRng() - 0.5);
                 let idx = 0;
                 for (let r = 0; r < 8; r++) {
                     for (let c = 0; c < 8; c++) {
@@ -16013,13 +16173,16 @@
             gameState.gold = (gameState.gold || 0) + 75;
             gameState.gems = (gameState.gems || 0) + 2;
             if (!gameState.inventory) gameState.inventory = {};
-            gameState.inventory.zeus = (gameState.inventory.zeus || 0) + 1;
+            const gotZeus = (gameState.inventory.zeus || 0) < 2;
+            if (gotZeus) {
+                gameState.inventory.zeus = (gameState.inventory.zeus || 0) + 1;
+            }
 
             saveGame();
             if (typeof sfxVictory === 'function') sfxVictory();
             if (typeof triggerHaptic === 'function') triggerHaptic('heavy');
-            spawnFloatingCombo("🏺 KOMBO HAZİNESİ AÇILDI! (+75 💰 +2 💎 +1 ⚡)");
-            showToast("🏺 Olimpos Kombo Hazinesi Açıldı: +75 💰 Altın, +2 💎 Elmas ve +1 ⚡ Zeus Şimşeği!", "success");
+            spawnFloatingCombo(gotZeus ? "🏺 KOMBO HAZİNESİ AÇILDI! (+75 💰 +2 💎 +1 ⚡)" : "🏺 KOMBO HAZİNESİ AÇILDI! (+75 💰 +2 💎)");
+            showToast(gotZeus ? "🏺 Olimpos Kombo Hazinesi Açıldı: +75 💰 Altın, +2 💎 Elmas ve +1 ⚡ Zeus Şimşeği!" : "🏺 Olimpos Kombo Hazinesi Açıldı: +75 💰 Altın ve +2 💎 Elmas!", "success");
             syncAllHUDs();
             updateStoreUI();
         }
@@ -16155,7 +16318,7 @@
             armCascadeWatchdog(3000);
 
             if (deductMove) {
-                gameMoves--; updateMovesDisplay();
+                gameMoves--; window._stageMovesMade = (window._stageMovesMade || 0) + 1; window._currentMoveEarned = 0; updateMovesDisplay();
             }
 
             try {
@@ -16363,9 +16526,9 @@
                 const curStageLvl = (gameState && gameState.currentPlayingLevel) || 1;
                 const stageGemVal = getStageMathematicalGemValue(curStageLvl);
                 const baseEarned = finalPopArray.length * stageGemVal;
-                const dampedMultiplier = comboMultiplier <= 1 ? 1 : Math.min(4.2, 1 + (comboMultiplier - 1) * 0.55);
+                const dampedMultiplier = comboMultiplier <= 1 ? 1 : Math.min(2.6, 1 + (comboMultiplier - 1) * 0.35);
                 const hadSpecialBurst = triggeredSfxLaser || triggeredSfxBomb || finalPopArray.length >= 8;
-                let earned = Math.round(baseEarned * dampedMultiplier * (hadSpecialBurst ? 1.38 : 1.0));
+                let earned = Math.round(baseEarned * dampedMultiplier * (hadSpecialBurst ? 1.20 : 1.0));
 
                 // Olimpos Zırhı & Aksesuar Bonusu (Kalıcı Seviye 1-5: +%25 .. +%45 Skor)
                 if (typeof levelArmorActive !== 'undefined' && levelArmorActive) {
@@ -16380,10 +16543,28 @@
                     earned = Math.round(earned * silentMod);
                 }
 
-                // Zincirleme Kombo Kıvılcımı (Combo >= 2 veya özel patlamada görsel şölen)
-                if (comboMultiplier >= 2 && finalPopArray.length > 0 && typeof spawnSkyLightningBolt === 'function') {
-                    const sparkPos = finalPopArray[Math.floor(Math.random() * finalPopArray.length)];
-                    spawnSkyLightningBolt(sparkPos.r, sparkPos.c, '#ffe885');
+                // Çoklu Kare Patlamaları & Zincirleme Kombo Görsel Şöleni (Yıldırım, Ateş, Şok Dalgası)
+                if (finalPopArray.length > 0 && (finalPopArray.length >= 4 || comboMultiplier >= 2 || hadSpecialBurst)) {
+                    const spectacleCount = (hadSpecialBurst || comboMultiplier >= 3 || finalPopArray.length >= 7)
+                        ? Math.min(3, finalPopArray.length)
+                        : (comboMultiplier >= 2 || finalPopArray.length >= 5 ? Math.min(2, finalPopArray.length) : 1);
+                    const step = Math.max(1, Math.floor(finalPopArray.length / spectacleCount));
+                    const boltPalette = ['#38bdf8', '#ffe885', '#ff7043'];
+                    for (let i = 0; i < spectacleCount; i++) {
+                        const targetPos = finalPopArray[Math.min(finalPopArray.length - 1, i * step)];
+                        const boltColor = boltPalette[(comboMultiplier + i) % boltPalette.length];
+                        setTimeout(() => {
+                            if (typeof spawnSkyLightningBolt === 'function') {
+                                spawnSkyLightningBolt(targetPos.r, targetPos.c, boltColor);
+                            }
+                            if ((hadSpecialBurst || finalPopArray.length >= 4 || comboMultiplier >= 2) && typeof spawnMythicFlame === 'function') {
+                                spawnMythicFlame(targetPos.r, targetPos.c);
+                            }
+                            if ((hadSpecialBurst || comboMultiplier >= 2 || finalPopArray.length >= 5) && i === 0 && typeof spawnMythicQuake === 'function') {
+                                spawnMythicQuake(targetPos.r, targetPos.c);
+                            }
+                        }, i * 65);
+                    }
                 }
                 // Boss Savaşında Enerji Mermisi (10, 20, 30, 40, 50. Bölümler)
                 if (curStageLvl % 10 === 0 && typeof spawnBossDamageBolt === 'function') {
@@ -16403,7 +16584,9 @@
                 else if (matchHero === 'zeus' && finalPopArray.some(p => specialGrid[p.r] && specialGrid[p.r][p.c])) {
                     earned = Math.round(earned * 1.30);
                 }
-                gameScore += earned;
+
+                // KESİN & KALICI DENGE KİLİDİ: Tüm puan eklemeleri tek merkezden (addCappedMoveScore) geçer.
+                earned = addCappedMoveScore(earned);
 
                 // Trigger In-Game Gem Pop & Match Explosion SFX
                 sfxGemPop(comboMultiplier, finalPopArray.length);
@@ -16423,15 +16606,16 @@
                 }
 
                 // Haptik Titreşim ve Görsel Geri Bildirim:
-                // 4'lü patlamada gereksiz yazı spam'i kaldırıldı (akıcı haptik hissiyat ve temiz tahta)
+                // İkili/üçlü patlamalarda ses yorgunluğunu önlemek için seslendirme kapalıdır;
+                // Sadece her 2 kez 4'lü kombo ve 5'li kombo olduğunda "Kadim güç!" seslendirilir.
                 if (newSpecials.some(s => s.special === 'color_bomb')) {
                     // 5'li Eşleşme (Zeus Küresi / Renk Bombası) - Çok Önemli Olay!
                     triggerHaptic('medium');
                     spawnFloatingCombo(t('combo_zeus_sphere'));
                     if (lvl >= 3) {
                         triggerScreenShake();
-                        playEpicCallout('combo_4');
                     }
+                    playEpicCallout('combo_4');
                 } else if (newSpecials.some(s => s.special === 'bomb')) {
                     // Mitolojik Bomba: Ekranı kapatan yazı yok, tatmin edici orta haptik ve tahta sarsıntısı
                     triggerHaptic('medium');
@@ -16439,26 +16623,33 @@
                         triggerScreenShake();
                     }
                 } else if (newSpecials.some(s => s.special && s.special.startsWith('line'))) {
-                    // 4'lü Eşleşme (Çizgi Kristali): Hafif haptik, ekranda donukluk yapan yazı spam'i yok
+                    // 4'lü Eşleşme (Çizgi Kristali): Hafif haptik; her 2 seferde bir "Kadim güç!"
                     triggerHaptic('light');
+                    window._combo4VoiceCount = (window._combo4VoiceCount || 0) + 1;
+                    if (window._combo4VoiceCount >= 2) {
+                        window._combo4VoiceCount = 0;
+                        playEpicCallout('combo_4');
+                    }
                 } else if (comboMultiplier >= 4) {
-                    // Çok yüksek zincirleme kombo: Çok Önemli Olay!
+                    // Çok yüksek zincirleme kombo: Her 2 seferde bir "Kadim güç!"
                     triggerHaptic('medium');
                     spawnFloatingCombo(t('combo_divine_multiplier', { mult: comboMultiplier }));
                     if (lvl >= 3) {
                         triggerScreenShake();
+                    }
+                    window._combo4VoiceCount = (window._combo4VoiceCount || 0) + 1;
+                    if (window._combo4VoiceCount >= 2) {
+                        window._combo4VoiceCount = 0;
                         playEpicCallout('combo_4');
                     }
                 } else if (comboMultiplier === 3) {
                     if (lvl >= 2) {
                         triggerHaptic('medium');
                         spawnFloatingCombo(t('combo_great_strike'));
-                        playEpicCallout('combo_3');
                     }
                 } else if (comboMultiplier === 2) {
                     if (lvl >= 2) {
                         triggerHaptic('light');
-                        playEpicCallout('combo_2');
                     }
                 }
 
@@ -16473,9 +16664,10 @@
                     console.warn("Gameplay UI update warning:", uiErr);
                 }
 
+                const explosionDelay = (hadSpecialBurst || comboMultiplier >= 2) ? 420 : (finalPopArray.length >= 4 ? 340 : 220);
                 setTimeout(() => {
                     applyGravityAndRefill(comboMultiplier);
-                }, 220);
+                }, explosionDelay);
 
                 return finalPopArray.length;
             } catch (err) {
@@ -16508,18 +16700,39 @@
                             emptyRow--;
                         }
                     }
+                    const refillRng = (typeof window._stageRefillRng === 'function') ? window._stageRefillRng : Math.random;
+                    const suppressAutoCombo = ((window._stageMovesMade || 0) <= 3) || (comboMultiplier >= 2);
                     for (let r = emptyRow; r >= 0; r--) {
-                        gridData[r][c] = GEM_TYPES[Math.floor(Math.random() * GEM_TYPES.length)];
+                        let pool = GEM_TYPES;
+                        if (suppressAutoCombo) {
+                            const forbidden = new Set();
+                            if (r + 2 < 8 && gridData[r + 1][c] && gridData[r + 1][c] === gridData[r + 2][c]) {
+                                forbidden.add(gridData[r + 1][c]);
+                            }
+                            if (c >= 2 && gridData[r][c - 1] && gridData[r][c - 1] === gridData[r][c - 2]) {
+                                forbidden.add(gridData[r][c - 1]);
+                            }
+                            if (c + 2 < 8 && gridData[r][c + 1] && gridData[r][c + 1] === gridData[r][c + 2]) {
+                                forbidden.add(gridData[r][c + 1]);
+                            }
+                            if (c >= 1 && c + 1 < 8 && gridData[r][c - 1] && gridData[r][c - 1] === gridData[r][c + 1]) {
+                                forbidden.add(gridData[r][c - 1]);
+                            }
+                            const safePool = GEM_TYPES.filter(t => !forbidden.has(t));
+                            if (safePool.length > 0) pool = safePool;
+                        }
+                        gridData[r][c] = pool[Math.floor(refillRng() * pool.length)];
                         specialGrid[r][c] = null;
                         droppedIndices.push(r * 8 + c);
                     }
                 }
 
                 // ABSOLUTE INTEGRITY CHECK: Ensure NO cell in gridData is left null under any circumstances!
+                const fallbackRng = (typeof window._stageRefillRng === 'function') ? window._stageRefillRng : Math.random;
                 for (let r = 0; r < 8; r++) {
                     for (let c = 0; c < 8; c++) {
                         if (gridData[r][c] === null || gridData[r][c] === undefined) {
-                            gridData[r][c] = GEM_TYPES[Math.floor(Math.random() * GEM_TYPES.length)];
+                            gridData[r][c] = GEM_TYPES[Math.floor(fallbackRng() * GEM_TYPES.length)];
                             if (specialGrid[r]) specialGrid[r][c] = null;
                             droppedIndices.push(r * 8 + c);
                         }
@@ -16709,7 +16922,7 @@
             setTimeout(() => {
                 _activeOverlayVfxCount = Math.max(0, _activeOverlayVfxCount - 1);
                 if (arrow && arrow.parentNode) arrow.remove();
-            }, 250);
+            }, 450);
         }
 
         function spawnMythicQuake(r, c) {
@@ -16730,7 +16943,7 @@
             setTimeout(() => {
                 _activeOverlayVfxCount = Math.max(0, _activeOverlayVfxCount - 1);
                 if (wave && wave.parentNode) wave.remove();
-            }, 260);
+            }, 470);
         }
 
         function spawnMythicFlame(r, c) {
@@ -16751,7 +16964,7 @@
             setTimeout(() => {
                 _activeOverlayVfxCount = Math.max(0, _activeOverlayVfxCount - 1);
                 if (flame && flame.parentNode) flame.remove();
-            }, 260);
+            }, 470);
         }
 
         let activeFloatingScoreTimer = null;
@@ -17135,7 +17348,7 @@
                 svg.appendChild(corePoly);
                 gridEl.appendChild(svg);
                 spawnElementalImpactVfx('lightning', targetR, targetC);
-                setTimeout(() => { if (svg.parentNode) svg.parentNode.removeChild(svg); }, 460);
+                setTimeout(() => { if (svg.parentNode) svg.parentNode.removeChild(svg); }, 560);
             } catch (e) {}
         }
 
@@ -17274,7 +17487,8 @@
                             if (gridData[r] && gridData[r][c] !== null) validCells.push({r,c});
                         }
                     }
-                    validCells.sort(() => Math.random() - 0.5);
+                    const _clutchRng = (typeof window._stageRefillRng === 'function') ? window._stageRefillRng : createLevelRng((gameState && gameState.currentPlayingLevel) || 1);
+            validCells.sort(() => _clutchRng() - 0.5);
                     const targets = validCells.slice(0, 6);
                     const gridElZeus = document.getElementById('game-grid');
                     if (gridElZeus) {
@@ -17292,8 +17506,9 @@
                         gridData[t.r][t.c] = null;
                         if (specialGrid[t.r]) specialGrid[t.r][t.c] = null;
                     });
-                    const zeusUnitVal = Math.max(70, Math.round(getStageMathematicalGemValue(gameState ? gameState.currentPlayingLevel : 1) * 1.45));
-                    gameScore += (targets.length * zeusUnitVal);
+                    const zeusUnitVal = Math.max(95, Math.round(getStageMathematicalGemValue(gameState ? gameState.currentPlayingLevel : 1) * 2.1));
+                    const zeusTargetFloor = Math.round((gameTarget || 4000) * 0.11);
+                    addCappedMoveScore(Math.max(targets.length * zeusUnitVal, zeusTargetFloor));
                     const scoreEl = document.getElementById('game-score');
                     if (scoreEl) scoreEl.textContent = gameScore.toLocaleString();
                     updateStarProgressBar();
@@ -17370,9 +17585,11 @@
                                 }
                             }
                         }
-                        const aresUnitVal = Math.max(60, Math.round(getStageMathematicalGemValue(gameState ? gameState.currentPlayingLevel : 1) * 1.33));
-                        gameScore += maxFound * aresUnitVal;
+                        const aresUnitVal = Math.max(105, Math.round(getStageMathematicalGemValue(gameState ? gameState.currentPlayingLevel : 1) * 2.2));
+                        const aresTargetFloor = Math.round((gameTarget || 4000) * 0.14);
+                        addCappedMoveScore(Math.max(maxFound * aresUnitVal, aresTargetFloor));
                         document.getElementById('game-score').innerText = gameScore.toLocaleString();
+                        updateStarProgressBar();
                     }
                     setTimeout(() => { applyGravityAndRefill(2); }, 240);
                 } else if (godType === 'energy') {
@@ -17456,6 +17673,12 @@
                 { id: 'ares', icon: '💥', title: 'Ares Renk Bombası', border: '#f87171', unlockLvl: 10 }
             ];
 
+            const renderSig = `${currentLvl}|${boosterMeta.map(b => `${b.id}:${(gameState.inventory && gameState.inventory[b.id]) || 0}`).join(',')}`;
+            if (dock.dataset.renderSig === renderSig && dock.children.length > 0) {
+                return;
+            }
+            dock.dataset.renderSig = renderSig;
+
             let html = '';
             boosterMeta.forEach(b => {
                 if (currentLvl < b.unlockLvl) return;
@@ -17472,10 +17695,9 @@
                     html += `
                         <div class="mythic-dock-booster-btn" 
                              id="dock-booster-${b.id}"
-                             onclick="handleBoosterTap('${b.id}', event)" 
-                             onpointerdown="handleBoosterTap('${b.id}', event)"
+                             onclick="event.stopPropagation(); handleBoosterTap('${b.id}', event);" 
                              title="${b.title}"
-                             style="width: 44px; height: 44px; border-radius: 10px; background: rgba(11, 16, 30, 0.95); border: 1.5px solid ${b.border}; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.6); transition: transform 0.15s ease, opacity 0.3s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; z-index: 25; ${glowAnim}"
+                             style="min-width: 48px; min-height: 48px; width: 48px; height: 48px; border-radius: 10px; background: rgba(11, 16, 30, 0.95); border: 1.5px solid ${b.border}; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.55); transition: transform 0.15s ease, opacity 0.3s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; pointer-events: auto; z-index: 30; margin-bottom: 6px; ${glowAnim}"
                              onmousedown="this.style.transform='scale(0.92)'" 
                              onmouseup="this.style.transform='scale(1)'">
                             <span style="font-size: 20px; filter: drop-shadow(0 0 5px ${b.border});">${b.icon}</span>
@@ -17489,10 +17711,9 @@
             html += `
                 <div class="mythic-dock-booster-btn mythic-dock-shop-card" 
                      id="dock-booster-shop"
-                     onclick="handleShopCardTap(event)" 
-                     onpointerdown="handleShopCardTap(event)"
+                     onclick="event.stopPropagation(); handleShopCardTap(event);" 
                      title="Tanrılar Tapınağı - Güçlendirici Satın Al"
-                     style="width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, rgba(245,197,66,0.25) 0%, rgba(11,16,30,0.95) 100%); border: 1.5px solid var(--gold-primary); display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; box-shadow: 0 4px 15px rgba(245,197,66,0.35); transition: transform 0.15s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; z-index: 25;"
+                     style="width: 44px; height: 44px; margin-top: 14px; border-radius: 10px; background: linear-gradient(135deg, rgba(245,197,66,0.25) 0%, rgba(11,16,30,0.95) 100%); border: 1.5px solid var(--gold-primary); display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; box-shadow: 0 4px 15px rgba(245,197,66,0.35); transition: transform 0.15s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; z-index: 25;"
                      onmousedown="this.style.transform='scale(0.92)'" 
                      onmouseup="this.style.transform='scale(1)'">
                     <span style="font-size: 22px; filter: drop-shadow(0 0 6px rgba(245,197,66,0.7));">🏛️</span>
@@ -17528,7 +17749,8 @@
                     // ZERO EMPTY BOX GUARANTEE: Self-healing integrity check
                     if (!gridData[r] || !gridData[r][c] || !GEM_TYPES.includes(gridData[r][c])) {
                         if (!gridData[r]) gridData[r] = [];
-                        gridData[r][c] = GEM_TYPES[Math.floor(Math.random() * GEM_TYPES.length)];
+                        const _rngH = (typeof window._stageRefillRng === 'function') ? window._stageRefillRng : createLevelRng((gameState && gameState.currentPlayingLevel) || 1);
+                        gridData[r][c] = GEM_TYPES[Math.floor(_rngH() * GEM_TYPES.length)];
                         if (specialGrid[r]) specialGrid[r][c] = null;
                     }
                     const type = gridData[r][c];
@@ -17601,30 +17823,49 @@
                 let blocksDestroyed = 0;
                 
                 if (heroId === 'arkenya') {
-                    // ARKENYA: Divine Smite
-                    // Smites 6 to 8 targets, drops 1 Line Gem
+                    // ARKENYA: Olimpos Kılıcı (Blade of Olympus)
+                    // Gelişmiş mitolojik görsel şölen: tahta parlaması, gökten altın yıldırımlar + çapraz lazer + 1 Mitolojik Bomba
                     const targetCount = Math.min(8, 5 + heroLvl);
-                    spawnFloatingCombo(`💥 ARKENYA: DIVINE SMITE (Lv.${heroLvl})! 💥`);
+                    spawnFloatingCombo(`⚔️ ARKENYA: OLİMPOS KILICI (Lv.${heroLvl})! ⚡`);
                     const validCells = [];
                     for(let r=0; r<8; r++) {
                         for(let c=0; c<8; c++) {
                             if (gridData[r][c] !== null) validCells.push({r,c});
                         }
                     }
-                    validCells.sort(() => Math.random() - 0.5);
+                    const _arkRng = (typeof window._stageRefillRng === 'function') ? window._stageRefillRng : Math.random;
+                    validCells.sort(() => _arkRng() - 0.5);
                     const targets = validCells.slice(0, targetCount);
-                    targets.forEach(t => {
+
+                    const gridElArk = document.getElementById('game-grid');
+                    if (gridElArk) {
+                        gridElArk.classList.add('grid-lightning-flash');
+                        setTimeout(() => gridElArk.classList.remove('grid-lightning-flash'), 450);
+                    }
+                    try { triggerScreenShake('heavy'); } catch(e) {}
+                    try { triggerHaptic('heavy'); } catch(e) {}
+
+                    targets.forEach((t, idxA) => {
                         blocksDestroyed++;
+                        setTimeout(() => {
+                            if (typeof spawnSkyLightningBolt === 'function') spawnSkyLightningBolt(t.r, t.c, '#ffe885');
+                        }, idxA * 35);
                         const idx = t.r * 8 + t.c;
                         if (cells[idx]) cells[idx].classList.add('exploding');
                         gridData[t.r][t.c] = null;
                         if (specialGrid[t.r]) specialGrid[t.r][t.c] = null;
                     });
-                    // Place 1 Mythic Magma Bomb for follow-up combo
+                    // Merkez hedeften çapraz altın kılıç dalgası + 1 Mitolojik Bomba bırak
                     const spPos = targets[0] || { r: 3, c: 3 };
+                    try {
+                        spawnLaserBeam(spPos.r, 'h');
+                        spawnLaserBeam(spPos.c, 'v');
+                    } catch(e) {}
                     gridData[spPos.r][spPos.c] = GEM_TYPES[0];
                     specialGrid[spPos.r][spPos.c] = 'bomb';
-                    sfxMatchCascade(3);
+                    try { sfxZeusOrb(); } catch(e) {}
+                    try { sfxLaser(); } catch(e) {}
+                    sfxMatchCascade(4);
                 } else if (heroId === 'asterion') {
                     // ASTERION: Bull Rush
                     // 3x3 Bull rush crash area + leaves 1 Mythic Bomb
@@ -17709,7 +17950,8 @@
                             if (gridData[r][c] !== null) validCells.push({r,c});
                         }
                     }
-                    validCells.sort(() => Math.random() - 0.5);
+                    const _clutchRng = (typeof window._stageRefillRng === 'function') ? window._stageRefillRng : createLevelRng((gameState && gameState.currentPlayingLevel) || 1);
+            validCells.sort(() => _clutchRng() - 0.5);
                     const targets = validCells.slice(0, 8);
                     targets.forEach(t => {
                         blocksDestroyed++;
@@ -17735,7 +17977,8 @@
                             if (gridData[r][c] !== null) validCells.push({r,c});
                         }
                     }
-                    validCells.sort(() => Math.random() - 0.5);
+                    const _clutchRng = (typeof window._stageRefillRng === 'function') ? window._stageRefillRng : createLevelRng((gameState && gameState.currentPlayingLevel) || 1);
+            validCells.sort(() => _clutchRng() - 0.5);
                     const targets = validCells.slice(0, 11);
                     const gridElZeusAbility = document.getElementById('game-grid');
                     if (gridElZeusAbility) {
@@ -17757,11 +18000,13 @@
                     sfxMatchCascade(5);
                 }
                 
-                const stageAbilityBase = Math.max(35, Math.round(getStageMathematicalGemValue(gameState ? gameState.currentPlayingLevel : 1) * 0.8));
-                const earned = blocksDestroyed * (stageAbilityBase + heroLvl * 5);
+                const stageAbilityBase = Math.max(85, Math.round(getStageMathematicalGemValue(gameState ? gameState.currentPlayingLevel : 1) * 1.45));
+                const abilityTargetFloor = Math.round((gameTarget || 4000) * 0.12);
+                const earned = Math.max(blocksDestroyed * (stageAbilityBase + heroLvl * 10), abilityTargetFloor);
                 if (earned > 0) {
-                    gameScore += earned;
+                    addCappedMoveScore(earned);
                     document.getElementById('game-score').innerText = gameScore.toLocaleString();
+                    updateStarProgressBar();
                 }
                 
                 updateHeroAbilityUI(0);
@@ -17847,11 +18092,11 @@
             15: { title: "Fırtına Vadisi Sandığı", gold: 850, gems: 35, booster: "zeus", boosterCount: 1, desc: "+850 Altın, +35 Elmas ve 1x Zeus Şimşeği (Kahraman Nyra Hazinesi)!" },
             20: { title: "Poseidon Okyanus Sandığı", gold: 1000, gems: 45, booster: "zeus", boosterCount: 1, desc: "+1.000 Altın, +45 Elmas ve 1x Zeus Şimşeği!" },
             25: { title: "Demirciler Panteon Sandığı", gold: 1500, gems: 55, booster: "ares", boosterCount: 1, hero: "thalor", desc: "+1.500 Altın, +55 Elmas ve 1x Ares Gazabı (Kahraman Thalor Hazinesi)!" },
-            30: { title: "Titanlar Kralı Sandığı", gold: 1650, gems: 70, booster: "athena", boosterCount: 2, desc: "+1.650 Altın, +70 Elmas ve 2x Athena Kalkanı!" },
-            35: { title: "Altın Dokunuş Sandığı", gold: 2400, gems: 85, booster: "zeus", boosterCount: 2, desc: "+2.400 Altın, +85 Elmas ve 2x Zeus Şimşeği (Kahraman Athena Hazinesi)!" },
-            40: { title: "Karanlık Zirve Sandığı", gold: 2600, gems: 100, booster: "athena", boosterCount: 2, desc: "+2.600 Altın, +100 Elmas ve 2x Kutsal Güçlendirici!" },
-            45: { title: "Kronos Çağı Sandığı", gold: 3500, gems: 120, booster: "zeus", boosterCount: 2, desc: "+3.500 Altın, +120 Elmas ve 2x Zeus Şimşeği (Kahraman Zeus Hazinesi)!" },
-            50: { title: "👑 BÜYÜK OLİMPOS ŞAMPİYON SANDIĞI", gold: 5000, gems: 250, booster: "all", boosterCount: 2, desc: "+5.000 Altın, +250 Elmas, Tüm Tanrı Jokerleri (2x) ve Efsanevi Şampiyon Tacı!" }
+            30: { title: "Titanlar Kralı Sandığı", gold: 1650, gems: 70, booster: "athena", boosterCount: 1, desc: "+1.650 Altın, +70 Elmas ve 1x Athena Kalkanı!" },
+            35: { title: "Altın Dokunuş Sandığı", gold: 2400, gems: 85, booster: "zeus", boosterCount: 1, desc: "+2.400 Altın, +85 Elmas ve 1x Zeus Şimşeği (Kahraman Athena Hazinesi)!" },
+            40: { title: "Karanlık Zirve Sandığı", gold: 2600, gems: 100, booster: "athena", boosterCount: 1, desc: "+2.600 Altın, +100 Elmas ve 1x Kutsal Güçlendirici!" },
+            45: { title: "Kronos Çağı Sandığı", gold: 3500, gems: 120, booster: "zeus", boosterCount: 1, desc: "+3.500 Altın, +120 Elmas ve 1x Zeus Şimşeği (Kahraman Zeus Hazinesi)!" },
+            50: { title: "👑 BÜYÜK OLİMPOS ŞAMPİYON SANDIĞI", gold: 5000, gems: 250, booster: "all", boosterCount: 1, desc: "+5.000 Altın, +250 Elmas, Tüm Tanrı Jokerleri (1x) ve Efsanevi Şampiyon Tacı!" }
         };
 
         // ==========================================
@@ -17873,13 +18118,14 @@
                 gameState.maxXp = Math.max(500, gameState.playerLevel * 500);
                 leveledUp = true;
 
-                // Level-up reward
+                // Level-up reward (Joker sadece her 5 seviyede bir ve stok 2'nin altındaysa verilir)
                 gameState.gems = (gameState.gems || 0) + 25;
                 gameState.gold = (gameState.gold || 0) + 250;
                 if (!gameState.inventory) gameState.inventory = {};
-                if ((gameState.playerLevel || 1) >= 2) { gameState.inventory.zeus = (gameState.inventory.zeus || 0) + 1; }
+                const grantLevelUpZeus = (gameState.playerLevel % 5 === 0) && ((gameState.inventory.zeus || 0) < 2);
+                if (grantLevelUpZeus) { gameState.inventory.zeus = (gameState.inventory.zeus || 0) + 1; }
 
-                spawnFloatingCombo(`🎉 SEVİYE ${gameState.playerLevel}! (+25 💎 +250 💰 +1 ⚡)`);
+                spawnFloatingCombo(grantLevelUpZeus ? `🎉 SEVİYE ${gameState.playerLevel}! (+25 💎 +250 💰 +1 ⚡)` : `🎉 SEVİYE ${gameState.playerLevel}! (+25 💎 +250 💰)`);
                 triggerHaptic('heavy');
             }
 
@@ -18006,11 +18252,15 @@
             }
         }
 
-        function executeClutchRecovery(movesToAdd, comboText) {
+        function executeClutchRecovery(movesToAdd, comboText, txId = null) {
+            if (txId) {
+                window._processedMoveTxIds = window._processedMoveTxIds || new Set();
+                if (window._processedMoveTxIds.has(txId)) return false;
+                window._processedMoveTxIds.add(txId);
+            }
             closeModal('modal-save-me');
-            gameMoves += movesToAdd;
+            modifyGameMoves(movesToAdd, 'clutch_recovery');
             isLevelEnding = false;
-            updateMovesDisplay();
             spawnFloatingCombo(comboText);
             sfxZeusOrb();
             triggerScreenShake();
@@ -18023,7 +18273,8 @@
                     if (gridData[r] && gridData[r][c] !== null) validCells.push({ r, c });
                 }
             }
-            validCells.sort(() => Math.random() - 0.5);
+            const _clutchRng = (typeof window._stageRefillRng === 'function') ? window._stageRefillRng : createLevelRng((gameState && gameState.currentPlayingLevel) || 1);
+            validCells.sort(() => _clutchRng() - 0.5);
             const targets = validCells.slice(0, 3);
             targets.forEach(t => {
                 const idx = t.r * 8 + t.c;
@@ -18044,14 +18295,9 @@
                 movesLeftAtWin = gameMoves; // Save initial moves at win for 3-star calculation!
                 sfxVictory();
                 triggerHaptic('heavy');
-                if (gameMoves > 0) {
-                    spawnFloatingCombo("⚡ TANRISAL BİTİRİŞ! ⚡");
-                    isCascading = true;
-                    setTimeout(triggerEndLevelCascade, 500);
-                } else {
-                    spawnFloatingCombo("🎉 BÖLÜM GEÇİLDİ! 🎉");
-                    setTimeout(showVictory, 700);
-                }
+                spawnFloatingCombo("⚡ TANRISAL BİTİRİŞ! ⚡");
+                isCascading = true;
+                setTimeout(triggerEndLevelCascade, 450);
             } else if (gameMoves <= 0) {
                 isLevelEnding = true;
                 const isNearMiss = gameScore >= gameTarget * 0.80;
@@ -18160,7 +18406,7 @@
             } else {
                 try { triggerMythicVictoryConfetti(); } catch(e) {}
             }
-            playHeroVoice(gameState.selectedHero, 'victory');
+            // Bölüm bitiminde yalnızca kadın anlatıcı zafer sesi ("Tebrikler, zafer bizim!") çalar; çift ses engellenir.
             playEpicCallout('victory');
 
             // Günlük oyun oynama takibi
@@ -18194,38 +18440,33 @@
             }
 
             
-            // MİTOLOJİK LÜTUF & BÖLÜM GEÇİŞ ÖDÜLÜ (Bölüm 3, 5, 10, 15 Eşikleri — Gerçek Mağaza/Dock Envanteriyle Tam Uyumlu)
+            // ANTİ-STOK EKONOMİ KURALI: Her güçlendirici maksimum 2 adetle sınırlandırılır; İlk 10 bölüm tamamen saf beceri!
+            const MAX_BOOSTER_CAP = 2;
+            const enforceBoosterCaps = () => {
+                if (!gameState || !gameState.inventory) return;
+                ['hermes', 'ares', 'zeus', 'poseidon', 'bomb', 'moves', 'shuffle', 'hammer', 'lightning'].forEach(k => {
+                    if (typeof gameState.inventory[k] === 'number' && gameState.inventory[k] > MAX_BOOSTER_CAP) {
+                        gameState.inventory[k] = MAX_BOOSTER_CAP;
+                    }
+                });
+            };
+
+            // İlk 10 bölümde bedava özellik dağıtımı YOKTUR. İlk özellik 10. Bölüm Boss'u geçilince (11. Bölüm için) 1 adet açılır.
             if (isFirstTime) {
                 if (!gameState.inventory) gameState.inventory = {};
-                if (lvl === 3 && (!gameState.unlockedPowers || !gameState.unlockedPowers.hermes)) {
-                    if (!gameState.unlockedPowers) gameState.unlockedPowers = {};
-                    gameState.unlockedPowers.hermes = true;
-                    gameState.inventory.hermes = (gameState.inventory.hermes || 0) + 1;
-                    gameState.inventory.moves = (gameState.inventory.moves || 0) + 2;
-                    setTimeout(() => {
-                        showToast("✨ BÖLÜM 3 GEÇİLDİ! Hermes'in Kasırgası Envantere Eklendi! (+1 🌪️ Hermes)", "success");
-                    }, 1400);
-                } else if (lvl === 5 && (!gameState.unlockedPowers || !gameState.unlockedPowers.ares)) {
-                    if (!gameState.unlockedPowers) gameState.unlockedPowers = {};
-                    gameState.unlockedPowers.ares = true;
-                    gameState.inventory.ares = (gameState.inventory.ares || 0) + 1;
-                    gameState.inventory.bomb = (gameState.inventory.bomb || 0) + 2;
-                    setTimeout(() => {
-                        showToast("⚔️ BÖLÜM 5 GEÇİLDİ! Ares'in Gazabı Envantere Eklendi! (+1 💥 Ares)", "success");
-                    }, 1400);
-                } else if (lvl === 10 && (!gameState.unlockedPowers || !gameState.unlockedPowers.zeus)) {
+                if (lvl === 10 && (!gameState.unlockedPowers || !gameState.unlockedPowers.zeus)) {
                     if (!gameState.unlockedPowers) gameState.unlockedPowers = {};
                     gameState.unlockedPowers.zeus = true;
-                    gameState.inventory.zeus = (gameState.inventory.zeus || 0) + 2;
+                    gameState.inventory.zeus = Math.min(MAX_BOOSTER_CAP, (gameState.inventory.zeus || 0) + 1);
                     setTimeout(() => {
-                        showToast("⚡ BÖLÜM 10 GEÇİLDİ! Zeus'un Gök Gürültüsü Açıldı! (+2 ⚡ Zeus Yıldırımı)", "success");
+                        showToast("⚡ 10. BÖLÜM TAMAMLANDI! 11. Bölüm itibarıyla Özel Güçler Açıldı (+1 ⚡ Zeus Yıldırımı)", "success");
                     }, 1400);
                 } else if (lvl === 15 && (!gameState.unlockedPowers || !gameState.unlockedPowers.poseidon)) {
                     if (!gameState.unlockedPowers) gameState.unlockedPowers = {};
                     gameState.unlockedPowers.poseidon = true;
-                    gameState.inventory.athena = (gameState.inventory.athena || 0) + 2;
+                    gameState.inventory.athena = Math.min(MAX_BOOSTER_CAP, (gameState.inventory.athena || 0) + 1);
                     setTimeout(() => {
-                        showToast("🔱 BÖLÜM 15 GEÇİLDİ! Athena'nın Kalkanı Eklendi! (+2 🛡️ Kalkan)", "success");
+                        showToast("🔱 BÖLÜM 15 GEÇİLDİ! Athena'nın Kalkanı Eklendi! (+1 🛡️ Kalkan)", "success");
                     }, 1400);
                 }
             }
@@ -18511,6 +18752,30 @@
             const banner = document.getElementById('bonus-time-banner');
             if (banner) banner.remove();
 
+            // Kullanılmamış özellikleri de atlamadan ek puana çevir ve sağ panelden temizle
+            const curLvlSkip = (typeof gameState === 'object' && gameState && gameState.currentPlayingLevel) ? gameState.currentPlayingLevel : 1;
+            const skipBoosterMeta = [
+                { id: 'zeus', unlockLvl: 2, bonus: 750 },
+                { id: 'athena', unlockLvl: 5, bonus: 750 },
+                { id: 'hermes', unlockLvl: 7, bonus: 750 },
+                { id: 'ares', unlockLvl: 10, bonus: 900 }
+            ];
+            if (typeof gameState === 'object' && gameState && gameState.inventory) {
+                let consumedAny = false;
+                skipBoosterMeta.forEach(bm => {
+                    const cnt = (curLvlSkip >= bm.unlockLvl) ? (gameState.inventory[bm.id] || 0) : 0;
+                    if (cnt > 0) {
+                        gameScore += cnt * bm.bonus;
+                        gameState.inventory[bm.id] = 0;
+                        consumedAny = true;
+                    }
+                });
+                if (consumedAny) {
+                    try { saveGame(); } catch(e) {}
+                    try { updateGameplayPowerups(); } catch(e) {}
+                }
+            }
+
             if (gameMoves > 0) {
                 const curLvlCascade = gameState.currentPlayingLevel || 1;
                 const movesBonusPerTurn = curLvlCascade <= 10 ? 100 : (curLvlCascade <= 25 ? 160 : 220);
@@ -18540,6 +18805,178 @@
                 screen.appendChild(banner);
             }
 
+            // FAZ 1: Önce tahtada oyuncunun ürettiği mevcut özel taşları (Şimşek, Bomba, Zeus Küresi) sırayla patlat!
+            const cells = document.getElementById('game-grid') ? document.getElementById('game-grid').children : null;
+            let foundSpecial = null;
+            if (typeof specialGrid !== 'undefined' && Array.isArray(specialGrid)) {
+                for (let sr = 0; sr < 8 && !foundSpecial; sr++) {
+                    for (let sc = 0; sc < 8 && !foundSpecial; sc++) {
+                        if (specialGrid[sr] && specialGrid[sr][sc]) {
+                            foundSpecial = { r: sr, c: sc, type: specialGrid[sr][sc] };
+                        }
+                    }
+                }
+            }
+
+            if (foundSpecial) {
+                const { r, c, type } = foundSpecial;
+                specialGrid[r][c] = null;
+                const idx = r * 8 + c;
+                if (cells && cells[idx]) {
+                    cells[idx].classList.add('exploding');
+                    spawnLaserBeam(r, 'h');
+                    spawnLaserBeam(c, 'v');
+                    setTimeout(() => {
+                        if (cells[idx]) cells[idx].classList.remove('exploding');
+                    }, 320);
+                }
+                const specialBonus = (type === 'zeus_orb' || type === 'color') ? 600 : ((type === 'bomb' || type === 'wrapped') ? 450 : 350);
+                gameScore += specialBonus;
+                document.getElementById('game-score').innerText = gameScore.toLocaleString();
+                updateStarProgressBar();
+                spawnFloatingScore("⚡ +" + specialBonus + " ÖZEL PATLAMA!");
+                triggerHaptic('medium');
+                try {
+                    const ctx = getAudioContext();
+                    if (ctx && typeof PENTATONIC_SCALE !== 'undefined') {
+                        const freq = PENTATONIC_SCALE[(r + c) % PENTATONIC_SCALE.length] * 1.25;
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                        gain.gain.setValueAtTime(0.22, ctx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+                        osc.start(ctx.currentTime);
+                        osc.stop(ctx.currentTime + 0.28);
+                    }
+                } catch(e) {}
+                setTimeout(triggerEndLevelCascade, 260);
+                return;
+            }
+
+            // FAZ 1B: Kullanılmamış Dolmuş Kahraman Yeteneği (gameGauge >= 100) varsa önce onu patlat!
+            if (typeof gameGauge !== 'undefined' && gameGauge >= 100) {
+                gameGauge = 0;
+                try { updateHeroAbilityUI(0); } catch(e) {}
+                for (let hk = 0; hk < 6; hk++) {
+                    const hr = Math.floor(Math.random() * 8);
+                    const hc = Math.floor(Math.random() * 8);
+                    const hIdx = hr * 8 + hc;
+                    if (cells && cells[hIdx]) {
+                        cells[hIdx].classList.add('exploding');
+                        if (typeof spawnSkyLightningBolt === 'function') spawnSkyLightningBolt(hr, hc, '#38bdf8');
+                        setTimeout(() => { if (cells[hIdx]) cells[hIdx].classList.remove('exploding'); }, 400);
+                    }
+                }
+                gameScore += 800;
+                const scoreElH = document.getElementById('game-score');
+                if (scoreElH) scoreElH.innerText = gameScore.toLocaleString();
+                updateStarProgressBar();
+                spawnFloatingScore("👑 +800 KAHRAMAN FİNALİ!");
+                try { triggerScreenShake('heavy'); } catch(e) {}
+                try { sfxZeusOrb(); } catch(e) {}
+                triggerHaptic('heavy');
+                setTimeout(triggerEndLevelCascade, 460);
+                return;
+            }
+
+            // FAZ 1C: Sağ altta kalan TÜM kullanılmamış özellikleri (Zeus, Athena, Hermes, Ares)
+            // her birinin kendi özgü görsel/ses efektiyle kutuları patlatarak tüket!
+            const currentLvlFinale = (typeof gameState === 'object' && gameState && gameState.currentPlayingLevel) ? gameState.currentPlayingLevel : 1;
+            const finaleBoosterMeta = [
+                { id: 'zeus', name: 'ZEUS ŞİMŞEĞİ', icon: '⚡', unlockLvl: 2, bonus: 750, color: '#ffe885' },
+                { id: 'athena', name: 'ATHENA KALKANI', icon: '🛡️', unlockLvl: 5, bonus: 750, color: '#38bdf8' },
+                { id: 'hermes', name: 'HERMES KASIRGASI', icon: '🌪️', unlockLvl: 7, bonus: 750, color: '#4ade80' },
+                { id: 'ares', name: 'ARES BOMBASI', icon: '💥', unlockLvl: 10, bonus: 900, color: '#f87171' }
+            ];
+            let unusedBooster = null;
+            if (typeof gameState === 'object' && gameState && gameState.inventory) {
+                for (let bi = 0; bi < finaleBoosterMeta.length; bi++) {
+                    const bm = finaleBoosterMeta[bi];
+                    if (currentLvlFinale >= bm.unlockLvl && (gameState.inventory[bm.id] || 0) > 0) {
+                        unusedBooster = bm;
+                        break;
+                    }
+                }
+            }
+            if (unusedBooster) {
+                gameState.inventory[unusedBooster.id] = Math.max(0, (gameState.inventory[unusedBooster.id] || 0) - 1);
+                try { saveGame(); } catch(e) {}
+                try { updateGameplayPowerups(); } catch(e) {}
+
+                if (unusedBooster.id === 'zeus') {
+                    // ⚡ ZEUS: 5 kutuya gökten altın şimşek indir ve patlat
+                    for (let k = 0; k < 5; k++) {
+                        const br = Math.floor(Math.random() * 8);
+                        const bc = Math.floor(Math.random() * 8);
+                        const bIdx = br * 8 + bc;
+                        if (cells && cells[bIdx]) {
+                            cells[bIdx].classList.add('exploding');
+                            if (typeof spawnSkyLightningBolt === 'function') spawnSkyLightningBolt(br, bc, '#ffe885');
+                            setTimeout(() => { if (cells[bIdx]) cells[bIdx].classList.remove('exploding'); }, 400);
+                        }
+                    }
+                    try { sfxZeusOrb(); } catch(e) {}
+                } else if (unusedBooster.id === 'athena') {
+                    // 🛡️ ATHENA: 2 tam sütun mavi kalkan ışını ile kutuları patlat
+                    const c1 = Math.floor(Math.random() * 4);
+                    const c2 = 4 + Math.floor(Math.random() * 4);
+                    [c1, c2].forEach(col => {
+                        spawnLaserBeam(col, 'v');
+                        for (let r = 0; r < 8; r++) {
+                            const bIdx = r * 8 + col;
+                            if (cells && cells[bIdx]) {
+                                cells[bIdx].classList.add('exploding');
+                                setTimeout(() => { if (cells[bIdx]) cells[bIdx].classList.remove('exploding'); }, 400);
+                            }
+                        }
+                    });
+                    try { sfxLaser(); } catch(e) {}
+                } else if (unusedBooster.id === 'hermes') {
+                    // 🌪️ HERMES: Çapraz fırtına (2 satır + 2 sütun dalgası)
+                    const r1 = 2, r2 = 5, c1 = 2, c2 = 5;
+                    spawnLaserBeam(r1, 'h'); spawnLaserBeam(r2, 'h');
+                    spawnLaserBeam(c1, 'v'); spawnLaserBeam(c2, 'v');
+                    for (let i = 0; i < 8; i++) {
+                        [r1 * 8 + i, r2 * 8 + i, i * 8 + c1, i * 8 + c2].forEach(bIdx => {
+                            if (cells && cells[bIdx]) {
+                                cells[bIdx].classList.add('exploding');
+                                setTimeout(() => { if (cells[bIdx]) cells[bIdx].classList.remove('exploding'); }, 400);
+                            }
+                        });
+                    }
+                    try { sfxMatchCascade(4); } catch(e) {}
+                } else {
+                    // 💥 ARES: 3x3 dev alan bombası patlaması
+                    const cr = 2 + Math.floor(Math.random() * 4);
+                    const cc = 2 + Math.floor(Math.random() * 4);
+                    for (let dr = -1; dr <= 1; dr++) {
+                        for (let dc = -1; dc <= 1; dc++) {
+                            const bIdx = (cr + dr) * 8 + (cc + dc);
+                            if (cells && cells[bIdx]) {
+                                cells[bIdx].classList.add('exploding');
+                                if (typeof spawnSkyLightningBolt === 'function') spawnSkyLightningBolt(cr + dr, cc + dc, '#f87171');
+                                setTimeout(() => { if (cells[bIdx]) cells[bIdx].classList.remove('exploding'); }, 420);
+                            }
+                        }
+                    }
+                    try { if (typeof sfxBomb === 'function') sfxBomb(); else sfxZeusOrb(); } catch(e) {}
+                }
+
+                gameScore += unusedBooster.bonus;
+                const scoreElF = document.getElementById('game-score');
+                if (scoreElF) scoreElF.innerText = gameScore.toLocaleString();
+                updateStarProgressBar();
+                spawnFloatingScore(`${unusedBooster.icon} +${unusedBooster.bonus} ${unusedBooster.name}!`);
+                try { triggerScreenShake('heavy'); } catch(e) {}
+                triggerHaptic('heavy');
+                setTimeout(triggerEndLevelCascade, 920);
+                return;
+            }
+
+            // FAZ 2: Tüm özel taşlar ve kullanılmamış özellikler patladıktan sonra kalan hamleleri şimşek şölenine dönüştür
             if (gameMoves <= 0) {
                 isCascading = false;
                 const banner = document.getElementById('bonus-time-banner');
@@ -18554,7 +18991,6 @@
             
             const r = Math.floor(Math.random() * 8);
             const c = Math.floor(Math.random() * 8);
-            const cells = document.getElementById('game-grid').children;
             const idx = r * 8 + c;
             if (cells && cells[idx]) {
                 cells[idx].classList.add('exploding');
@@ -18714,19 +19150,42 @@
             document.getElementById('intermission-screen').style.display = 'none';
             openWorldMap();
         }
+        var isAdvancingLevel = false;
         function playNextLevelDirectly() {
+            if (isAdvancingLevel) return;
+            isAdvancingLevel = true;
+            setTimeout(() => { isAdvancingLevel = false; }, 900);
+
             if (typeof disarmCascadeWatchdog === 'function') disarmCascadeWatchdog();
             isCascading = false;
             isSwapping = false;
             isLevelEnding = false;
+            const curLvl = gameState.currentPlayingLevel || 1;
+            if (curLvl >= 50) {
+                isAdvancingLevel = false;
+                closeModal('modal-victory', true);
+                if (typeof openGrandFinaleCelebration === 'function') {
+                    openGrandFinaleCelebration();
+                } else {
+                    openModal('modal-final-celebration');
+                }
+                return;
+            }
             screenWipeAndExecute(() => {
-                closeModal('modal-victory');
-                const lvl = gameState.currentPlayingLevel || 1;
-                if (lvl < 50) {
-                    gameState.currentPlayingLevel = lvl + 1;
+                closeModal('modal-victory', true);
+                const nextLvl = Math.min(50, curLvl + 1);
+                gameState.currentPlayingLevel = nextLvl;
+                gameState.currentPreviewLevel = nextLvl;
+                if ((gameState.unlockedLevel || 1) < nextLvl) {
+                    gameState.unlockedLevel = nextLvl;
+                }
+                if (typeof getZoneForLevel === 'function') {
+                    currentViewingZone = getZoneForLevel(nextLvl);
                 }
                 saveGame();
                 startGameplay();
+                if (typeof updateGameplayLevelBadge === 'function') updateGameplayLevelBadge();
+                isAdvancingLevel = false;
             });
         }
 
@@ -18748,7 +19207,7 @@
         function nextLevelAndUnlock() {
             screenWipeAndExecute(() => {
                 closeModal('modal-victory');
-                openWorldMap();
+                openWorldMap(true, true);
             });
         }
 
@@ -19684,6 +20143,19 @@
 
         function buyItem(itemId, cost, currencyType, count = 1) {
             const isEn = (typeof gameState === 'object' && gameState && gameState.language === 'en');
+            // İLK 10 BÖLÜM KİLİDİ & ANTİ-STOK TAVANI (MAKS 2 ADET)
+            if (itemId !== 'energy') {
+                const unlockedLvl = (gameState && gameState.unlockedLevel) ? gameState.unlockedLevel : 1;
+                if (unlockedLvl <= 10) {
+                    showToast(isEn ? "🔒 Boosters unlock at Level 11! Beat Levels 1-10 with pure skill!" : "🔒 Güçlendirici alımları 11. Bölümde açılır! İlk 10 bölümü kendi kombolarınla geç!", "info");
+                    return;
+                }
+                const currentStock = (gameState && gameState.inventory && typeof gameState.inventory[itemId] === 'number') ? gameState.inventory[itemId] : 0;
+                if (currentStock >= 2) {
+                    showToast(isEn ? "⚠️ Max stock (2) reached for this power!" : "⚠️ Bu özellik için maksimum stok sınırına (2/2) ulaşıldı!", "info");
+                    return;
+                }
+            }
             const itemNames = isEn ? {
                 zeus: "Zeus's Lightning",
                 hermes: "Hermes's Cyclone",
@@ -20218,7 +20690,8 @@
                         // Ensure restored grid has zero null or empty cells
                         if (!gridData[r] || !gridData[r][c] || !GEM_TYPES.includes(gridData[r][c])) {
                             if (!gridData[r]) gridData[r] = [];
-                            gridData[r][c] = GEM_TYPES[Math.floor(Math.random() * GEM_TYPES.length)];
+                            const _rngH = (typeof window._stageRefillRng === 'function') ? window._stageRefillRng : createLevelRng((gameState && gameState.currentPlayingLevel) || 1);
+                        gridData[r][c] = GEM_TYPES[Math.floor(_rngH() * GEM_TYPES.length)];
                             if (specialGrid[r]) specialGrid[r][c] = null;
                         }
                         const type = gridData[r][c];
@@ -20484,6 +20957,8 @@
             onAdClosed: function(rewardEarned = false, callback = null) {
                 this.isAdActive = false;
                 isSwapping = false;
+                const staleOverlay = document.getElementById('admob-simulated-overlay');
+                if (staleOverlay && staleOverlay.parentNode) staleOverlay.remove();
                 if (sharedAudioContext && sharedAudioContext.state === 'suspended') {
                     try { sharedAudioContext.resume().catch(() => {}); } catch(e) {}
                 }
@@ -20539,8 +21014,8 @@
                 });
             },
 
-            // REWARDED ADS (Ödüllü Reklamlar - 2X Ödül, Can, Hamle)
-            showRewardedAd: async function(rewardTitle, onReward, rewardPlacement = 'life') {
+            // REWARDED ADS (Ödüllü Reklamlar - 2X Ödül, Can, Hamle) — Watchdog & Safe Cleanup
+            showRewardedAd: async function(rewardTitle, onReward, rewardPlacement = 'life', onCancelOrFail = null) {
                 // KURAL 1: Reklamsız VIP Pass sahipleri video izlemeden ANINDA ödülü alır!
                 if (gameState && gameState.noAds) {
                     showToast(t('toast_vip_ad_free_reward'), "success");
@@ -20548,10 +21023,28 @@
                     return;
                 }
 
+                // Çift tıklama / eşzamanlı reklam kilit koruması
+                if (this.isAdActive) {
+                    showToast("⏳ Reklam zaten hazırlanıyor, lütfen bekle...", "info");
+                    return;
+                }
+
+                const sessionId = Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+                this._activeSessionId = sessionId;
                 this.prepareForAd('rewarded');
 
+                const withTimeout = (promise, ms) => Promise.race([
+                    promise,
+                    new Promise((_, reject) => setTimeout(() => reject(new Error('AD_TIMEOUT')), ms))
+                ]);
+
                 // Gerçek AdMob eklentisi yüklüyse
-                if (!this.admobInitialized) await this.initAdMob();
+                try {
+                    if (!this.admobInitialized) await withTimeout(this.initAdMob(), 4000);
+                } catch(initErr) {
+                    console.warn('[AdGuard] AdMob init timeout/error:', initErr);
+                }
+
                 if (this.admobInitialized && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
                     try {
                         const { AdMob } = window.Capacitor.Plugins;
@@ -20564,21 +21057,37 @@
                         } else {
                             adId = isAndroid ? this.adUnitIds.rewarded.android : this.adUnitIds.rewarded.ios;
                         }
-                        await AdMob.prepareRewardVideoAd({ adId });
-                        const rewardItem = await AdMob.showRewardVideoAd();
+                        await withTimeout(AdMob.prepareRewardVideoAd({ adId }), 8500);
+                        const rewardItem = await withTimeout(AdMob.showRewardVideoAd(), 65000);
+                        if (this._activeSessionId !== sessionId) return;
                         if (rewardItem) {
                             this.onAdClosed(true, onReward);
                             return;
+                        } else {
+                            this.onAdClosed(false, null);
+                            showToast("Reklam tamamlanmadan kapatıldı.", "info");
+                            if (typeof onCancelOrFail === 'function') onCancelOrFail();
+                            return;
                         }
                     } catch(adMobErr) {
-                        console.warn('[AdGuard] Native Rewarded failed, fallback to simulator:', adMobErr);
+                        console.warn('[AdGuard] Native Rewarded failed/timeout:', adMobErr);
+                        if (this._activeSessionId !== sessionId) return;
+                        // Native cihazda reklam yüklenemezse kullanıcıyı kilitlemeden güvenli çıkış yap
+                        const isNative = window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform();
+                        if (isNative) {
+                            this.onAdClosed(false, null);
+                            showToast("⚠️ Reklam şu an hazır değil, lütfen tekrar dene veya kapat.", "error");
+                            if (typeof onCancelOrFail === 'function') onCancelOrFail();
+                            return;
+                        }
                     }
                 }
 
-                // Web / Simulator Fallback
+                // Web / Simulator Fallback (sadece web önizlemede)
                 this.renderSimulatedAdOverlay(rewardTitle, 3, true, () => {
+                    if (this._activeSessionId !== sessionId) return;
                     this.onAdClosed(true, onReward);
-                });
+                }, onCancelOrFail);
             },
 
             renderSimulatedAdOverlay: function(title, durationSec = 3, isRewarded = true, onFinish = null) {
@@ -20638,12 +21147,28 @@
                 showToast("🚫 Bu bölüm için maksimum video hakkına (2/2 • +10 Hamle) ulaşıldı!", "info");
                 return;
             }
+            const btn = document.getElementById('btn-save-me-ad');
+            if (btn && btn.dataset.adLoading === 'true') return;
+            const prevHtml = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.dataset.adLoading = 'true';
+                btn.disabled = true;
+                btn.innerHTML = '<span>⏳</span><span>REKLAM HAZIRLANIYOR...</span>';
+            }
+            const resetBtn = () => {
+                if (btn) {
+                    btn.dataset.adLoading = 'false';
+                    btn.disabled = false;
+                    if (prevHtml) btn.innerHTML = prevHtml;
+                }
+            };
             window.AdGuard.showRewardedAd("EKSTRA +5 HAMLE KAZAN", () => {
+                resetBtn();
                 levelAdMovesUsedCount = (levelAdMovesUsedCount || 0) + 1;
                 const rem = Math.max(0, MAX_LEVEL_AD_VIDEOS - levelAdMovesUsedCount);
                 executeClutchRecovery(5, `⚡ +5 VİDEO HAMLESİ! (Kalan Hak: ${rem}/${MAX_LEVEL_AD_VIDEOS}) ⚡`);
                 saveActiveMatchSession();
-            }, 'extra_move');
+            }, 'extra_move', resetBtn);
         }
 
         function watchAdForDefeatBonus() {
@@ -21647,7 +22172,7 @@
             },
             {
                 id: 'boss_slayer',
-                icon: '💀',
+                icon: '🔮',
                 title: 'Boss Avcısı (Boss Slayer)',
                 desc: '10. Bölüm Boss\'u Hades\'i mağlup et.',
                 gemReward: 75,

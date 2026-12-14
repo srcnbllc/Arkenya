@@ -1,5 +1,7 @@
 package com.mythic.jewels;
 
+import android.app.ActivityManager;
+import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Build;
@@ -27,6 +29,7 @@ public class MainActivity extends BridgeActivity {
     private static final int FLEXIBLE_UPDATE_REQUEST_CODE = 9988;
     private AppUpdateManager appUpdateManager;
     private InstallStateUpdatedListener installStateUpdatedListener;
+    private boolean userDismissedUpdate = false;
     private TextToSpeech nativeTts;
     private boolean isTtsReady = false;
 
@@ -98,9 +101,15 @@ public class MainActivity extends BridgeActivity {
                 settings.setDisplayZoomControls(false);
                 settings.setTextZoom(100);
 
+                // Prioritize WebView renderer on Android 8+ to prevent FPS throttling on older devices
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    webView.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
+                }
+
                 // Native Android Bilingual (TR / EN) Epic Narrator TTS Fallback Bridge
                 initNativeTtsEngine();
                 webView.addJavascriptInterface(new AndroidVoiceBridge(), "AndroidNativeTTS");
+                webView.addJavascriptInterface(new AndroidDevicePerfBridge(), "AndroidDevicePerf");
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -122,15 +131,24 @@ public class MainActivity extends BridgeActivity {
             appUpdateManager.registerListener(installStateUpdatedListener);
 
             appUpdateManager.getAppUpdateInfo().addOnSuccessListener(appUpdateInfo -> {
-                if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
-                        && appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)) {
+                if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE) {
                     try {
-                        appUpdateManager.startUpdateFlowForResult(
-                            appUpdateInfo,
-                            AppUpdateType.FLEXIBLE,
-                            this,
-                            FLEXIBLE_UPDATE_REQUEST_CODE
-                        );
+                        if (appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)) {
+                            // Tam ekran güncelleme penceresini otomatik aç; kullanıcı iptal ederse oyuna devam edebilir
+                            appUpdateManager.startUpdateFlowForResult(
+                                appUpdateInfo,
+                                AppUpdateType.IMMEDIATE,
+                                this,
+                                FLEXIBLE_UPDATE_REQUEST_CODE
+                            );
+                        } else if (appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)) {
+                            appUpdateManager.startUpdateFlowForResult(
+                                appUpdateInfo,
+                                AppUpdateType.FLEXIBLE,
+                                this,
+                                FLEXIBLE_UPDATE_REQUEST_CODE
+                            );
+                        }
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
@@ -162,13 +180,31 @@ public class MainActivity extends BridgeActivity {
     }
 
     @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == FLEXIBLE_UPDATE_REQUEST_CODE && resultCode != RESULT_OK) {
+            // Kullanıcı güncellemeyi şimdilik iptal etti / istemedi -> oyunu kapatmadan devam etmesine izin ver
+            userDismissedUpdate = true;
+        }
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
         applyImmersiveSticky();
-        // Check if an update was already downloaded while backgrounded
-        if (appUpdateManager != null) {
+        // Check if an update was already in progress or downloaded while backgrounded
+        if (appUpdateManager != null && !userDismissedUpdate) {
             appUpdateManager.getAppUpdateInfo().addOnSuccessListener(appUpdateInfo -> {
-                if (appUpdateInfo.installStatus() == InstallStatus.DOWNLOADED) {
+                if (appUpdateInfo.updateAvailability() == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS) {
+                    try {
+                        appUpdateManager.startUpdateFlowForResult(
+                            appUpdateInfo,
+                            AppUpdateType.IMMEDIATE,
+                            this,
+                            FLEXIBLE_UPDATE_REQUEST_CODE
+                        );
+                    } catch (Exception ignored) {}
+                } else if (appUpdateInfo.installStatus() == InstallStatus.DOWNLOADED) {
                     notifyUpdateDownloadedInWebView();
                 }
             });
@@ -277,6 +313,30 @@ public class MainActivity extends BridgeActivity {
             }
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    private class AndroidDevicePerfBridge {
+        @JavascriptInterface
+        public boolean isLowEndDevice() {
+            try {
+                ActivityManager am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+                boolean lowRam = (am != null && am.isLowRamDevice());
+                int cores = Runtime.getRuntime().availableProcessors();
+                return lowRam || cores <= 4 || Build.VERSION.SDK_INT <= Build.VERSION_CODES.P;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public int getSdkInt() {
+            return Build.VERSION.SDK_INT;
+        }
+
+        @JavascriptInterface
+        public int getCpuCores() {
+            return Runtime.getRuntime().availableProcessors();
         }
     }
 }
