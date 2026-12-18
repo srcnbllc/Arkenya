@@ -1,6 +1,7 @@
 package com.mythic.jewels;
 
 import android.app.ActivityManager;
+import android.content.ComponentCallbacks2;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
@@ -243,6 +244,38 @@ public class MainActivity extends BridgeActivity {
                     nativeTts.stop();
                 } catch (Exception ignored) {}
             }
+        }
+    }
+
+    @Override
+    public void onPause() {
+        if (nativeTts != null) {
+            try {
+                nativeTts.stop();
+            } catch (Exception ignored) {}
+        }
+        super.onPause();
+    }
+
+    @Override
+    public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN || level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) {
+            final boolean isCritical = (level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL);
+            try {
+                WebView webView = (getBridge() != null) ? getBridge().getWebView() : null;
+                if (webView != null) {
+                    webView.post(() -> {
+                        webView.evaluateJavascript(
+                            "if (typeof window.releaseMemoryForBackground === 'function') { window.releaseMemoryForBackground(" + isCritical + "); }",
+                            null
+                        );
+                        if (isCritical) {
+                            webView.clearCache(false);
+                        }
+                    });
+                }
+            } catch (Exception ignored) {}
         }
     }
 

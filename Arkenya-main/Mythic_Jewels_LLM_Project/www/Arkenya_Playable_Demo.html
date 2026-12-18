@@ -2874,17 +2874,15 @@
             100% { transform: scale3d(1.45, 1.45, 1) rotate(24deg); opacity: 0; }
         }
 
-        /* AKICI DÜŞÜŞ ANİMASYONU (SMOOTH GRAVITY CASCADE - GPU Accelerated) */
+        /* AKICI DÜŞÜŞ ANİMASYONU (ANDROID WEBVIEW SAFE - SAF DİKEY GPU DÜŞÜŞÜ, ESNEME/DALGALANMA YOK) */
         .cell.falling {
-            will-change: transform, opacity;
-            animation: gemDrop 0.20s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            transition: none !important;
+            animation: gemDrop 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         @keyframes gemDrop {
-            0% { transform: translate3d(0, -38px, 0) scale(0.88, 1.22); opacity: 0.85; }
-            65% { transform: translate3d(0, 3px, 0) scale(1.18, 0.82); opacity: 1; }
-            85% { transform: translate3d(0, -2px, 0) scale(0.96, 1.05); }
-            100% { transform: translate3d(0, 0, 0) scale(1, 1); opacity: 1; }
+            0% { transform: translate3d(0, -22px, 0); opacity: 0.72; }
+            100% { transform: translate3d(0, 0, 0); opacity: 1; }
         }
 
         /* =========================================================================
@@ -6200,7 +6198,7 @@
         }
 </style>
     <!-- Stüdyo Kalitesinde Çift Dilli (TR & EN) Kahraman & Anlatıcı Ses Paketi (Android Case-Sensitive Assets + Fallback) -->
-    <script src="Assets/audio/narrator_audio_data.js"></script>
+    <!-- Google Play 2027 Bellek Optimizasyonu: 8MB base64 ses paketi acilista yuklenmez; sesler Assets/audio/ altindan ihtiyaca gore akar -->
         </head>
 <body class="mainmenu-view">
 
@@ -6284,14 +6282,14 @@
                         <span id="hud-energy" style="display:none;">5/5</span>
                     </div>
 
-                    <!-- ALTIN -->
-                    <div class="hud-currency-pill" onclick="showScreen('screen-store')" title="Altın" data-i18n-title="hud_gold_title">
+                    <!-- ALTIN (+10 Altın Ödüllü Video Kısayolu) -->
+                    <div class="hud-currency-pill" id="hud-gold-pill" onclick="watchAdForCurrencyShortcut('gold')" title="Altın Kazan (+10)" data-i18n-title="hud_gold_title">
                         <span>🪙</span>
                         <span id="hud-gold">0</span>
                     </div>
 
-                    <!-- ELMAS -->
-                    <div class="hud-currency-pill gems-pill" onclick="showScreen('screen-store')" title="Elmas">
+                    <!-- ELMAS (+3 Elmas Ödüllü Video Kısayolu) -->
+                    <div class="hud-currency-pill gems-pill" id="hud-gems-pill" onclick="watchAdForCurrencyShortcut('gems')" title="Elmas Kazan (+3)">
                         <span>💎</span>
                         <span id="hud-gems">0</span>
                     </div>
@@ -6478,18 +6476,18 @@
                             </div>
                         </div>
 
-                        <!-- Orta-Sol: Altın Pili -->
-                        <div class="mainmenu-currency-pill gold-pill" onclick="showScreen('screen-store')" title="Altın Hazinesi" data-i18n-title="mm_gold_title">
+                        <!-- Orta-Sol: Altın Pili (+10 Altın Video Kısayolu) -->
+                        <div class="mainmenu-currency-pill gold-pill" id="mainmenu-gold-pill" onclick="watchAdForCurrencyShortcut('gold')" title="Video İzle (+10 Altın)" data-i18n-title="mm_gold_title">
                             <span class="currency-icon">🪙</span>
                             <span class="currency-amount" id="mainmenu-gold-val">0</span>
-                            <button class="currency-plus-btn" aria-label="Altın Al">+</button>
+                            <button class="currency-plus-btn" id="mainmenu-gold-plus-btn" aria-label="Altın Al">+</button>
                         </div>
 
-                        <!-- Orta-Sağ: Elmas Pili -->
-                        <div class="mainmenu-currency-pill gem-pill" onclick="showScreen('screen-store')" title="Kutsal Kristaller">
+                        <!-- Orta-Sağ: Elmas Pili (+3 Elmas Video Kısayolu) -->
+                        <div class="mainmenu-currency-pill gem-pill" id="mainmenu-gems-pill" onclick="watchAdForCurrencyShortcut('gems')" title="Video İzle (+3 Elmas)">
                             <span class="currency-icon">💎</span>
                             <span class="currency-amount" id="mainmenu-gems-val">0</span>
-                            <button class="currency-plus-btn" aria-label="Elmas Al">+</button>
+                            <button class="currency-plus-btn" id="mainmenu-gems-plus-btn" aria-label="Elmas Al">+</button>
                         </div>
 
                         <!-- Sağ: Ayarlar Dişlisi -->
@@ -6532,8 +6530,8 @@
                                 </div>
                             </div>
 
-                            <!-- 2. HAZİNELER KARTI -->
-                            <div class="mainmenu-card-treasures" id="mainmenu-card-treasures" onclick="showScreen('screen-store')" title="Hazineler & Mağaza" data-i18n-title="mm_store_title">
+                            <!-- 2. HAZİNELER KARTI (5. Bölüme kadar kilitli) -->
+                            <div class="mainmenu-card-treasures" id="mainmenu-card-treasures" onclick="openStoreScreen()" title="Hazineler & Mağaza" data-i18n-title="mm_store_title">
                                 <div class="treasures-chest-visual">
                                     <svg viewBox="0 0 64 48" class="chest-svg-glowing">
                                         <defs>
@@ -6815,8 +6813,12 @@
                         <div id="hero-display-perk" style="font-size: 10px; color: #38bdf8; font-weight: 700; margin-top: 2px;">⚡ Güç Etkisi: Geniş Alan İmhası</div>
                     </div>
 
-                    <button class="mythic-btn-sub" style="margin-bottom: 3px; min-height: 40px; height: 40px; padding: 7px 12px; font-size: 12.5px; font-weight: 800; line-height: 1.2; width: 100%;" id="btn-upgrade-hero" onclick="upgradeSelectedHero()">SEVİYE YÜKSELT (1,000 🪙)</button>
-                    <div id="hero-upgrade-footnote" style="font-size: 10px; color: #94a3b8; text-align: center; margin-bottom: 6px; line-height: 1.35;">⚡ <b>Seviye 1:</b> Yavaş Şarj (1 Kullanım) • <b>Seviye 2:</b> Hızlı Şarj (1 Kullanım)<br>🔥 <b>Seviye 3+:</b> Süper Şarj + <b>1 Oyunda 2 Kullanım Hakkı</b></div>
+                    <button class="mythic-btn-sub" style="margin-bottom: 3px; min-height: 40px; height: 40px; padding: 7px 12px; font-size: 12.5px; font-weight: 800; line-height: 1.2; width: 100%;" id="btn-upgrade-hero" onclick="upgradeSelectedHero()">✨ SEVİYE 2 YAP (250 🪙)</button>
+                    <div id="hero-upgrade-footnote" style="font-size: 10px; color: #94a3b8; text-align: center; margin-bottom: 6px; line-height: 1.35;">⚡ <b>Seviye 1:</b> Yavaş Şarj (1 Kullanım) • <b>Seviye 2:</b> Hızlı Şarj (1 Kullanım)<br>🔥 <b>Seviye 3-5:</b> Süper Şarj + <b>1 Oyunda 2 Kullanım Hakkı</b></div>
+                    <div id="hero-unlock-actions" style="display: none; gap: 8px; width: 100%; margin-bottom: 4px;">
+                        <button class="mythic-btn-gold" id="btn-unlock-hero-gold" style="flex: 1; min-height: 44px; height: 44px; padding: 6px 10px; font-size: 12.5px; font-weight: 900; line-height: 1.2;">🪙 AÇ (350 💰)</button>
+                        <button class="btn-action" id="btn-unlock-hero-gems" style="flex: 1; min-height: 44px; height: 44px; padding: 6px 10px; font-size: 12.5px; font-weight: 900; line-height: 1.2; background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); color: #fff; border: 1.5px solid #38bdf8; border-radius: 12px;">💎 AÇ (15 💎)</button>
+                    </div>
                     <button class="mythic-btn-gold" style="min-height: 44px; height: 44px; padding: 8px 12px; font-size: 13.5px; font-weight: 900; line-height: 1.2; width: 100%;" id="btn-confirm-hero" onclick="confirmHeroAndGoToMap()">KAHRAMANI SEÇ VE HARİTAYA GİT ➔</button>
                     <button class="btn-action-sub" id="btn-hero-back-menu" data-i18n="hero_back_to_menu" style="min-height: 38px; height: 38px; padding: 6px 12px; font-size: 12.5px; font-weight: 800; border-radius: 10px; width: 100%; display: flex; align-items: center; justify-content: center; margin-top: 4px; line-height: 1.2;" onclick="showScreen('screen-mainmenu')">🏛️ ANA MENÜYE DÖN</button>
                 </div>
@@ -6897,7 +6899,7 @@
                                     <div style="font-size: 10px; color: #cbd5e1; margin: 4px 0;" data-i18n="store_ad_chest_desc">50 💰 Altın (Günde 3 Kez: 150 💰)</div>
                                 </div>
                                 <div id="store-ad-chest-btn-container" style="margin-top: 8px;">
-                                    <button class="btn-action" style="width: 100%; height: 32px; font-size: 10.5px; padding: 0 6px; background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);" onclick="claimStoreAdChest()">📺 REKLAM İZLE (3/0)</button>
+                                    <button class="btn-action" style="width: 100%; height: 32px; font-size: 10.5px; padding: 0 6px; background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);" onclick="claimStoreAdChest()">📺 REKLAM İZLE (0/3)</button>
                                 </div>
                             </div>
                         </div>
@@ -6911,7 +6913,7 @@
                                         <div style="font-size: 12.5px; font-weight: 900; color: #e9d5ff;" data-i18n="store_quests_title">Günlük Görev Sandığı</div>
                                         <span id="store-quests-badge-count" style="font-size: 9px; font-weight: 900; background: #9333ea; color: #fff; padding: 1px 7px; border-radius: 6px;">0/3</span>
                                     </div>
-                                    <div id="store-quests-desc-txt" style="font-size: 9.5px; color: #cbd5e1; margin-top: 3px;" data-i18n="store_quests_desc">3 Görevi tamamla: <b>+150 💰 Altın ve +5 💎 Elmas</b> kazan!</div>
+                                    <div id="store-quests-desc-txt" style="font-size: 9.5px; color: #cbd5e1; margin-top: 3px;" data-i18n="store_quests_desc">3 Görevi tamamla: <b>+35 💰, +2 💎 ve +1 Athena 🛡️</b> kazan!</div>
                                 </div>
                             </div>
                             <div id="store-quests-action-container" style="margin-left: 8px;">
@@ -6939,21 +6941,21 @@
                          KATEGORİ 2: TAPINAK GÜÇLENDİRİCİLERİ & CAN (OYUN İÇİ ALTIN İLE)
                          ========================================== -->
                     <div style="font-size: 12.5px; font-weight: 800; color: #e2e8f0; margin-bottom: 10px; border-bottom: 1.5px solid rgba(245, 197, 66, 0.3); padding-bottom: 6px; display: flex; align-items: center; justify-content: space-between;">
-                        <span style="display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#facc15"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><span>2. OLİMPOS GÜÇLENDİRİCİLERİ</span></span>
-                        <span style="font-size: 10px; color: var(--gold-primary); font-weight: 700;">Temel Envanter</span>
+                        <span style="display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#facc15"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><span data-i18n="store_cat_boosters_title">2. OLİMPOS GÜÇLENDİRİCİLERİ</span></span>
+                        <span style="font-size: 10px; color: var(--gold-primary); font-weight: 700;" data-i18n="store_cat1_sub">Temel Envanter</span>
                     </div>
 
                     <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px;">
-                        <!-- 1. Zeus Şimşeği (1 Adet Altın / 3'lü Paket Elmas — Hızlı Alım ile %100 Eşit) -->
+                        <!-- 1. Zeus Şimşeği (1x Altın / 1x Elmas — Hızlı Alım ile %100 Eşit, Maks 3 Stok) -->
                         <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(245, 197, 66, 0.25); border-radius: 12px; padding: 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                             <div style="flex: 1;">
                                 <div style="font-weight: 800; font-size: 13px; color: #fff; display:flex; align-items:center; gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#facc15"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><span data-i18n="booster_zeus_name">Zeus'un Şimşeği</span></div>
                                 <div style="font-size: 10px; color: #94a3b8; margin-top: 2px;" data-i18n="booster_zeus_desc">Rastgele 6 taşı yıldırımla yok eder.</div>
-                                <div style="font-size: 10px; color: var(--accent-blue); font-weight: 700; margin-top: 2px;">Envanter: <span id="store-screen-inv-zeus">0</span> Adet</div>
+                                <div style="font-size: 10px; color: var(--accent-blue); font-weight: 700; margin-top: 2px;">Envanter: <span id="store-screen-inv-zeus">0</span> / 3</div>
                             </div>
                             <div style="display: flex; gap: 6px;">
-                                <button class="btn-action" style="width: auto; min-width: 70px; padding: 0 9px; height: 34px; font-size: 11.5px; background: linear-gradient(180deg, #d49b13 0%, #a6790e 100%); font-weight: 800;" onclick="buyItem('zeus', 300, 'gold', 1)">300 💰</button>
-                                <button class="btn-action" style="width: auto; min-width: 64px; padding: 0 8px; height: 34px; font-size: 11px; background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); color: #fff; font-weight: 800;" onclick="buyItem('zeus', 15, 'gems', 3)">3x • 15 💎</button>
+                                <button id="btn-store-buy-zeus-gold" class="btn-action" style="width: auto; min-width: 70px; padding: 0 9px; height: 34px; font-size: 11.5px; background: linear-gradient(180deg, #d49b13 0%, #a6790e 100%); font-weight: 800;" onclick="buyItem('zeus', 300, 'gold', 1)">300 💰</button>
+                                <button id="btn-store-buy-zeus-gems" class="btn-action" style="width: auto; min-width: 60px; padding: 0 8px; height: 34px; font-size: 11.5px; background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); color: #fff; font-weight: 800;" onclick="buyItem('zeus', 10, 'gems', 1)">10 💎</button>
                             </div>
                         </div>
 
@@ -6962,11 +6964,11 @@
                             <div style="flex: 1;">
                                 <div style="font-weight: 800; font-size: 13px; color: #fff; display:flex; align-items:center; gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M6 10h12M8 14h8M10 18h4"/></svg><span data-i18n="booster_hermes_name">Hermes'in Kasırgası</span></div>
                                 <div style="font-size: 10px; color: #94a3b8; margin-top: 2px;" data-i18n="booster_hermes_desc">Tahtayı karıştırır ve merkeze Titan Bombası bırakır.</div>
-                                <div style="font-size: 10px; color: var(--accent-green); font-weight: 700; margin-top: 2px;">Envanter: <span id="store-screen-inv-hermes">0</span> Adet</div>
+                                <div style="font-size: 10px; color: var(--accent-green); font-weight: 700; margin-top: 2px;">Envanter: <span id="store-screen-inv-hermes">0</span> / 3</div>
                             </div>
                             <div style="display: flex; gap: 6px;">
-                                <button class="btn-action" style="width: auto; min-width: 70px; padding: 0 9px; height: 34px; font-size: 11.5px; background: linear-gradient(180deg, #27ae60 0%, #1e824c 100%); font-weight: 800;" onclick="buyItem('hermes', 250, 'gold', 1)">250 💰</button>
-                                <button class="btn-action" style="width: auto; min-width: 64px; padding: 0 8px; height: 34px; font-size: 11px; background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); color: #fff; font-weight: 800;" onclick="buyItem('hermes', 12, 'gems', 3)">3x • 12 💎</button>
+                                <button id="btn-store-buy-hermes-gold" class="btn-action" style="width: auto; min-width: 70px; padding: 0 9px; height: 34px; font-size: 11.5px; background: linear-gradient(180deg, #27ae60 0%, #1e824c 100%); font-weight: 800;" onclick="buyItem('hermes', 250, 'gold', 1)">250 💰</button>
+                                <button id="btn-store-buy-hermes-gems" class="btn-action" style="width: auto; min-width: 60px; padding: 0 8px; height: 34px; font-size: 11.5px; background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); color: #fff; font-weight: 800;" onclick="buyItem('hermes', 8, 'gems', 1)">8 💎</button>
                             </div>
                         </div>
 
@@ -6975,11 +6977,11 @@
                             <div style="flex: 1;">
                                 <div style="font-weight: 800; font-size: 13px; color: #fff; display:flex; align-items:center; gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11 4.6-.85 8-5.75 8-11V5l-8-3z"/></svg><span data-i18n="booster_athena_name">Athena'nın Kalkanı</span></div>
                                 <div style="font-size: 10px; color: #94a3b8; margin-top: 2px;" data-i18n="booster_athena_desc">Anında +5 hamle ekler ve 4 köşeyi temizler.</div>
-                                <div style="font-size: 10px; color: var(--accent-blue); font-weight: 700; margin-top: 2px;">Envanter: <span id="store-screen-inv-athena">0</span> Adet</div>
+                                <div style="font-size: 10px; color: var(--accent-blue); font-weight: 700; margin-top: 2px;">Envanter: <span id="store-screen-inv-athena">0</span> / 3</div>
                             </div>
                             <div style="display: flex; gap: 6px;">
-                                <button class="btn-action" style="width: auto; min-width: 70px; padding: 0 9px; height: 34px; font-size: 11.5px; background: linear-gradient(180deg, #d49b13 0%, #a6790e 100%); font-weight: 800;" onclick="buyItem('athena', 350, 'gold', 1)">350 💰</button>
-                                <button class="btn-action" style="width: auto; min-width: 64px; padding: 0 8px; height: 34px; font-size: 11px; background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); color: #fff; font-weight: 800;" onclick="buyItem('athena', 18, 'gems', 3)">3x • 18 💎</button>
+                                <button id="btn-store-buy-athena-gold" class="btn-action" style="width: auto; min-width: 70px; padding: 0 9px; height: 34px; font-size: 11.5px; background: linear-gradient(180deg, #d49b13 0%, #a6790e 100%); font-weight: 800;" onclick="buyItem('athena', 350, 'gold', 1)">350 💰</button>
+                                <button id="btn-store-buy-athena-gems" class="btn-action" style="width: auto; min-width: 60px; padding: 0 8px; height: 34px; font-size: 11.5px; background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); color: #fff; font-weight: 800;" onclick="buyItem('athena', 12, 'gems', 1)">12 💎</button>
                             </div>
                         </div>
 
@@ -6988,54 +6990,54 @@
                             <div style="flex: 1;">
                                 <div style="font-weight: 800; font-size: 13px; color: #fff; display:flex; align-items:center; gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#f87171"><path d="M12 2l2.6 6.2L21 9l-4.8 4.4L17.6 20 12 16.6 6.4 20l1.4-6.6L3 9l6.4-.8L12 2z"/></svg><span data-i18n="booster_ares_name">Ares'in Gazabı</span></div>
                                 <div style="font-size: 10px; color: #94a3b8; margin-top: 2px;" data-i18n="booster_ares_desc">En yaygın renkteki tüm taşları patlatır.</div>
-                                <div style="font-size: 10px; color: #ef4444; font-weight: 700; margin-top: 2px;">Envanter: <span id="store-screen-inv-ares">0</span> Adet</div>
+                                <div style="font-size: 10px; color: #ef4444; font-weight: 700; margin-top: 2px;">Envanter: <span id="store-screen-inv-ares">0</span> / 3</div>
                             </div>
                             <div style="display: flex; gap: 6px;">
-                                <button class="btn-action" style="width: auto; min-width: 70px; padding: 0 9px; height: 34px; font-size: 11.5px; background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%); color: #fff; font-weight: 800;" onclick="buyItem('ares', 450, 'gold', 1)">450 💰</button>
-                                <button class="btn-action" style="width: auto; min-width: 64px; padding: 0 8px; height: 34px; font-size: 11px; background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); color: #fff; font-weight: 800;" onclick="buyItem('ares', 20, 'gems', 3)">3x • 20 💎</button>
+                                <button id="btn-store-buy-ares-gold" class="btn-action" style="width: auto; min-width: 70px; padding: 0 9px; height: 34px; font-size: 11.5px; background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%); color: #fff; font-weight: 800;" onclick="buyItem('ares', 450, 'gold', 1)">450 💰</button>
+                                <button id="btn-store-buy-ares-gems" class="btn-action" style="width: auto; min-width: 60px; padding: 0 8px; height: 34px; font-size: 11.5px; background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); color: #fff; font-weight: 800;" onclick="buyItem('ares', 15, 'gems', 1)">15 💎</button>
                             </div>
                         </div>
 
-                        <!-- 5. Energy Refill -->
-                        <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 11px; display: flex; align-items: center; justify-content: space-between;">
-                            <div>
-                                <div style="font-weight: 800; font-size: 13px; color: #fff;" data-i18n="store_item_nectar_title">🧪 Nektar İksiri (5 Can)</div>
-                                <div style="font-size: 10px; color: #94a3b8; margin-top: 2px;" data-i18n="store_item_nectar_desc">Tüm canlarını (5/5) anında yeniler.</div>
+                        <!-- 5. Kutsal Can Yenileme (+1 Can: 100 Elmas veya Günlük 3 Video, 5/5 Doluysa Pasif) -->
+                        <div id="store-card-extra-lives" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(236, 72, 153, 0.28); border-radius: 12px; padding: 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                            <div style="flex: 1;">
+                                <div style="font-weight: 800; font-size: 13px; color: #fff;" data-i18n="store_item_nectar_title">❤️ +1 Kutsal Can</div>
+                                <div id="store-extra-lives-status" style="font-size: 10px; color: #94a3b8; margin-top: 2px;">Canın 5/5 dolu — eksildiğinde aktif olur.</div>
                             </div>
-                            <div style="display: flex; gap: 6px;">
-                                <button class="btn-action" style="width: auto; min-width: 76px; padding: 0 8px; height: 34px; font-size: 11.5px; background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%); color: #fff; font-weight: 800;" onclick="buyLivesWithGold(150, 5)">150 💰</button>
-                                <button class="btn-action" style="width: auto; min-width: 66px; padding: 0 8px; height: 34px; font-size: 11.5px; background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); color: #fff; font-weight: 800;" onclick="buyLivesWithGems(12, 5)">12 💎</button>
+                            <div style="display: flex; gap: 6px; flex-shrink: 0;">
+                                <button id="btn-store-extra-lives-ad" class="btn-action" style="width: auto; min-width: 82px; padding: 0 8px; height: 34px; font-size: 11px; background: linear-gradient(180deg, #ec4899 0%, #be185d 100%); color: #fff; font-weight: 800;" onclick="watchAdForStoreExtraLife()">📺 Video (0/3)</button>
+                                <button id="btn-store-extra-lives-gems" class="btn-action" style="width: auto; min-width: 68px; padding: 0 8px; height: 34px; font-size: 11.5px; background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); color: #fff; font-weight: 800;" onclick="buyStoreExtraLifeWithGems()">100 💎</button>
                             </div>
                         </div>
                     </div>
 
                     <!-- ==========================================
-                         KATEGORİ 2: KUTSAL ELMAS PAZARI (KAZANILAN ELMASLARLA)
+                         KATEGORİ 3: KUTSAL ELMAS PAZARI (KAZANILAN ELMASLARLA)
                          ========================================== -->
                     <div style="font-size: 12.5px; font-weight: 800; color: var(--gold-primary); margin-bottom: 10px; border-bottom: 1.5px solid rgba(245, 197, 66, 0.3); padding-bottom: 5px; display: flex; align-items: center; justify-content: space-between;">
-                        <span>💎 2. KUTSAL ELMAS PAZARI (ELMASLA TAKAS)</span>
+                        <span data-i18n="store_cat_gems_title">💎 3. KUTSAL ELMAS PAZARI</span>
                         <span style="font-size: 10px; color: #38bdf8; font-weight: 700;" data-i18n="store_victory_rewards">Zafer Ödülleri</span>
                     </div>
 
                     <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 22px;">
-                        <!-- 180 Gold -->
+                        <!-- 225 Gold -->
                         <div style="background: rgba(245, 197, 66, 0.08); border: 1px solid rgba(245, 197, 66, 0.25); border-radius: 12px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
                             <div>
                                 <div style="font-size: 20px; margin-bottom: 2px;">💰</div>
-                                <div style="font-size: 12px; font-weight: 800; color: var(--gold-light);" data-i18n="store_gold_180">180 Altın</div>
+                                <div style="font-size: 12px; font-weight: 800; color: var(--gold-light);" data-i18n="store_gold_180">225 Altın</div>
                                 <div style="font-size: 9px; color: #94a3b8; margin-bottom: 6px;" data-i18n="store_small_pouch">Küçük Kese</div>
                             </div>
-                            <button class="btn-action" style="height: 32px; font-size: 11.5px; background: linear-gradient(180deg, #f5c542 0%, #b8820c 100%); color: #000; font-weight: 800;" onclick="exchangeGemsForGold(15, 180)">15 💎</button>
+                            <button class="btn-action" style="height: 32px; font-size: 11.5px; background: linear-gradient(180deg, #f5c542 0%, #b8820c 100%); color: #000; font-weight: 800;" onclick="exchangeGemsForGold(15, 225)">15 💎</button>
                         </div>
 
-                        <!-- 400 Gold -->
+                        <!-- 500 Gold -->
                         <div style="background: rgba(245, 197, 66, 0.12); border: 1.5px solid var(--gold-primary); border-radius: 12px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
                             <div>
                                 <div style="font-size: 20px; margin-bottom: 2px;">🏛️</div>
-                                <div style="font-size: 12px; font-weight: 800; color: var(--gold-light);" data-i18n="store_gold_400">400 Altın</div>
-                                <div style="font-size: 9px; color: #4ade80; font-weight: 700; margin-bottom: 6px;">+40 Bonus</div>
+                                <div style="font-size: 12px; font-weight: 800; color: var(--gold-light);" data-i18n="store_gold_400">500 Altın</div>
+                                <div style="font-size: 9px; color: #4ade80; font-weight: 700; margin-bottom: 6px;">+50 Bonus</div>
                             </div>
-                            <button class="btn-action" style="height: 32px; font-size: 11.5px; background: linear-gradient(180deg, #ffe885 0%, #f5c542 100%); color: #000; font-weight: 900;" onclick="exchangeGemsForGold(30, 400)">30 💎</button>
+                            <button class="btn-action" style="height: 32px; font-size: 11.5px; background: linear-gradient(180deg, #ffe885 0%, #f5c542 100%); color: #000; font-weight: 900;" onclick="exchangeGemsForGold(30, 500)">30 💎</button>
                         </div>
 
                         <!-- Tanrılar Üçlüsü Paketi -->
@@ -7045,15 +7047,15 @@
                                 <div style="font-size: 12px; font-weight: 800; color: #e9d5ff;" data-i18n="store_gods_trio">Tanrılar Üçlüsü</div>
                                 <div style="font-size: 9px; color: #cbd5e1; margin-bottom: 6px;" data-i18n="store_gods_trio_desc">1x Şimşek, Kasırga, Kalkan</div>
                             </div>
-                            <button class="btn-action" style="height: 32px; font-size: 11.5px; background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%); color: #fff; font-weight: 900;" onclick="buyItem('bundle_trio', 55, 'gems', 1)">55 💎</button>
+                            <button id="btn-store-buy-trio" class="btn-action" style="height: 32px; font-size: 11.5px; background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%); color: #fff; font-weight: 900;" onclick="buyItem('bundle_trio', 22, 'gems', 1)">22 💎</button>
                         </div>
                     </div>
 
                     <!-- ==========================================
-                         KATEGORİ 3: ÖZEL AVANTAJLAR & PREMIUM (IAP / GERÇEK PARA)
+                         KATEGORİ 4: ÖZEL AVANTAJLAR & PREMIUM
                          ========================================== -->
                     <div style="font-size: 12.5px; font-weight: 800; color: var(--gold-light); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid rgba(245, 197, 66, 0.3); padding-bottom: 5px;">
-                        <span data-i18n="store_cat3_title">⚡ 3. ÖZEL AVANTAJLAR & PREMIUM</span>
+                        <span data-i18n="store_cat4_title">⚡ 4. ÖZEL AVANTAJLAR & PREMIUM</span>
                         <button onclick="restorePurchases()" style="background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #cbd5e1; font-size: 10px; padding: 2px 7px; border-radius: 6px; cursor: pointer;" data-i18n="store_restore_btn">Geri Yükle</button>
                     </div>
 
@@ -7066,7 +7068,7 @@
                                 <div style="font-size: 11px; color: #cbd5e1; margin-top: 2px;" data-i18n="store_starter_desc">15 💎 + 2x Şimşek + 2x Kalkan</div>
                                 <div style="font-size: 10px; color: #4ade80; font-weight: 700; margin-top: 2px;" data-i18n="store_starter_bonus">+ Tam Can Yenileme (Tek Seferlik)</div>
                             </div>
-                            <button class="btn-action" style="width: auto; min-width: 78px; padding: 0 12px; height: 36px; font-size: 12.5px; font-weight: 800; background: linear-gradient(180deg, #ffe885 0%, #f5c542 100%); color: #000;" onclick="purchaseStoreBundleWithCurrency('starter_bundle', 'gold', 800, 'Başlangıç Destek Paketi', true)">800 🪙</button>
+                            <button id="btn-store-starter-bundle" class="btn-action" style="width: auto; min-width: 78px; padding: 0 12px; height: 36px; font-size: 12.5px; font-weight: 800; background: linear-gradient(180deg, #ffe885 0%, #f5c542 100%); color: #000;" onclick="purchaseStoreBundleWithCurrency('starter_bundle', 'gold', 800, 'Başlangıç Destek Paketi', true)">800 🪙</button>
                         </div>
 
                         <!-- NO ADS PASS -->
@@ -7075,7 +7077,7 @@
                                 <div style="font-weight: 800; font-size: 13.5px; color: #d8b4fe;" data-i18n="store_noads_name">🚫 Reklamsız Macera Pass</div>
                                 <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;" data-i18n="store_noads_desc">Kalıcı kesintisiz oyun deneyimi</div>
                             </div>
-                            <button class="btn-action" style="width: auto; min-width: 78px; padding: 0 12px; height: 36px; font-size: 12.5px; font-weight: 800; background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%); color: #fff;" onclick="purchaseNoAdsWithGems(250)">250 💎</button>
+                            <button id="btn-store-noads-pass" class="btn-action" style="width: auto; min-width: 78px; padding: 0 12px; height: 36px; font-size: 12.5px; font-weight: 800; background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%); color: #fff;" onclick="purchaseNoAdsWithGems(250)">250 💎</button>
                         </div>
 
                         <!-- GEMS CHEST -->
@@ -7084,7 +7086,7 @@
                                 <div style="font-weight: 800; font-size: 13.5px; color: #7dd3fc;" data-i18n="store_gemchest_name">💎 Kutsal Elmas Sandığı</div>
                                 <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;" data-i18n="store_gemchest_desc">25 Kutsal Elmas + 1x Zeus Şimşeği</div>
                             </div>
-                            <button class="btn-action" style="width: auto; min-width: 78px; padding: 0 12px; height: 36px; font-size: 12.5px; font-weight: 800; background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); color: #000;" onclick="purchaseStoreBundleWithCurrency('gems_chest', 'gold', 1000, 'Kutsal Elmas Sandığı')">1.000 🪙</button>
+                            <button id="btn-store-gems-chest" class="btn-action" style="width: auto; min-width: 78px; padding: 0 12px; height: 36px; font-size: 12.5px; font-weight: 800; background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); color: #000;" onclick="purchaseStoreBundleWithCurrency('gems_chest', 'gold', 1500, 'Kutsal Elmas Sandığı')">1.500 🪙</button>
                         </div>
                     </div>
                 </div>
@@ -7713,7 +7715,12 @@
 
                     <!-- 2. REWARDED 2X DOUBLE AD BUTTON (Altın Amber Şık Parıltılı) -->
                     <button class="btn-action-amber" id="btn-victory-double-ad" style="min-height: 44px; height: auto; padding: 10px 14px; font-size: 12.5px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; border-radius: 12px; line-height: 1.25;" onclick="watchAdToDoubleVictoryRewards()">
-                        <span data-i18n="victory_2x_ad">🎬 2X ÖDÜL KAZAN (Ödüllü Video)</span>
+                        <span data-i18n="victory_2x_ad">🎬 2X PUAN & ÖDÜL KAZAN (Ödüllü Video)</span>
+                    </button>
+
+                    <!-- 2B. SON 1 CAN KALA GÜNLÜK TEK SEFERLİK +1 CAN BUTONU -->
+                    <button class="btn-action-gold" id="btn-victory-extra-life-ad" style="display: none; min-height: 44px; height: auto; padding: 10px 14px; font-size: 12.5px; font-weight: 900; margin-bottom: 8px; align-items: center; justify-content: center; gap: 6px; width: 100%; border-radius: 12px; line-height: 1.25; background: linear-gradient(180deg, #ec4899 0%, #be185d 100%); color: #fff; border: 1.5px solid #fbcfe8;" onclick="watchAdForVictoryExtraLife()">
+                        <span>❤️ EK CAN KAZAN (+1 CAN • GÜNLÜK 1 HAK)</span>
                     </button>
 
                     <!-- 3. RETURN TO MAP BUTTON -->
@@ -7733,6 +7740,11 @@
                     <div style="font-size: 11.5px; color: #cbd5e1; line-height: 1.4; margin-bottom: 12px;" data-i18n="defeat_desc">
                         Hedef puana ulaşılamadı ve 1 Kutsal Can kaybettin. Pes etme! Video izleyerek sonraki oyuna <b style="color: var(--gold-light);">+2 Ekstra Hamle</b> ile başla!
                     </div>
+
+                    <!-- Rewarded Ad Option: Son 1 Can Kala Tek Seferlik +1 Can -->
+                    <button class="btn-action-gold" id="btn-defeat-last-life-ad" style="display: none; min-height: 44px; height: auto; padding: 10px 14px; font-size: 12.5px; font-weight: 900; margin-bottom: 8px; align-items: center; justify-content: center; gap: 8px; width: 100%; border-radius: 12px; line-height: 1.25; background: linear-gradient(180deg, #ec4899 0%, #be185d 100%); color: #fff; border: 1.5px solid #fbcfe8;" onclick="watchAdForDefeatLastLife()">
+                        <span>❤️ VİDEO İZLE (+1 CAN KAZAN • TEK SEFERLİK)</span>
+                    </button>
 
                     <!-- Rewarded Ad Option (+2 Hamle for next game) -->
                     <button class="btn-action-amber" id="btn-defeat-reward-ad" data-i18n="defeat_ad_btn" style="min-height: 44px; height: auto; padding: 10px 14px; font-size: 12.5px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border-radius: 12px; line-height: 1.25;" onclick="watchAdForDefeatBonus()">
@@ -8088,7 +8100,7 @@
                         <div id="quick-buy-insufficient-actions" style="display: flex; flex-direction: column; gap: 8px;">
                             <!-- Elmas Takas Seçeneği (Yeterli elmas varsa açılır) -->
                             <button id="btn-quick-buy-exchange-gems" class="btn-action-gold" style="min-height: 40px; height: auto; padding: 8px 12px; font-size: 12px; font-weight: 800; border-radius: 10px; display: none; line-height: 1.3;" onclick="executeQuickBoosterGemExchange()">
-                                💎 10 ELMASLA 500 ALTIN TAKAS ET & AL
+                                💎 10 ELMASLA 150 ALTIN TAKAS ET & AL
                             </button>
 
                             <!-- İyi Niyet: 1 Adet Ücretsiz Reklam Takviyesi -->
@@ -8135,8 +8147,8 @@
 
                     <!-- 3. ALTERNATİF PAZAR/MAĞAZA SEÇENEKLERİ -->
                     <div style="display: flex; gap: 8px; width: 100%; margin-bottom: 8px;">
-                        <button class="btn-action" style="flex: 1; height: 38px; font-size: 11.5px; font-weight: 800; background: linear-gradient(180deg, rgba(0,210,255,0.22) 0%, rgba(2,132,199,0.4) 100%); border: 1.5px solid #00d2ff; color: #e0f2fe; border-radius: 10px;" onclick="buyLivesWithGems(4, 5)">
-                            💎 4 Elmas (5 Can)
+                        <button class="btn-action" id="btn-outoflives-buy-gems" style="flex: 1; height: 38px; font-size: 11.5px; font-weight: 800; background: linear-gradient(180deg, rgba(0,210,255,0.22) 0%, rgba(2,132,199,0.4) 100%); border: 1.5px solid #00d2ff; color: #e0f2fe; border-radius: 10px;" onclick="buyLivesWithGems(100, 1)">
+                            💎 100 Elmas (+1 Can)
                         </button>
                         <button class="btn-action" style="flex: 1; height: 38px; font-size: 11.5px; font-weight: 800; background: rgba(245,197,66,0.15); border: 1.5px solid var(--gold-primary); color: var(--gold-light); border-radius: 10px;" onclick="buyLivesWithGold(200, 5)">
                             💰 200 Altın (5 Can)
@@ -8748,14 +8760,34 @@
 
         function refreshLeaderboard() {
             const btn = document.getElementById('btn-refresh-lb');
-            if (btn) {
-                btn.style.transform = 'rotate(360deg)';
-                btn.style.transition = 'transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
-                setTimeout(() => { btn.style.transform = 'none'; btn.style.transition = 'none'; }, 550);
+            if (btn && btn.dataset.adLoading === 'true') return;
+            if (btn) btn.dataset.adLoading = 'true';
+            triggerHaptic('light');
+
+            const unlockBtn = () => {
+                if (btn) btn.dataset.adLoading = 'false';
+            };
+
+            const doRefresh = () => {
+                unlockBtn();
+                if (btn) {
+                    btn.style.transform = 'rotate(360deg)';
+                    btn.style.transition = 'transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                    setTimeout(() => { btn.style.transform = 'none'; btn.style.transition = 'none'; }, 550);
+                }
+                triggerHaptic('medium');
+                loadLeaderboard(currentLeaderboardTab, true);
+                const isEn = (typeof gameState === 'object' && gameState && gameState.language === 'en');
+                setTimeout(() => {
+                    showToast(isEn ? "🏆 League rankings refreshed successfully!" : "🏆 Lig sıralaması başarıyla yenilendi!", "success");
+                }, 350);
+            };
+
+            if (window.AdGuard && typeof window.AdGuard.showRewardedAd === 'function') {
+                window.AdGuard.showRewardedAd("🏆 LİG SIRALAMASINI YENİLE", doRefresh, 'life', unlockBtn);
+            } else {
+                doRefresh();
             }
-            triggerHaptic('medium');
-            loadLeaderboard(currentLeaderboardTab, true);
-            showToast((typeof t === 'function') ? t('league_sim_toast') : "🏆 Lig maçları simüle edildi ve puanlar güncellendi!", "info");
         }
 
         // Aylık & Haftalık Çevrimdışı Olimpos Ligi Yükleyicisi
@@ -10438,16 +10470,58 @@
             try {
                 stopActiveStudioVoice();
                 const mimeCorrected = b64Data.replace('data:audio/mp3;', 'data:audio/mpeg;');
-                if (!_htmlVoiceAudioPool[mimeCorrected]) {
-                    _htmlVoiceAudioPool[mimeCorrected] = new Audio(mimeCorrected);
+                const poolKey = mimeCorrected.length > 96
+                    ? (mimeCorrected.slice(0, 48) + '_' + mimeCorrected.length + '_' + mimeCorrected.slice(-16))
+                    : mimeCorrected;
+                const keys = Object.keys(_htmlVoiceAudioPool);
+                if (!_htmlVoiceAudioPool[poolKey] && keys.length >= 6) {
+                    const oldest = keys[0];
+                    try { _htmlVoiceAudioPool[oldest].pause(); _htmlVoiceAudioPool[oldest].src = ''; } catch(e) {}
+                    delete _htmlVoiceAudioPool[oldest];
                 }
-                const a = _htmlVoiceAudioPool[mimeCorrected];
+                if (!_htmlVoiceAudioPool[poolKey]) {
+                    _htmlVoiceAudioPool[poolKey] = new Audio(mimeCorrected);
+                }
+                const a = _htmlVoiceAudioPool[poolKey];
                 a.currentTime = 0;
                 a.volume = volume;
                 _activeStudioHtmlAudio = a;
                 a.play().catch(() => {});
             } catch(e) {}
         }
+
+        // Google Play 2027 Bellek Optimizasyonu: Arka plan / onTrimMemory bellek bosaltma
+        function releaseMemoryForBackground(isCritical = false) {
+            try { stopActiveStudioVoice(); } catch(e) {}
+            try { if (typeof stopPreviewStoryAudio === 'function') stopPreviewStoryAudio(); } catch(e) {}
+            try {
+                for (const k of Object.keys(_decodedVoiceBuffers)) {
+                    if (isCritical || /^(prologue|biome_|saga_theme_)/i.test(k)) {
+                        delete _decodedVoiceBuffers[k];
+                    }
+                }
+            } catch(e) {}
+            try {
+                for (const k of Object.keys(_htmlVoiceAudioPool)) {
+                    const el = _htmlVoiceAudioPool[k];
+                    if (el) {
+                        try { el.pause(); el.src = ''; } catch(e2) {}
+                    }
+                    delete _htmlVoiceAudioPool[k];
+                }
+            } catch(e) {}
+            try {
+                if (typeof audioBufferCache === 'object' && audioBufferCache) {
+                    for (const k of Object.keys(audioBufferCache)) delete audioBufferCache[k];
+                }
+            } catch(e) {}
+            try {
+                if (sharedAudioContext && sharedAudioContext.state === 'running') {
+                    sharedAudioContext.suspend().catch(() => {});
+                }
+            } catch(e) {}
+        }
+        window.releaseMemoryForBackground = releaseMemoryForBackground;
 
         function playHeroVoice(heroKey, actionType = 'ability') {
             if (!isSfxEnabled) return;
@@ -10554,8 +10628,27 @@
         }
 
         // --- MOJIII3 INSPIRED PHYSICAL VICTORY CONFETTI FOUNTAIN ---
+        window._celebrationRafId = null;
+        window._celebrationTimers = [];
+
+        function stopCelebrationCanvas(removeCanvas = true) {
+            if (window._celebrationRafId && typeof cancelAnimationFrame === 'function') {
+                try { cancelAnimationFrame(window._celebrationRafId); } catch(e) {}
+            }
+            window._celebrationRafId = null;
+            if (Array.isArray(window._celebrationTimers) && window._celebrationTimers.length > 0) {
+                window._celebrationTimers.forEach((tid) => { try { clearTimeout(tid); } catch(e) {} });
+                window._celebrationTimers.length = 0;
+            }
+            if (removeCanvas && typeof document !== 'undefined') {
+                const canvas = document.getElementById('confetti-celebration-canvas');
+                if (canvas && canvas.parentNode) canvas.remove();
+            }
+        }
+
         function triggerMythicVictoryConfetti() {
             if (typeof document === 'undefined' || typeof window === 'undefined') return;
+            stopCelebrationCanvas(false);
             let canvas = document.getElementById('confetti-celebration-canvas');
             if (!canvas) {
                 canvas = document.createElement('canvas');
@@ -10631,17 +10724,19 @@
                 }
 
                 if (aliveCount > 0) {
-                    animId = requestAnimationFrame(renderFrame);
+                    window._celebrationRafId = requestAnimationFrame(renderFrame);
                 } else {
+                    window._celebrationRafId = null;
                     if (canvas && canvas.parentNode) canvas.remove();
                 }
             }
-            animId = requestAnimationFrame(renderFrame);
+            window._celebrationRafId = requestAnimationFrame(renderFrame);
         }
 
         // --- BÖLÜM 50 OLİMPOS BÜYÜK FİNAL HAVAİ FİŞEK & ALTIN KONFETİ ŞÖLENİ (60FPS) ---
         function triggerGrandFinaleFireworks(waves = 3) {
             if (typeof document === 'undefined' || typeof window === 'undefined') return;
+            stopCelebrationCanvas(false);
             let canvas = document.getElementById('confetti-celebration-canvas');
             if (!canvas) {
                 canvas = document.createElement('canvas');
@@ -10688,11 +10783,12 @@
             spawnFireworkBurst(w * 0.75, h * 0.36, 24);
 
             for (let wave = 1; wave < waves; wave++) {
-                setTimeout(() => {
+                const tid = setTimeout(() => {
                     const rx = w * (0.2 + Math.random() * 0.6);
                     const ry = h * (0.18 + Math.random() * 0.38);
                     spawnFireworkBurst(rx, ry, 30);
                 }, wave * 420);
+                window._celebrationTimers.push(tid);
             }
 
             let lastTime = performance.now();
@@ -10746,12 +10842,13 @@
                 }
 
                 if (aliveCount > 0) {
-                    requestAnimationFrame(renderFinaleFrame);
+                    window._celebrationRafId = requestAnimationFrame(renderFinaleFrame);
                 } else {
+                    window._celebrationRafId = null;
                     if (canvas && canvas.parentNode) canvas.remove();
                 }
             }
-            requestAnimationFrame(renderFinaleFrame);
+            window._celebrationRafId = requestAnimationFrame(renderFinaleFrame);
         }
 
         function sfxGrandFinaleFanfare() {
@@ -11003,6 +11100,9 @@
                         if (typeof PIXI !== 'undefined' && PIXI.Ticker && PIXI.Ticker.shared) {
                             if (document.hidden) PIXI.Ticker.shared.stop();
                             else PIXI.Ticker.shared.start();
+                        }
+                        if (document.hidden && typeof window.releaseMemoryForBackground === 'function') {
+                            window.releaseMemoryForBackground(false);
                         }
                     });
                 }
@@ -11930,26 +12030,35 @@
         function unlockHero(heroId, currency = 'gold') {
             const hero = HEROES[heroId];
             if (!hero) return;
+            const isEn = (typeof gameState === 'object' && gameState && gameState.language === 'en');
+            if (isHeroUnlocked(heroId)) {
+                showToast(isEn ? `✅ ${hero.name} is already unlocked!` : `✅ ${hero.name} zaten açık!`, "info");
+                viewHeroTab(heroId);
+                return;
+            }
             const currentLevel = gameState.unlockedLevel || 1;
             if (currentLevel < hero.unlockReqLvl) {
-                showToast(`Bu kahraman ${hero.unlockReqLvl}. Bölümde açılabilir!`, "error");
+                showToast(
+                    isEn ? `🔒 ${hero.name} unlocks at Stage ${hero.unlockReqLvl}!` : `🔒 ${hero.name} ${hero.unlockReqLvl}. Bölümde açılabilir!`,
+                    "error"
+                );
                 return;
             }
             if (currency === 'gems') {
                 if ((gameState.gems || 0) < hero.unlockGemsCost) {
-                    showToast(`Yetersiz Elmas! ${hero.name} için ${hero.unlockGemsCost} Elmas gerekiyor.`, "error");
+                    showToast(
+                        isEn ? `💎 Not enough Gems! ${hero.unlockGemsCost} 💎 required for ${hero.name}.` : `💎 Yetersiz Elmas! ${hero.name} için ${hero.unlockGemsCost} Elmas gerekiyor.`,
+                        "error"
+                    );
                     return;
                 }
                 gameState.gems -= hero.unlockGemsCost;
             } else {
                 if ((gameState.gold || 0) < hero.unlockGoldCost) {
-                    if (hero.unlockGemsCost && (gameState.gems || 0) >= hero.unlockGemsCost) {
-                        if (confirm(`Yetersiz Altın! ${hero.name} kahramanını ${hero.unlockGemsCost} Elmas ile açmak ister misiniz?`)) {
-                            unlockHero(heroId, 'gems');
-                            return;
-                        }
-                    }
-                    showToast(`Yetersiz Altın! ${hero.name} için ${hero.unlockGoldCost.toLocaleString()} Altın gerekiyor.`, "error");
+                    showToast(
+                        isEn ? `🪙 Not enough Gold! ${hero.unlockGoldCost.toLocaleString()} 💰 required for ${hero.name}.` : `🪙 Yetersiz Altın! ${hero.name} için ${hero.unlockGoldCost.toLocaleString()} Altın gerekiyor.`,
+                        "error"
+                    );
                     return;
                 }
                 gameState.gold -= hero.unlockGoldCost;
@@ -11957,12 +12066,24 @@
             if (!gameState.unlockedHeroes) gameState.unlockedHeroes = { arkenya: true };
             gameState.unlockedHeroes[heroId] = true;
             if (!gameState.heroLevels) gameState.heroLevels = {};
-            gameState.heroLevels[heroId] = 1;
+            if (!gameState.heroLevels[heroId] || gameState.heroLevels[heroId] < 1) {
+                gameState.heroLevels[heroId] = 1;
+            }
             gameState.selectedHero = heroId;
+            gameState.customHeroSelected = true;
+            if (!gameState.playerProfile) gameState.playerProfile = {};
+            gameState.playerProfile.avatarHero = heroId;
+            gameState.playerProfile.heroName = hero.name;
             saveGame();
-            syncAllHUDs();
+            syncAllHUDs(true);
+            if (typeof updateDynamicZoneBackground === 'function') {
+                updateDynamicZoneBackground(gameState.currentPlayingLevel || 1);
+            }
             if (typeof sfxVictory === 'function') sfxVictory();
-            showToast(`🎉 ${hero.name} Açıldı ve Seçildi!`, "success");
+            showToast(
+                isEn ? `🎉 ${hero.name} Unlocked & Selected!` : `🎉 ${hero.name} Açıldı ve Seçildi!`,
+                "success"
+            );
             viewHeroTab(heroId);
         }
 
@@ -12188,10 +12309,18 @@
             return 5;
         }
 
+        let _lastZoneBgKey = '';
         function updateDynamicZoneBackground(levelNum, mapOnly = false) {
             const lvl = levelNum || (typeof gameState !== 'undefined' && gameState.currentPlayingLevel) || 1;
             const zone = getZoneForLevel(lvl);
             const isLandscape = typeof window !== 'undefined' && window.innerWidth > window.innerHeight;
+            const activeHeroKey = !mapOnly ? getGameplayActiveHeroKey(lvl) : '';
+            const langKey = (typeof gameState !== 'undefined' && gameState && gameState.language) ? gameState.language : 'tr';
+            const nextKey = `${lvl}|${zone}|${mapOnly ? 1 : 0}|${isLandscape ? 1 : 0}|${activeHeroKey}|${langKey}`;
+            if (_lastZoneBgKey === nextKey && typeof document !== 'undefined' && document.body && document.body.getAttribute('data-biome') === String(zone)) {
+                return;
+            }
+            _lastZoneBgKey = nextKey;
             const bgs = isLandscape ? ZONE_BACKGROUNDS_LANDSCAPE : ZONE_BACKGROUNDS;
             const mapBgUrl = (bgs && bgs[zone]) || ZONE_BACKGROUNDS[zone] || ZONE_BACKGROUNDS[1];
 
@@ -12201,7 +12330,6 @@
 
                 if (!mapOnly) {
                     const heroBg = getGameplayHeroBackground(lvl);
-                    const activeHeroKey = getGameplayActiveHeroKey(lvl);
                     const gridEl = document.getElementById('game-grid');
                     if (gridEl) gridEl.setAttribute('data-biome', zone);
 
@@ -12260,12 +12388,21 @@
         // currentActiveScreen declared at top
 
         function showScreen(screenId, addToHistory = true) {
+            // Merkezi Mağaza/Hazine Kilidi: 5. bölümden önce hiçbir yoldan açılamaz
+            if (screenId === 'screen-store' && typeof gameState === 'object' && gameState && (gameState.unlockedLevel || 1) < 5) {
+                showToast("🔒 Hazine ve Mağaza 5. Bölümden itibaren açılır! Zafer kazanarak ilerle.", "info");
+                return;
+            }
+            if (typeof stopCelebrationCanvas === 'function') stopCelebrationCanvas(true);
             // Trigger 60FPS Mythic Veil Flash between screens
             const veil = document.getElementById('screen-transition-veil');
             if (veil) {
                 veil.classList.remove('flash');
-                void veil.offsetWidth; // reflow to trigger GPU animation
-                veil.classList.add('flash');
+                if (typeof requestAnimationFrame === 'function') {
+                    requestAnimationFrame(() => veil.classList.add('flash'));
+                } else {
+                    veil.classList.add('flash');
+                }
             }
             if (addToHistory && currentActiveScreen && currentActiveScreen !== screenId) {
                 screenNavigationHistory.push(currentActiveScreen);
@@ -12326,7 +12463,7 @@
                 if (screenId === 'screen-store' && onclickAttr.includes('openStoreScreen')) item.classList.add('active');
             });
 
-            syncAllHUDs();
+            syncAllHUDs(true);
             updateHeroLockBadges();
             if (typeof syncMusicWithCurrentScreen === 'function') syncMusicWithCurrentScreen(screenId);}
 
@@ -12429,6 +12566,15 @@
                 }
             }, 2400);
             toast._timer = removeTimer;
+        }
+
+        function showPostAdToast(msg, type = 'success') {
+            const fire = () => showToast(msg, type);
+            if (typeof requestAnimationFrame === 'function') {
+                requestAnimationFrame(() => setTimeout(fire, 220));
+            } else {
+                setTimeout(fire, 220);
+            }
         }
 
         
@@ -14908,10 +15054,10 @@
             gameState.currentPlayingLevel = gameState.currentPlayingLevel || gameState.currentPreviewLevel || gameState.unlockedLevel || 1;
             gameState.currentPreviewLevel = gameState.currentPlayingLevel;
             const lvl = gameState.currentPlayingLevel;
-            updateDynamicZoneBackground(lvl);
 
             // Check if this level opens with a narrative story scroll!
             if (checkAndShowStoryScroll(lvl)) {
+                updateDynamicZoneBackground(lvl);
                 return;
             }
 
@@ -14933,8 +15079,6 @@
 
             // Kutsal Can korunur: Oyuncu son canıyla (1 can) oynarken ekranda 1 aktif kalp (tek kalp) görünür.
             // Can düşüşü yalnızca mücadele kaybedildiğinde (declineSaveMe) veya oyuncu ayrıldığında/tekrar başlattığında gerçekleşir.
-            saveGame();
-
             levelJokersDropped = 0;
             levelDiamondsDropped = 0;
             levelAdMovesUsedCount = 0;
@@ -15014,13 +15158,10 @@
             }
             // Her bölüm tamamen temiz tahta ve 0 puan ile başlar (otomatik başlangıç bombası/kombo yok)
             saveGame();
-            syncAllHUDs();
+            syncAllHUDs(true);
             gameScore = 0;
             gameTarget = Math.max(100, Math.round(((LEVEL_DATA[lvl] || {targetScore: 7500}).targetScore) * 0.20));
-            // 30. bölüm öncesi aşırı erken bitişi (11-17 hamle kala) ve bedava kombo şişmesini önleyen hamle dengesi
-            if (lvl < 30 && gameMoves > 16) {
-                gameMoves = Math.max(14, Math.round(gameMoves * 0.78));
-            }
+            // Tek kaynaklı hamle sistemi: lvl < 30 %22 kesintisi kaldırıldı, tüm 50 bölüm LEVEL_DATA.maxMoves kullanır.
             gameGauge = 0;
             window._heroAbilityUsesThisStage = 0;
             window._stageInitialMoves = gameMoves;
@@ -15884,29 +16025,60 @@
         }
 
         // Deterministik Son Hamle Desteği (Gizli puan freni yok — sadece son hamlelerde adil final ivmesi)
+        // MERKEZİ 50 BÖLÜM ZORLUK YAPILANDIRMASI (Testere Dişi / Sawtooth Mimarisi)
+        // targetNeedPerMove: Booster ve gizli yardım olmadan hamle başına gereken teorik taş sayısı
+        // targetRatio = 6.24 / targetNeedPerMove (tek kaynaklı maxMoves ile tam uyumlu)
+        const LEVEL_DIFFICULTY_CONFIG = (function buildDifficultyConfig() {
+            const specs = [
+                // T1 Truva (1-10)
+                [1,'onboarding',4.8,0.22,true,1.15],[2,'onboarding',4.9,0.22,true,1.15],[3,'onboarding',5.0,0.22,true,1.10],[4,'onboarding',5.1,0.22,true,1.10],[5,'onboarding',5.3,0.22,true,1.10],
+                [6,'flow',5.4,0.22,true,1.08],[7,'flow',5.5,0.22,true,1.08],[8,'skill',5.9,0.20,false,1.00],[9,'skill',6.1,0.20,false,1.00],[10,'boss',6.5,0.20,false,1.00],
+                // T2 Poseidon (11-20)
+                [11,'flow',5.5,0.18,true,1.08],[12,'flow',5.6,0.18,true,1.08],[13,'skill',6.1,0.17,false,1.00],[14,'skill',6.2,0.17,false,1.00],[15,'hard',6.5,0.17,false,1.00],
+                [16,'flow',5.6,0.17,true,1.05],[17,'flow',5.7,0.17,true,1.05],[18,'skill',6.2,0.17,false,1.00],[19,'skill',6.3,0.17,false,1.00],[20,'boss',6.7,0.17,false,1.00],
+                // T3 Hades (21-30)
+                [21,'flow',5.7,0.16,true,1.05],[22,'flow',5.8,0.16,true,1.05],[23,'skill',6.2,0.16,false,1.00],[24,'skill',6.3,0.16,false,1.00],[25,'hard',6.6,0.16,false,1.00],
+                [26,'flow',5.8,0.16,true,1.05],[27,'skill',6.2,0.16,false,1.00],[28,'skill',6.4,0.16,false,1.00],[29,'hard',6.6,0.16,false,1.00],[30,'boss',6.8,0.16,false,1.00],
+                // T4 Olimpos (31-40)
+                [31,'flow',5.9,0.15,true,1.05],[32,'flow',6.0,0.15,true,1.05],[33,'skill',6.3,0.15,false,1.00],[34,'skill',6.4,0.15,false,1.00],[35,'hard',6.6,0.15,false,1.00],
+                [36,'flow',6.0,0.15,false,1.00],[37,'skill',6.4,0.15,false,1.00],[38,'skill',6.5,0.15,false,1.00],[39,'hard',6.7,0.15,false,1.00],[40,'boss',6.9,0.15,false,1.00],
+                // T5 Zirve (41-50)
+                [41,'flow',6.1,0.15,false,1.00],[42,'skill',6.5,0.15,false,1.00],[43,'skill',6.6,0.15,false,1.00],[44,'skill',6.6,0.15,false,1.00],[45,'hard',6.8,0.15,false,1.00],
+                [46,'flow',6.2,0.15,false,1.00],[47,'skill',6.6,0.15,false,1.00],[48,'skill',6.8,0.15,false,1.00],[49,'hard',7.0,0.15,false,1.00],[50,'boss',7.2,0.15,false,1.00]
+            ];
+            const cfg = {};
+            for (let i = 0; i < specs.length; i++) {
+                const [lvl, tier, needPerMove, scoreCap, hiddenAssist, assistMaxMult] = specs[i];
+                cfg[lvl] = {
+                    tier,
+                    targetNeedPerMove: needPerMove,
+                    targetRatio: +(6.24 / needPerMove).toFixed(4),
+                    scoreCap,
+                    hiddenAssist,
+                    assistMaxMult
+                };
+            }
+            return cfg;
+        })();
+        window.LEVEL_DIFFICULTY_CONFIG = LEVEL_DIFFICULTY_CONFIG;
+
         function getSilentPacingAssistantMultiplier(lvl, curScore, targetScore, movesLeft, maxMoves) {
             if (!targetScore || targetScore <= 0 || !maxMoves || maxMoves <= 0) return 1.0;
-            if (movesLeft <= 2) return 1.20;
-            if (movesLeft <= 4) return 1.10;
+            const cfg = LEVEL_DIFFICULTY_CONFIG[lvl];
+            if (!cfg || !cfg.hiddenAssist) return 1.0;
+            const maxMult = cfg.assistMaxMult || 1.10;
+            if (movesLeft <= 2) return maxMult;
+            if (movesLeft <= 4) return +(1 + (maxMult - 1) * 0.5).toFixed(3);
             return 1.0;
         }
 
         function getStageMathematicalGemValue(lvl) {
             lvl = Math.max(1, Math.min(50, Number(lvl || (typeof gameState !== 'undefined' && gameState ? gameState.currentPlayingLevel : 1) || 1)));
-            // 1-50. Bölümler için dengeli zorluk eğrisi (18-27 hamlelik kısa mobil oturumlara tam uyumlu):
-            // 1-35 arası ekipmansız 3-15 hamle kala geçilebilir; 36-50 (özellikle 40 & 50 Boss) Zırh + Güçlendirme ile 4+ hamle kala geçilebilir.
             const ld = (typeof LEVEL_DATA !== 'undefined' && LEVEL_DATA[lvl]) ? LEVEL_DATA[lvl] : { targetScore: 4500, maxMoves: 18 };
+            const cfg = LEVEL_DIFFICULTY_CONFIG[lvl] || { targetRatio: 1.0 };
             const avgPerMove = (ld.targetScore || 4500) / Math.max(12, ld.maxMoves || 18);
-            const effGemsPerMove = 6.24; // 5.2 taş/hamle * 1.20 ortalama kombo
-            let targetRatio;
-            if (lvl <= 35) {
-                // Bölüm 1'de ~1.42x (rahat başlangıç) -> Bölüm 35'te ~1.22x (heyecanlı 3-5 hamle kala bitiş)
-                targetRatio = 1.42 - ((lvl - 1) / 34) * 0.20;
-            } else {
-                // Bölüm 36-50: Ekipmansız çok zor (~0.94x - 0.90x), Olimpos Zırhı + Güçlendirme ile %100 geçilebilir (4-8 hamle kala)
-                targetRatio = 0.96 - ((lvl - 36) / 14) * 0.06;
-            }
-            return Math.max(25, Math.round((avgPerMove / effGemsPerMove) * targetRatio));
+            const effGemsPerMove = 6.24;
+            return Math.max(25, Math.round((avgPerMove / effGemsPerMove) * cfg.targetRatio));
         }
 
         function addCappedMoveScore(rawEarned) {
@@ -15914,14 +16086,9 @@
             const scaledRaw = Math.max(0, Math.round((rawEarned || 0) * 0.20));
             if (scaledRaw <= 0) return 0;
             const curLvl = (typeof gameState === 'object' && gameState && gameState.currentPlayingLevel) || 1;
-            // Band-aware soft cap: büyük komboların puanını çöpe atmadan tek hamlede bölüm bitmesini önler
-            let bandMaxShare = 0.09;
-            if (curLvl <= 10) bandMaxShare = 0.22;
-            else if (curLvl <= 20) bandMaxShare = 0.17;
-            else if (curLvl <= 30) bandMaxShare = 0.14;
-            else if (curLvl <= 35) bandMaxShare = 0.12;
-            else if (curLvl <= 40) bandMaxShare = 0.10;
-            const clutchCapBoost = (typeof gameMoves !== 'undefined' && gameMoves <= 3) ? 1.35 : 1.0;
+            const cfg = LEVEL_DIFFICULTY_CONFIG[curLvl];
+            const bandMaxShare = (cfg && typeof cfg.scoreCap === 'number') ? cfg.scoreCap : 0.13;
+            const clutchCapBoost = (cfg && cfg.hiddenAssist && typeof gameMoves !== 'undefined' && gameMoves <= 3) ? 1.25 : 1.0;
             const perMoveScoreCap = Math.max(70, Math.floor((gameTarget || 900) * bandMaxShare * clutchCapBoost));
             const remainingMoveBudget = Math.max(0, perMoveScoreCap - (window._currentMoveEarned || 0));
             const applied = Math.min(scaledRaw, remainingMoveBudget);
@@ -15964,7 +16131,7 @@
                     const gridElForDim = document.getElementById('game-grid');
                     if (gridElForDim) {
                         gridElForDim.classList.add('cinematic-cataclysm-dim');
-                        setTimeout(() => gridElForDim.classList.remove('cinematic-cataclysm-dim'), 850);
+                        setTimeout(() => gridElForDim.classList.remove('cinematic-cataclysm-dim'), 240);
                     }
 
                     for (let r = 0; r < 8; r++) {
@@ -17343,25 +17510,21 @@
 
                 renderGrid();
 
-                // Smooth GPU falling cascade animation batched via rAF on refilled & fallen gems
+                // Synchronous class application right after renderGrid() prevents 1-frame flash/jump on Android WebView
                 if (cells && droppedIndices.length > 0) {
-                    requestAnimationFrame(() => {
+                    for (let i = 0; i < droppedIndices.length; i++) {
+                        const cEl = cells[droppedIndices[i]];
+                        if (cEl) {
+                            cEl.classList.remove('exploding');
+                            cEl.classList.add('falling');
+                        }
+                    }
+                    setTimeout(() => {
                         for (let i = 0; i < droppedIndices.length; i++) {
                             const cEl = cells[droppedIndices[i]];
-                            if (cEl) {
-                                cEl.classList.remove('exploding');
-                                cEl.classList.add('falling');
-                            }
+                            if (cEl) cEl.classList.remove('falling');
                         }
-                    });
-                    setTimeout(() => {
-                        requestAnimationFrame(() => {
-                            for (let i = 0; i < droppedIndices.length; i++) {
-                                const cEl = cells[droppedIndices[i]];
-                                if (cEl) cEl.classList.remove('falling');
-                            }
-                        });
-                    }, 185);
+                    }, 200);
                 }
                 
                 // Check matches again for cascade!
@@ -17385,7 +17548,7 @@
                         renderGrid();
                         tryExecuteBufferedSwap();
                     }
-                }, 200);
+                }, 215);
             } catch (err) {
                 console.error('applyGravityAndRefill error:', err);
                 isCascading = false;
@@ -17615,7 +17778,8 @@
             }, 850);
         }
 
-        // KUTSAL JOKER KİLİTLERİ (Kademeli Açılma: Seviye 2 Zeus, Seviye 5 Athena, Seviye 7 Hermes, Seviye 10 Ares)
+        // KUTSAL JOKER KİLİTLERİ & TEK STOK TAVANI (Mağaza + Oyun İçi %100 Ortak)
+        const MAX_BOOSTER_STOCK = 3;
         const BOOSTER_UNLOCKS = {
             zeus: 2,
             athena: 5,
@@ -17630,7 +17794,7 @@
                 color: "#facc15",
                 svg: '<svg width="30" height="30" viewBox="0 0 24 24" fill="#facc15"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>',
                 desc: "Rastgele 6 taşı yıldırımla anında yok eder.",
-                goldCost: 300, countGold: 1, gemsCost: 15, countGems: 3
+                goldCost: 300, countGold: 1, gemsCost: 10, countGems: 1
             },
             hermes: {
                 name: "Hermes Kasırgası",
@@ -17638,7 +17802,7 @@
                 color: "#4ade80",
                 svg: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M6 10h12M8 14h8M10 18h4"/></svg>',
                 desc: "Tahtayı karıştırır ve merkeze Titan Bombası bırakır.",
-                goldCost: 250, countGold: 1, gemsCost: 12, countGems: 3
+                goldCost: 250, countGold: 1, gemsCost: 8, countGems: 1
             },
             athena: {
                 name: "Athena Kalkanı",
@@ -17646,7 +17810,7 @@
                 color: "#38bdf8",
                 svg: '<svg width="30" height="30" viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11 4.6-.85 8-5.75 8-11V5l-8-3z"/></svg>',
                 desc: "Anında +5 hamle ekler ve 4 köşeyi temizler.",
-                goldCost: 350, countGold: 1, gemsCost: 18, countGems: 3
+                goldCost: 350, countGold: 1, gemsCost: 12, countGems: 1
             },
             ares: {
                 name: "Ares Gazabı",
@@ -17654,7 +17818,7 @@
                 color: "#f87171",
                 svg: '<svg width="30" height="30" viewBox="0 0 24 24" fill="#f87171"><path d="M12 2l2.6 6.2L21 9l-4.8 4.4L17.6 20 12 16.6 6.4 20l1.4-6.6L3 9l6.4-.8L12 2z"/></svg>',
                 desc: "Tahtadaki en yaygın renkteki tüm taşları patlatır.",
-                goldCost: 450, countGold: 1, gemsCost: 20, countGems: 3
+                goldCost: 450, countGold: 1, gemsCost: 15, countGems: 1
             }
         };
 
@@ -17693,22 +17857,39 @@
             if (titleEl) titleEl.innerText = cfg.name.toUpperCase();
             if (descEl) descEl.innerText = cfg.desc;
 
-            // Bakiye ve Yeterlilik Hesaplama
+            // Bakiye, Stok ve Seviye Yeterlilik Hesaplama (Mağaza ile %100 Ortak)
             const currentGold = gameState.gold || 0;
             const currentGems = gameState.gems || 0;
-            const hasGold = currentGold >= cfg.goldCost;
-            const hasGems = currentGems >= cfg.gemsCost;
+            const curStock = (gameState.inventory && typeof gameState.inventory[godType] === 'number') ? gameState.inventory[godType] : 0;
+            const isAtMaxStock = curStock >= MAX_BOOSTER_STOCK;
+            const reqLvl = BOOSTER_UNLOCKS[godType] || 2;
+            const unlockedLvl = (gameState && gameState.unlockedLevel) || 1;
+            const isLockedByLevel = unlockedLvl < reqLvl;
+            const hasGold = !isAtMaxStock && !isLockedByLevel && currentGold >= cfg.goldCost;
+            const hasGems = !isAtMaxStock && !isLockedByLevel && currentGems >= cfg.gemsCost;
 
-            // 1. Altın Butonu Durumu
+            // 1. Altın Butonu Durumu (1 Adet)
             if (btnGold) {
-                if (hasGold) {
+                if (isLockedByLevel) {
+                    btnGold.disabled = true;
+                    btnGold.style.opacity = '0.5';
+                    btnGold.style.cursor = 'not-allowed';
+                    btnGold.style.pointerEvents = 'none';
+                    btnGold.innerHTML = `<span>🔒 BÖLÜM ${reqLvl}'DE AÇILIR</span>`;
+                } else if (isAtMaxStock) {
+                    btnGold.disabled = true;
+                    btnGold.style.opacity = '0.5';
+                    btnGold.style.cursor = 'not-allowed';
+                    btnGold.style.pointerEvents = 'none';
+                    btnGold.innerHTML = `<span>✓ MAKS STOK (${curStock}/${MAX_BOOSTER_STOCK})</span>`;
+                } else if (hasGold) {
                     btnGold.disabled = false;
                     btnGold.style.opacity = '1';
                     btnGold.style.cursor = 'pointer';
                     btnGold.style.filter = 'none';
                     btnGold.style.border = '1.5px solid var(--gold-primary)';
                     btnGold.style.pointerEvents = 'auto';
-                    btnGold.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;"><span>1 Adet</span><span style="background:rgba(0,0,0,0.28);padding:3px 10px;border-radius:999px;font-size:12px;">💰 ${cfg.goldCost.toLocaleString()}</span></div>`;
+                    btnGold.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;"><span>1 Adet (${curStock}/${MAX_BOOSTER_STOCK})</span><span style="background:rgba(0,0,0,0.28);padding:3px 10px;border-radius:999px;font-size:12px;">💰 ${cfg.goldCost.toLocaleString()}</span></div>`;
                 } else {
                     btnGold.disabled = true;
                     btnGold.style.opacity = '0.55';
@@ -17721,16 +17902,28 @@
                 }
             }
 
-            // 2. Elmas Butonu Durumu
+            // 2. Elmas Butonu Durumu (Sade 1 Adet)
             if (btnGems) {
-                if (hasGems) {
+                if (isLockedByLevel) {
+                    btnGems.disabled = true;
+                    btnGems.style.opacity = '0.5';
+                    btnGems.style.cursor = 'not-allowed';
+                    btnGems.style.pointerEvents = 'none';
+                    btnGems.innerHTML = `<span>🔒 BÖLÜM ${reqLvl}'DE AÇILIR</span>`;
+                } else if (isAtMaxStock) {
+                    btnGems.disabled = true;
+                    btnGems.style.opacity = '0.5';
+                    btnGems.style.cursor = 'not-allowed';
+                    btnGems.style.pointerEvents = 'none';
+                    btnGems.innerHTML = `<span>✓ MAKS STOK (${curStock}/${MAX_BOOSTER_STOCK})</span>`;
+                } else if (hasGems) {
                     btnGems.disabled = false;
                     btnGems.style.opacity = '1';
                     btnGems.style.cursor = 'pointer';
                     btnGems.style.filter = 'none';
                     btnGems.style.border = '1.5px solid #00d2ff';
                     btnGems.style.pointerEvents = 'auto';
-                    btnGems.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;"><span>3'lü Paket</span><span style="background:rgba(0,0,0,0.28);padding:3px 10px;border-radius:999px;font-size:12px;">💎 ${cfg.gemsCost}</span></div>`;
+                    btnGems.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;"><span>1 Adet (${curStock}/${MAX_BOOSTER_STOCK})</span><span style="background:rgba(0,0,0,0.28);padding:3px 10px;border-radius:999px;font-size:12px;">💎 ${cfg.gemsCost}</span></div>`;
                 } else {
                     btnGems.disabled = true;
                     btnGems.style.opacity = '0.55';
@@ -17739,29 +17932,29 @@
                     btnGems.style.border = '1px dashed rgba(0, 210, 255, 0.4)';
                     btnGems.style.pointerEvents = 'none';
                     const missingGems = cfg.gemsCost - currentGems;
-                    btnGems.innerHTML = `<span>💎 3'LÜ PAKET AL (${cfg.gemsCost} Elmas)</span><span style="font-size:10px; color:#bae6fd; font-weight:800;">⚠️ Yetersiz Elmas (Eksik: ${missingGems})</span>`;
+                    btnGems.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;"><span>1 Adet • 💎 ${cfg.gemsCost}</span><span style="font-size:10.5px;color:#bae6fd;font-weight:800;">Eksik: ${missingGems}</span></div>`;
                 }
             }
 
             // 3. Pazarlama & İyi Niyet Hazine Köşkü Yönlendirmesi
             if (insuffArea) {
-                if (!hasGold || !hasGems) {
+                if (!isAtMaxStock && !isLockedByLevel && (!hasGold || !hasGems)) {
                     insuffArea.style.display = 'block';
                     if (insuffMsg) {
                         if (!hasGold && !hasGems) {
                             insuffMsg.innerHTML = `Mevcut bakiyen takviye için yetersiz. Olimpos Hazinesi'nden sandık edinebilir veya ücretsiz video lütfuyla <b>+1 ${cfg.name}</b> kazanabilirsin.`;
                         } else if (!hasGold) {
-                            insuffMsg.innerHTML = `Altının tükenmiş görünüyor. Dilersen Elmas paketi seçebilir, mağazayı ziyaret edebilir veya ücretsiz video izleyebilirsin.`;
+                            insuffMsg.innerHTML = `Altının tükenmiş görünüyor. Dilersen Elmas seçeneğini kullanabilir, mağazayı ziyaret edebilir veya ücretsiz video izleyebilirsin.`;
                         } else {
-                            insuffMsg.innerHTML = `Elmasın tükenmiş görünüyor. Altın seçeneğini kullanabilir veya mağazadan yeni elmas keseleri temin edebilirsin.`;
+                            insuffMsg.innerHTML = `Elmasın tükenmiş görünüyor. Altın seçeneğini kullanabilir veya mağazadan yeni elmas temin edebilirsin.`;
                         }
                     }
 
-                    // Elmas ile Altın Takas Butonu
+                    // Elmas ile Altın Takas Butonu (Tek Kur: 10 Elmas = 150 Altın)
                     if (btnExchange) {
-                        if (currentGems >= 10 && !hasGold) {
+                        if (currentGems >= 10 && !hasGold && (currentGold + 150) >= cfg.goldCost) {
                             btnExchange.style.display = 'block';
-                            btnExchange.innerHTML = `💎 10 ELMASLA 500 ALTIN TAKAS ET & AL`;
+                            btnExchange.innerHTML = `💎 10 ELMASLA 150 ALTIN TAKAS ET & AL`;
                         } else {
                             btnExchange.style.display = 'none';
                         }
@@ -17789,6 +17982,19 @@
         function executeQuickBoosterPurchase(currency) {
             const god = activeQuickBuyGod || 'zeus';
             const cfg = BOOSTER_CONFIG[god] || BOOSTER_CONFIG.zeus;
+            const reqLvl = BOOSTER_UNLOCKS[god] || 2;
+            const unlockedLvl = (gameState && gameState.unlockedLevel) || 1;
+            if (unlockedLvl < reqLvl) {
+                showToast(`🔒 ${cfg.name} ${reqLvl}. Bölümde açılır!`, "info");
+                switchQuickBuyGod(god);
+                return;
+            }
+            const curStock = (gameState.inventory && typeof gameState.inventory[god] === 'number') ? gameState.inventory[god] : 0;
+            if (curStock >= MAX_BOOSTER_STOCK) {
+                showToast(`⚠️ ${cfg.name} için maksimum stok sınırına (${MAX_BOOSTER_STOCK}/${MAX_BOOSTER_STOCK}) ulaşıldı!`, "info");
+                switchQuickBuyGod(god);
+                return;
+            }
 
             if (currency === 'gold') {
                 const currentGold = gameState.gold || 0;
@@ -17800,8 +18006,8 @@
 
                 gameState.gold -= cfg.goldCost;
                 if (!gameState.inventory) gameState.inventory = {};
-                gameState.inventory[god] = (gameState.inventory[god] || 0) + cfg.countGold;
-                showToast(`🎉 ${cfg.name} (${cfg.countGold}x) başarıyla alındı ve dock'a eklendi!`, "success");
+                gameState.inventory[god] = Math.min(MAX_BOOSTER_STOCK, curStock + 1);
+                showToast(`🎉 +1 ${cfg.name} başarıyla alındı ve dock'a eklendi! (${gameState.inventory[god]}/${MAX_BOOSTER_STOCK})`, "success");
             } else if (currency === 'gems') {
                 const currentGems = gameState.gems || 0;
                 if (currentGems < cfg.gemsCost) {
@@ -17812,12 +18018,12 @@
 
                 gameState.gems -= cfg.gemsCost;
                 if (!gameState.inventory) gameState.inventory = {};
-                gameState.inventory[god] = (gameState.inventory[god] || 0) + cfg.countGems;
-                showToast(`💎 ${cfg.name} 3'lü Paket başarıyla alındı ve dock'a eklendi!`, "success");
+                gameState.inventory[god] = Math.min(MAX_BOOSTER_STOCK, curStock + 1);
+                showToast(`💎 +1 ${cfg.name} başarıyla alındı ve dock'a eklendi! (${gameState.inventory[god]}/${MAX_BOOSTER_STOCK})`, "success");
             }
 
             saveGame();
-            syncAllHUDs();
+            syncAllHUDs(true);
             updateGameplayPowerups();
             closeModal('modal-quick-booster-buy', true);
             if (typeof sfxButtonClick === 'function') sfxButtonClick();
@@ -17829,21 +18035,35 @@
         function executeQuickBoosterGemExchange() {
             const god = activeQuickBuyGod || 'zeus';
             const cfg = BOOSTER_CONFIG[god] || BOOSTER_CONFIG.zeus;
+            const reqLvl = BOOSTER_UNLOCKS[god] || 2;
+            const unlockedLvl = (gameState && gameState.unlockedLevel) || 1;
+            if (unlockedLvl < reqLvl) {
+                showToast(`🔒 ${cfg.name} ${reqLvl}. Bölümde açılır!`, "info");
+                return;
+            }
+            const curStock = (gameState.inventory && typeof gameState.inventory[god] === 'number') ? gameState.inventory[god] : 0;
+            if (curStock >= MAX_BOOSTER_STOCK) {
+                showToast(`⚠️ Maksimum stok sınırına (${MAX_BOOSTER_STOCK}/${MAX_BOOSTER_STOCK}) ulaşıldı!`, "info");
+                return;
+            }
             const currentGems = gameState.gems || 0;
+            const currentGold = gameState.gold || 0;
+            const exchangeGold = 150;
 
             if (currentGems < 10) {
                 showToast("Yeterli elmasın yok! Aşağıdan paket temin edebilirsin.", "error");
                 return;
             }
+            if (currentGold + exchangeGold < cfg.goldCost) {
+                showToast(`Takas sonrası altın hâlâ yetersiz (${cfg.goldCost} 💰 gerekli).`, "info");
+                return;
+            }
 
             gameState.gems -= 10;
-            // 10 Gems = 500 Gold (Store standard)
-            const exchangeGold = 500;
-            gameState.gold = (gameState.gold || 0) + exchangeGold;
-            gameState.gold -= cfg.goldCost;
+            gameState.gold = currentGold + exchangeGold - cfg.goldCost;
 
             if (!gameState.inventory) gameState.inventory = {};
-            gameState.inventory[god] = (gameState.inventory[god] || 0) + (cfg.countGold || 1);
+            gameState.inventory[god] = Math.min(MAX_BOOSTER_STOCK, curStock + 1);
 
             saveGame();
             syncAllHUDs();
@@ -17860,6 +18080,7 @@
         function watchAdForQuickBooster() {
             const god = activeQuickBuyGod || 'zeus';
             const cfg = BOOSTER_CONFIG[god] || BOOSTER_CONFIG.zeus;
+            const btn = document.getElementById('btn-quick-buy-ad-free');
 
             if (gameState && (gameState.hasPurchasedNoAds || gameState.noAds)) {
                 if (!gameState.inventory) gameState.inventory = {};
@@ -17874,19 +18095,36 @@
                 return;
             }
 
+            if (btn && (btn.disabled || btn.dataset.adLoading === 'true')) return;
+            if (btn) {
+                btn.dataset.adLoading = 'true';
+                btn.disabled = true;
+            }
+            const unlockBtn = () => {
+                if (btn) {
+                    btn.dataset.adLoading = 'false';
+                    btn.disabled = false;
+                }
+            };
+
             if (window.AdGuard && typeof window.AdGuard.showRewardedAd === 'function') {
                 window.AdGuard.showRewardedAd(`+1 ${cfg.name.toUpperCase()} KAZAN`, () => {
-                    if (!gameState.inventory) gameState.inventory = {};
-                    gameState.inventory[god] = (gameState.inventory[god] || 0) + 1;
-                    saveGame();
-                    syncAllHUDs();
-                    updateGameplayPowerups();
-                    closeModal('modal-quick-booster-buy', true);
-                    triggerHaptic('heavy');
-                    spawnFloatingCombo(`⚡ +1 ${cfg.name.toUpperCase()} KAZANILDI! ⚡`);
-                    showToast(`🎉 İlahi Lütuf: +1 ${cfg.name} başarıyla kazanıldı ve dock'a eklendi!`, "success");
-                }, 'rewarded_booster');
+                    try {
+                        if (!gameState.inventory) gameState.inventory = {};
+                        gameState.inventory[god] = (gameState.inventory[god] || 0) + 1;
+                        saveGame();
+                        syncAllHUDs();
+                        updateGameplayPowerups();
+                        closeModal('modal-quick-booster-buy', true);
+                        triggerHaptic('heavy');
+                        spawnFloatingCombo(`⚡ +1 ${cfg.name.toUpperCase()} KAZANILDI! ⚡`);
+                        showPostAdToast(`🎉 İlahi Lütuf: +1 ${cfg.name} başarıyla kazanıldı ve dock'a eklendi!`, "success");
+                    } finally {
+                        unlockBtn();
+                    }
+                }, 'rewarded_booster', unlockBtn);
             } else {
+                unlockBtn();
                 if (!gameState.inventory) gameState.inventory = {};
                 gameState.inventory[god] = (gameState.inventory[god] || 0) + 1;
                 saveGame();
@@ -18868,9 +19106,14 @@
 
         function updateMovesDisplay() {
             const lvlLblEl = document.getElementById('game-level-lbl');
-            if (lvlLblEl && (lvlLblEl.innerText.includes('...') || !lvlLblEl.innerText.trim())) {
-                const curL = (gameState && (gameState.currentPlayingLevel || gameState.unlockedLevel)) || 1;
-                lvlLblEl.innerText = ((typeof gameState !== 'undefined' && gameState.language === 'en') ? `STAGE ${curL}` : `BÖLÜM ${curL}`);
+            if (lvlLblEl) {
+                const curLblText = String(lvlLblEl.textContent || lvlLblEl.innerText || '');
+                if (curLblText.includes('...') || !curLblText.trim()) {
+                    const curL = (gameState && (gameState.currentPlayingLevel || gameState.unlockedLevel)) || 1;
+                    const nextLbl = ((typeof gameState !== 'undefined' && gameState.language === 'en') ? `STAGE ${curL}` : `BÖLÜM ${curL}`);
+                    lvlLblEl.innerText = nextLbl;
+                    lvlLblEl.textContent = nextLbl;
+                }
             }
             const el = document.getElementById('game-moves');
             if (!el) return;
@@ -19104,16 +19347,24 @@
         }
 
 
+        let _isScreenWiping = false;
         function screenWipeAndExecute(callback) {
+            if (_isScreenWiping) return;
+            if (typeof stopCelebrationCanvas === 'function') stopCelebrationCanvas(true);
             const wipe = document.getElementById('screen-wipe');
             if (wipe) {
+                _isScreenWiping = true;
                 wipe.classList.add('active');
                 setTimeout(() => {
-                    callback();
-                    setTimeout(() => {
-                        wipe.classList.remove('active');
-                    }, 200);
-                }, 500);
+                    try {
+                        callback();
+                    } finally {
+                        setTimeout(() => {
+                            wipe.classList.remove('active');
+                            _isScreenWiping = false;
+                        }, 160);
+                    }
+                }, 240);
             } else {
                 callback();
             }
@@ -19185,10 +19436,40 @@
                     if (lvl === 50) vCard.classList.add('victory-level50-card');
                     else vCard.classList.remove('victory-level50-card');
                 }
+                // Can 1'e düştüğünde 2x ödül butonunun altında günde 1 kez "+1 Ek Can" butonu göster
+                const vLifeBtn = document.getElementById('btn-victory-extra-life-ad');
+                if (vLifeBtn) {
+                    if (typeof ensureDailyHubData === 'function') ensureDailyHubData();
+                    const todayStr = new Date().toDateString();
+                    const curLives = (typeof gameState === 'object' && gameState) ? (gameState.energy || 0) : 0;
+                    const usedToday = !!(gameState && gameState.dailyHub && gameState.dailyHub.victoryLifeAdDate === todayStr);
+                    const isEnV = (typeof gameState === 'object' && gameState && gameState.language === 'en');
+                    if (curLives <= 1 && !usedToday) {
+                        vLifeBtn.style.display = 'flex';
+                        vLifeBtn.disabled = false;
+                        vLifeBtn.dataset.adLoading = 'false';
+                        vLifeBtn.style.opacity = '1';
+                        vLifeBtn.style.background = 'linear-gradient(180deg, #ec4899 0%, #be185d 100%)';
+                        vLifeBtn.innerHTML = isEnV
+                            ? '<span>❤️ EXTRA LIFE (+1 LIFE • 1/DAY)</span>'
+                            : '<span>❤️ EK CAN KAZAN (+1 CAN • GÜNLÜK 1 HAK)</span>';
+                    } else if (curLives <= 1 && usedToday) {
+                        vLifeBtn.style.display = 'flex';
+                        vLifeBtn.disabled = true;
+                        vLifeBtn.dataset.adLoading = 'false';
+                        vLifeBtn.style.opacity = '0.65';
+                        vLifeBtn.style.background = '#475569';
+                        vLifeBtn.innerHTML = isEnV
+                            ? '<span>⏳ DAILY +1 LIFE USED (RESETS TOMORROW)</span>'
+                            : '<span>⏳ GÜNLÜK +1 CAN HAKKI KULLANILDI</span>';
+                    } else {
+                        vLifeBtn.style.display = 'none';
+                    }
+                }
             }
 
             if (lvl === 50) {
-                try { triggerGrandFinaleFireworks(3); } catch(e) {}
+                try { triggerGrandFinaleFireworks(5); } catch(e) {}
                 try { sfxGrandFinaleFanfare(); } catch(e) {}
             } else {
                 try { triggerMythicVictoryConfetti(); } catch(e) {}
@@ -19227,8 +19508,8 @@
             }
 
             
-            // ANTİ-STOK EKONOMİ KURALI: Her güçlendirici maksimum 2 adetle sınırlandırılır; İlk 10 bölüm tamamen saf beceri!
-            const MAX_BOOSTER_CAP = 2;
+            // ANTİ-STOK EKONOMİ KURALI: Her güçlendirici MAX_BOOSTER_STOCK (3) ile sınırlandırılır
+            const MAX_BOOSTER_CAP = (typeof MAX_BOOSTER_STOCK !== 'undefined') ? MAX_BOOSTER_STOCK : 3;
             const enforceBoosterCaps = () => {
                 if (!gameState || !gameState.inventory) return;
                 ['hermes', 'ares', 'zeus', 'poseidon', 'bomb', 'moves', 'shuffle', 'hammer', 'lightning'].forEach(k => {
@@ -19255,9 +19536,6 @@
 
             if (lvl === 50 && gameScore >= gameTarget) {
                 if (typeof populateGrandFinaleDashboard === 'function') populateGrandFinaleDashboard();
-                setTimeout(() => {
-                    try { triggerGrandFinaleFireworks(2); } catch(e) {}
-                }, 1100);
             }
 
             // Animate stars
@@ -19935,6 +20213,21 @@
             if (dTitle) {
                 dTitle.textContent = dTitle.innerText = isEn ? "STAGE NOT COMPLETED" : "BÖLÜM TAMAMLANAMADI";
             }
+            const lastLifeBtn = document.getElementById('btn-defeat-last-life-ad');
+            if (lastLifeBtn) {
+                const curLives = (typeof gameState === 'object' && gameState) ? (gameState.energy || 0) : 0;
+                if (curLives <= 1 && !window._defeatLastLifeAdUsed) {
+                    lastLifeBtn.style.display = 'flex';
+                    lastLifeBtn.disabled = false;
+                    lastLifeBtn.dataset.adLoading = 'false';
+                    lastLifeBtn.style.opacity = '1';
+                    lastLifeBtn.innerHTML = isEn
+                        ? '<span>❤️ WATCH VIDEO (+1 LIFE • ONE-TIME)</span>'
+                        : '<span>❤️ VİDEO İZLE (+1 CAN KAZAN • TEK SEFERLİK)</span>';
+                } else {
+                    lastLifeBtn.style.display = 'none';
+                }
+            }
             document.getElementById('modal-defeat').classList.add('active');
         }
 
@@ -20139,10 +20432,9 @@
 
             const footnoteEl = document.getElementById('hero-upgrade-footnote');
             if (footnoteEl) {
-                const footTxt = isEn 
-                    ? "* Upgrading permanently increases in-game score multiplier (HP) and special ability power (ATK)."
-                    : "* Seviye yükseltmek, oyundaki puan çarpanınızı (HP) ve özel yetenek gücünüzü (ATK) kalıcı olarak artırır.";
-                footnoteEl.textContent = footnoteEl.innerText = footTxt;
+                footnoteEl.innerHTML = isEn
+                    ? "⚡ <b>Lv.1:</b> Slow Charge (1 Use) • <b>Lv.2:</b> Fast Charge (1 Use)<br>🔥 <b>Lv.3–5:</b> Super Charge + <b>2 Uses Per Stage</b>"
+                    : "⚡ <b>Seviye 1:</b> Yavaş Şarj (1 Kullanım) • <b>Seviye 2:</b> Hızlı Şarj (1 Kullanım)<br>🔥 <b>Seviye 3-5:</b> Süper Şarj + <b>1 Oyunda 2 Kullanım Hakkı</b>";
             }
 
             const backBtn = document.getElementById('btn-hero-back-menu');
@@ -20154,10 +20446,14 @@
             const lockOverlay = document.getElementById('hero-lock-overlay');
             const confirmBtn = document.getElementById('btn-confirm-hero');
             const upgradeBtn = document.getElementById('btn-upgrade-hero');
+            const unlockActions = document.getElementById('hero-unlock-actions');
+            const unlockGoldBtn = document.getElementById('btn-unlock-hero-gold');
+            const unlockGemsBtn = document.getElementById('btn-unlock-hero-gems');
 
             if (!unlocked) {
                 if (playerLvl < hero.unlockReqLvl) {
                     // Bölüm yetmiyor
+                    if (unlockActions) unlockActions.style.display = 'none';
                     if (lockOverlay) {
                         lockOverlay.classList.add('active');
                         const lockDesc = document.getElementById('lock-req-desc');
@@ -20168,37 +20464,42 @@
                         }
                     }
                     if (confirmBtn) {
+                        confirmBtn.style.display = 'block';
                         confirmBtn.disabled = true;
                         const cTxt = isEn ? `🔒 UNLOCKS AT LEVEL ${hero.unlockReqLvl}` : `🔒 ${hero.unlockReqLvl}. BÖLÜMDE AÇILIR`;
                         confirmBtn.textContent = confirmBtn.innerText = cTxt;
                         confirmBtn.onclick = null;
                     }
                 } else {
-                    // Bölüm tamam, altın veya elmas ile açılacak
-                    if (lockOverlay) {
-                        lockOverlay.classList.remove('active');
+                    // Bölüm tamam -> Ayrı Altın ve Elmas açma butonları göster (confirm() yok)
+                    if (lockOverlay) lockOverlay.classList.remove('active');
+                    if (confirmBtn) confirmBtn.style.display = 'none';
+                    if (unlockActions) unlockActions.style.display = 'flex';
+                    const canAffordGold = (gameState.gold || 0) >= hero.unlockGoldCost;
+                    const canAffordGems = (gameState.gems || 0) >= hero.unlockGemsCost;
+                    if (unlockGoldBtn) {
+                        unlockGoldBtn.disabled = false;
+                        unlockGoldBtn.style.opacity = canAffordGold ? '1' : '0.62';
+                        unlockGoldBtn.textContent = unlockGoldBtn.innerText = isEn
+                            ? `🪙 UNLOCK (${hero.unlockGoldCost.toLocaleString()} 💰)`
+                            : `🪙 AÇ (${hero.unlockGoldCost.toLocaleString()} 💰)`;
+                        unlockGoldBtn.onclick = () => unlockHero(heroId, 'gold');
                     }
-                    if (confirmBtn) {
-                        confirmBtn.disabled = false;
-                        const cTxt = isEn 
-                            ? `🪙 UNLOCK HERO (${hero.unlockGoldCost.toLocaleString()} 💰 or ${hero.unlockGemsCost} 💎)`
-                            : `🪙 KAHRAMANI AÇ (${hero.unlockGoldCost.toLocaleString()} 💰 veya ${hero.unlockGemsCost} 💎)`;
-                        confirmBtn.textContent = confirmBtn.innerText = cTxt;
-                        confirmBtn.onclick = () => {
-                            if ((gameState.gold || 0) >= hero.unlockGoldCost) {
-                                unlockHero(heroId, 'gold');
-                            } else if ((gameState.gems || 0) >= hero.unlockGemsCost) {
-                                unlockHero(heroId, 'gems');
-                            } else {
-                                unlockHero(heroId, 'gold');
-                            }
-                        };
+                    if (unlockGemsBtn) {
+                        unlockGemsBtn.disabled = false;
+                        unlockGemsBtn.style.opacity = canAffordGems ? '1' : '0.62';
+                        unlockGemsBtn.textContent = unlockGemsBtn.innerText = isEn
+                            ? `💎 UNLOCK (${hero.unlockGemsCost} 💎)`
+                            : `💎 AÇ (${hero.unlockGemsCost} 💎)`;
+                        unlockGemsBtn.onclick = () => unlockHero(heroId, 'gems');
                     }
                 }
                 if (upgradeBtn) upgradeBtn.style.display = 'none';
             } else {
                 if (lockOverlay) lockOverlay.classList.remove('active');
+                if (unlockActions) unlockActions.style.display = 'none';
                 if (confirmBtn) {
+                    confirmBtn.style.display = 'block';
                     confirmBtn.disabled = false;
                     const isCurrentlySelected = (gameState.selectedHero === heroId);
                     const cTxt = isCurrentlySelected 
@@ -20212,13 +20513,16 @@
                     upgradeBtn.style.display = 'block';
                     if (curLvl < 5) {
                         const upCost = HERO_UPGRADE_COSTS[curLvl] || (curLvl * 500);
+                        const canUpgrade = (gameState.gold || 0) >= upCost;
                         upgradeBtn.disabled = false;
+                        upgradeBtn.style.opacity = canUpgrade ? '1' : '0.62';
                         const upTxt = isEn 
                             ? `✨ UPGRADE TO LEVEL ${curLvl + 1} (${upCost.toLocaleString()} 🪙)`
                             : `✨ SEVİYE ${curLvl + 1} YAP (${upCost.toLocaleString()} 🪙)`;
                         upgradeBtn.textContent = upgradeBtn.innerText = upTxt;
                     } else {
                         upgradeBtn.disabled = true;
+                        upgradeBtn.style.opacity = '0.55';
                         const maxTxt = isEn ? "⭐ MAXIMUM POWER LEVEL (Lv. 5)" : "⭐ MAKSİMUM GÜÇ SEVİYESİ (Lv. 5)";
                         upgradeBtn.textContent = upgradeBtn.innerText = maxTxt;
                     }
@@ -20257,6 +20561,7 @@
 
         function upgradeSelectedHero() {
             const heroId = gameState.viewedHero || gameState.selectedHero || 'arkenya';
+            const isEn = (typeof gameState === 'object' && gameState && gameState.language === 'en');
             if (!isHeroUnlocked(heroId)) return;
             if (!gameState.heroLevels) gameState.heroLevels = {};
             const curLvl = gameState.heroLevels[heroId] || 1;
@@ -20266,13 +20571,16 @@
             }
             const cost = HERO_UPGRADE_COSTS[curLvl] || (curLvl * 500);
             if ((gameState.gold || 0) < cost) {
-                showToast(`Yetersiz Altın! Seviye yükseltmek için ${cost.toLocaleString()} Altın gerekiyor.`, "error");
+                showToast(
+                    isEn ? `🪙 Not enough Gold! ${cost.toLocaleString()} 💰 required to upgrade.` : `🪙 Yetersiz Altın! Seviye yükseltmek için ${cost.toLocaleString()} Altın gerekiyor.`,
+                    "error"
+                );
                 return;
             }
             gameState.gold -= cost;
             gameState.heroLevels[heroId] = curLvl + 1;
             saveGame();
-            syncAllHUDs();
+            syncAllHUDs(true);
             if (typeof sfxVictory === 'function') sfxVictory();
             showToast(t('toast_hero_level_upgraded', { name: HEROES[heroId].name, lvl: curLvl + 1 }), "success");
             viewHeroTab(heroId);
@@ -20291,11 +20599,116 @@
         function openStoreScreen() {
             const curLvl = gameState.unlockedLevel || 1;
             if (curLvl < 5) {
-                showToast("🔒 Tapınak Mağazası 5. Bölümden itibaren açılır! Zafer kazanarak ilerle.", "info");
+                showToast("🔒 Hazine ve Mağaza 5. Bölümden itibaren açılır! Zafer kazanarak ilerle.", "info");
                 return;
             }
             showScreen('screen-store');
             updateStoreUI();
+        }
+
+        function ensureCurrencyShortcutLimits() {
+            if (typeof ensureDailyHubData === 'function') ensureDailyHubData();
+            const today = new Date().toDateString();
+            if (gameState.dailyHub.quickGoldAdDate !== today) {
+                gameState.dailyHub.quickGoldAdDate = today;
+                gameState.dailyHub.quickGoldAdCount = 0;
+            }
+            if (gameState.dailyHub.quickGemsAdDate !== today) {
+                gameState.dailyHub.quickGemsAdDate = today;
+                gameState.dailyHub.quickGemsAdCount = 0;
+            }
+        }
+
+        function updateCurrencyShortcutUI() {
+            ensureCurrencyShortcutLimits();
+            const goldUsed = gameState.dailyHub.quickGoldAdCount || 0;
+            const gemsUsed = gameState.dailyHub.quickGemsAdCount || 0;
+            const gPlus = document.getElementById('mainmenu-gold-plus-btn');
+            const dPlus = document.getElementById('mainmenu-gems-plus-btn');
+            const gPill = document.getElementById('hud-gold-pill');
+            const dPill = document.getElementById('hud-gems-pill');
+            const mmGPill = document.getElementById('mainmenu-gold-pill');
+            const mmDPill = document.getElementById('mainmenu-gems-pill');
+            if (gPlus) {
+                gPlus.disabled = goldUsed >= 5;
+                gPlus.style.opacity = goldUsed >= 5 ? '0.45' : '1';
+                gPlus.textContent = goldUsed >= 5 ? '✓' : '+';
+            }
+            if (dPlus) {
+                dPlus.disabled = gemsUsed >= 3;
+                dPlus.style.opacity = gemsUsed >= 3 ? '0.45' : '1';
+                dPlus.textContent = gemsUsed >= 3 ? '✓' : '+';
+            }
+            if (gPill) {
+                gPill.title = goldUsed >= 5 ? `Günlük Altın hakkı doldu (${goldUsed}/5)` : `Altın Kazan (+10) (${goldUsed}/5)`;
+                gPill.style.opacity = goldUsed >= 5 ? '0.78' : '1';
+            }
+            if (dPill) {
+                dPill.title = gemsUsed >= 3 ? `Günlük Elmas hakkı doldu (${gemsUsed}/3)` : `Elmas Kazan (+3) (${gemsUsed}/3)`;
+                dPill.style.opacity = gemsUsed >= 3 ? '0.78' : '1';
+            }
+            if (mmGPill) {
+                mmGPill.title = goldUsed >= 5 ? `Günlük Altın hakkı doldu (${goldUsed}/5)` : `Video İzle (+10 Altın) (${goldUsed}/5)`;
+            }
+            if (mmDPill) {
+                mmDPill.title = gemsUsed >= 3 ? `Günlük Elmas hakkı doldu (${gemsUsed}/3)` : `Video İzle (+3 Elmas) (${gemsUsed}/3)`;
+            }
+        }
+
+        function watchAdForCurrencyShortcut(currencyType) {
+            ensureCurrencyShortcutLimits();
+            const isGold = (currencyType === 'gold');
+            const maxDaily = isGold ? 5 : 3;
+            const curCount = isGold ? (gameState.dailyHub.quickGoldAdCount || 0) : (gameState.dailyHub.quickGemsAdCount || 0);
+            const rewardAmt = isGold ? 10 : 3;
+            const label = isGold ? 'Altın' : 'Elmas';
+
+            if (curCount >= maxDaily) {
+                showToast(`⏳ Bugünkü +${rewardAmt} ${label} video hakkın doldu (${maxDaily}/${maxDaily}). Yarın yenilenecek!`, "info");
+                updateCurrencyShortcutUI();
+                return;
+            }
+
+            if (window._currencyShortcutAdLoading) return;
+            window._currencyShortcutAdLoading = true;
+            triggerHaptic('light');
+
+            const unlock = () => { window._currencyShortcutAdLoading = false; };
+            const adTitle = isGold ? '🪙 +10 ALTIN KAZAN' : '💎 +3 ELMAS KAZAN';
+
+            if (!(window.AdGuard && typeof window.AdGuard.showRewardedAd === 'function')) {
+                unlock();
+                return;
+            }
+
+            window.AdGuard.showRewardedAd(adTitle, () => {
+                try {
+                    ensureCurrencyShortcutLimits();
+                    if (isGold) {
+                        if ((gameState.dailyHub.quickGoldAdCount || 0) >= maxDaily) return;
+                        gameState.dailyHub.quickGoldAdCount = (gameState.dailyHub.quickGoldAdCount || 0) + 1;
+                        gameState.gold = (gameState.gold || 0) + 10;
+                    } else {
+                        if ((gameState.dailyHub.quickGemsAdCount || 0) >= maxDaily) return;
+                        gameState.dailyHub.quickGemsAdCount = (gameState.dailyHub.quickGemsAdCount || 0) + 1;
+                        gameState.gems = (gameState.gems || 0) + 3;
+                    }
+                    const newCount = isGold ? gameState.dailyHub.quickGoldAdCount : gameState.dailyHub.quickGemsAdCount;
+                    saveGame();
+                    if (typeof sfxVictory === 'function') sfxVictory();
+                    syncAllHUDs();
+                    updateCurrencyShortcutUI();
+                    const toastText = `🎬 Tebrikler! +${rewardAmt} ${label} hesabına eklendi! (${newCount}/${maxDaily})`;
+                    const showRewardToast = () => showToast(toastText, "success");
+                    if (typeof requestAnimationFrame === 'function') {
+                        requestAnimationFrame(() => setTimeout(showRewardToast, 220));
+                    } else {
+                        setTimeout(showRewardToast, 220);
+                    }
+                } finally {
+                    unlock();
+                }
+            }, 'coins', unlock);
         }
 
         
@@ -20564,10 +20977,11 @@
             }
 
             claimed.master = true;
+            const maxStock = (typeof MAX_BOOSTER_STOCK !== 'undefined') ? MAX_BOOSTER_STOCK : 3;
             gameState.gold = (gameState.gold || 0) + 35;
             gameState.gems = (gameState.gems || 0) + 2;
             gameState.inventory = gameState.inventory || {};
-            gameState.inventory.athena = (gameState.inventory.athena || 0) + 1;
+            gameState.inventory.athena = Math.min(maxStock, (gameState.inventory.athena || 0) + 1);
 
             saveGame();
             if (typeof sfxVictory === 'function') sfxVictory();
@@ -20591,46 +21005,46 @@
                 return;
             }
 
+            if (window._storeAdChestLoading) return;
+            window._storeAdChestLoading = true;
+            const unlockChest = () => { window._storeAdChestLoading = false; };
+
             const deliverReward = () => {
-                gameState.dailyHub.adChestCount = (gameState.dailyHub.adChestCount || 0) + 1;
-                gameState.dailyHub.adChestTimestamp = Date.now();
-                gameState.gold = (gameState.gold || 0) + 50;
+                try {
+                    ensureDailyHubData();
+                    if ((gameState.dailyHub.adChestCount || 0) >= 3) {
+                        updateDailyHubUI();
+                        return;
+                    }
+                    gameState.dailyHub.adChestCount = (gameState.dailyHub.adChestCount || 0) + 1;
+                    gameState.dailyHub.adChestDate = new Date().toDateString();
+                    gameState.dailyHub.adChestTimestamp = Date.now();
+                    gameState.gold = (gameState.gold || 0) + 50;
 
-                const newCount = gameState.dailyHub.adChestCount;
-                showToast(`🎬 Sandık Açıldı! +50 Altın Kazandın! (3/${newCount})`, "success");
-
-                saveGame();
-                if (typeof sfxVictory === 'function') sfxVictory();
-                updateDailyHubUI();
-                updateStoreUI();
-                syncAllHUDs();
+                    const newCount = gameState.dailyHub.adChestCount;
+                    saveGame();
+                    if (typeof sfxVictory === 'function') sfxVictory();
+                    updateDailyHubUI();
+                    updateStoreUI();
+                    syncAllHUDs();
+                    showPostAdToast(`🎬 Sandık Açıldı! +50 Altın Hesabına Eklendi! (${newCount}/3)`, "success");
+                } finally {
+                    unlockChest();
+                }
             };
 
-            // VIP Instant bypass
-            if (gameState.hasPurchasedNoAds || gameState.noAds) {
-                deliverReward();
-                return;
-            }
-
+            // Ödüllü sandık her zaman gerçek ödüllü video ile açılır (VIP bypass yok)
             if (window.AdGuard && typeof window.AdGuard.showRewardedAd === 'function') {
                 window.AdGuard.showRewardedAd("+50 ALTIN KUTSAL SANDIK", () => {
                     deliverReward();
-                }, 'coins');
+                }, 'coins', unlockChest);
             } else {
-                deliverReward();
+                unlockChest();
+                showToast("⚠️ Reklam servisi şu an hazır değil.", "error");
             }
         }
 
         function watchAdForFreeGold() {
-            if (gameState && gameState.noAds) {
-                gameState.gold = (gameState.gold || 0) + 50;
-                saveGame();
-                syncAllHUDs();
-                if (typeof sfxVictory === 'function') sfxVictory();
-                showToast("👑 VIP: +50 Altın anında hesabına aktarıldı!", "success");
-                return;
-            }
-
             window.AdGuard.showRewardedAd("💰 +50 ALTIN KAZAN", () => {
                 gameState.gold = (gameState.gold || 0) + 50;
                 saveGame();
@@ -20674,10 +21088,8 @@
                 const count = Math.min(3, gameState.dailyHub.adChestCount || 0);
                 if (count >= 3) {
                     adChestContainer.innerHTML = '<button disabled style="width: 100%; height: 32px; font-size: 10px; background: rgba(0,0,0,0.5); color: #94a3b8; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; font-weight: 700; cursor: not-allowed;">⏳ 3/3 - Yarın Tekrar Deneyebilirsiniz</button>';
-                } else if (gameState.hasPurchasedNoAds || gameState.noAds) {
-                    adChestContainer.innerHTML = '<button class="btn-action-gold" style="width: 100%; height: 32px; font-size: 10.5px; padding: 0 6px;" onclick="claimStoreAdChest()">👑 VIP AL (3/' + count + ')</button>';
                 } else {
-                    adChestContainer.innerHTML = '<button class="btn-action" style="width: 100%; height: 32px; font-size: 10.5px; padding: 0 6px; background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);" onclick="claimStoreAdChest()">📺 REKLAM İZLE (3/' + count + ')</button>';
+                    adChestContainer.innerHTML = '<button class="btn-action" style="width: 100%; height: 32px; font-size: 10.5px; padding: 0 6px; background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);" onclick="claimStoreAdChest()">📺 REKLAM İZLE (' + count + '/3)</button>';
                 }
             }
 
@@ -20785,6 +21197,65 @@
             }
 
             if (typeof updateDailyHubUI === 'function') updateDailyHubUI();
+            if (typeof updateStoreExtraLivesUI === 'function') updateStoreExtraLivesUI();
+            if (typeof updateStoreEquipmentButtonsUI === 'function') updateStoreEquipmentButtonsUI();
+        }
+
+        function updateStoreEquipmentButtonsUI() {
+            if (!gameState) return;
+            const isEn = (gameState.language === 'en');
+            const unlockedLvl = gameState.unlockedLevel || 1;
+            const inv = gameState.inventory || {};
+            const maxStock = (typeof MAX_BOOSTER_STOCK !== 'undefined') ? MAX_BOOSTER_STOCK : 3;
+            const gods = ['zeus', 'hermes', 'athena', 'ares'];
+
+            gods.forEach((g) => {
+                const cfg = (typeof BOOSTER_CONFIG !== 'undefined' && BOOSTER_CONFIG[g]) ? BOOSTER_CONFIG[g] : null;
+                if (!cfg) return;
+                const reqLvl = (typeof BOOSTER_UNLOCKS !== 'undefined' && BOOSTER_UNLOCKS[g]) ? BOOSTER_UNLOCKS[g] : 2;
+                const stock = inv[g] || 0;
+                const isLocked = unlockedLvl < reqLvl;
+                const isFull = stock >= maxStock;
+
+                const gBtn = document.getElementById(`btn-store-buy-${g}-gold`);
+                const dBtn = document.getElementById(`btn-store-buy-${g}-gems`);
+                const lockTxt = isEn ? `🔒 L.${reqLvl}` : `🔒 B.${reqLvl}`;
+                if (gBtn) {
+                    gBtn.disabled = isLocked || isFull;
+                    gBtn.style.opacity = (isLocked || isFull) ? '0.42' : '1';
+                    gBtn.textContent = isLocked ? lockTxt : (isFull ? `✓ ${stock}/${maxStock}` : `${cfg.goldCost} 💰`);
+                }
+                if (dBtn) {
+                    dBtn.disabled = isLocked || isFull;
+                    dBtn.style.opacity = (isLocked || isFull) ? '0.42' : '1';
+                    dBtn.textContent = isLocked ? lockTxt : (isFull ? (isEn ? '✓ MAX' : '✓ MAKS') : `${cfg.gemsCost} 💎`);
+                }
+            });
+
+            const trioBtn = document.getElementById('btn-store-buy-trio');
+            if (trioBtn) {
+                const trioLocked = unlockedLvl < 7;
+                const trioFull = (inv.zeus || 0) >= maxStock && (inv.hermes || 0) >= maxStock && (inv.athena || 0) >= maxStock;
+                trioBtn.disabled = trioLocked || trioFull;
+                trioBtn.style.opacity = (trioLocked || trioFull) ? '0.42' : '1';
+                trioBtn.textContent = trioLocked ? (isEn ? '🔒 L.7' : '🔒 B.7') : (trioFull ? (isEn ? '✓ MAX' : '✓ MAKS') : '22 💎');
+            }
+
+            const starterBtn = document.getElementById('btn-store-starter-bundle');
+            if (starterBtn) {
+                const boughtStarter = Array.isArray(gameState.purchasedBundles) && gameState.purchasedBundles.includes('starter_bundle');
+                starterBtn.disabled = boughtStarter;
+                starterBtn.style.opacity = boughtStarter ? '0.45' : '1';
+                starterBtn.textContent = boughtStarter ? (isEn ? '✓ OWNED' : '✓ ALINDI') : '800 🪙';
+            }
+
+            const noAdsBtn = document.getElementById('btn-store-noads-pass');
+            if (noAdsBtn) {
+                const hasNoAds = !!(gameState.noAds || gameState.hasPurchasedNoAds);
+                noAdsBtn.disabled = hasNoAds;
+                noAdsBtn.style.opacity = hasNoAds ? '0.45' : '1';
+                noAdsBtn.textContent = hasNoAds ? (isEn ? '✓ ACTIVE' : '✓ AKTİF') : '250 💎';
+            }
         }
 
         // ==========================================
@@ -20792,7 +21263,7 @@
         // Guarantees zero stale states across all screens & modals
         // ==========================================
         var isSyncingHUDs = false;
-        function syncAllHUDs() {
+        function syncAllHUDs(skipSave = false) {
             if (isSyncingHUDs) return;
             isSyncingHUDs = true;
             try {
@@ -20824,10 +21295,10 @@
 
             // 4. Main Menu Top HUD
             if (typeof updateMainMenuUI === 'function') updateMainMenuUI();
+            if (typeof updateCurrencyShortcutUI === 'function') updateCurrencyShortcutUI();
 
-            // 5. Save to LocalStorage
-            saveGame();
-            if (typeof renderAllHeartsAndTimers === "function") renderAllHeartsAndTimers();
+            // 5. Save to LocalStorage (skip when caller already persisted state)
+            if (!skipSave) saveGame();
             if (typeof renderAllHeartsAndTimers === "function") renderAllHeartsAndTimers();
         } finally {
                 isSyncingHUDs = false;
@@ -20964,11 +21435,12 @@
         }
 
         function applyIAPBundle(bundleId) {
+            const maxStock = (typeof MAX_BOOSTER_STOCK !== 'undefined') ? MAX_BOOSTER_STOCK : 3;
             if (bundleId === 'starter_bundle') {
                 gameState.gems = (gameState.gems || 0) + 15;
                 if (!gameState.inventory) gameState.inventory = { zeus: 0, athena: 0 };
-                gameState.inventory.zeus = (gameState.inventory.zeus || 0) + 2;
-                gameState.inventory.athena = (gameState.inventory.athena || 0) + 2;
+                gameState.inventory.zeus = Math.min(maxStock, (gameState.inventory.zeus || 0) + 2);
+                gameState.inventory.athena = Math.min(maxStock, (gameState.inventory.athena || 0) + 2);
                 gameState.energy = gameState.maxEnergy || 5;
                 spawnFloatingCombo("⚡ BAŞLANGIÇ PAKETİ KAZANILDI!");
             } else if (bundleId === 'no_ads') {
@@ -20983,7 +21455,7 @@
             } else if (bundleId === 'gems_chest') {
                 gameState.gems = (gameState.gems || 0) + 25;
                 if (!gameState.inventory) gameState.inventory = { zeus: 0, athena: 0 };
-                gameState.inventory.zeus = (gameState.inventory.zeus || 0) + 1;
+                gameState.inventory.zeus = Math.min(maxStock, (gameState.inventory.zeus || 0) + 1);
                 spawnFloatingCombo("💎 KUTSAL ELMAS SANDIĞI AÇILDI!");
             } else if (bundleId === 'gems_sack') {
                 gameState.gems = (gameState.gems || 0) + 650;
@@ -21114,16 +21586,29 @@
 
         function buyItem(itemId, cost, currencyType, count = 1) {
             const isEn = (typeof gameState === 'object' && gameState && gameState.language === 'en');
-            // İLK 10 BÖLÜM KİLİDİ & ANTİ-STOK TAVANI (MAKS 2 ADET)
-            if (itemId !== 'energy') {
-                const unlockedLvl = (gameState && gameState.unlockedLevel) ? gameState.unlockedLevel : 1;
-                if (unlockedLvl <= 10) {
-                    showToast(isEn ? "🔒 Boosters unlock at Level 11! Beat Levels 1-10 with pure skill!" : "🔒 Güçlendirici alımları 11. Bölümde açılır! İlk 10 bölümü kendi kombolarınla geç!", "info");
+            const maxStock = (typeof MAX_BOOSTER_STOCK !== 'undefined') ? MAX_BOOSTER_STOCK : 3;
+            const unlockedLvl = (gameState && gameState.unlockedLevel) ? gameState.unlockedLevel : 1;
+
+            // ORTAK SEVİYE KİLİDİ & MAKSİMUM STOK TAVANI (3 ADET) — Mağaza + Oyun İçi %100 Eşit
+            if (itemId === 'bundle_trio') {
+                if (unlockedLvl < 7) {
+                    showToast(isEn ? "🔒 Trio of the Gods unlocks at Level 7!" : "🔒 Tanrılar Üçlüsü 7. Bölümde açılır!", "info");
+                    return;
+                }
+                const inv = (gameState && gameState.inventory) ? gameState.inventory : {};
+                if ((inv.zeus || 0) >= maxStock && (inv.hermes || 0) >= maxStock && (inv.athena || 0) >= maxStock) {
+                    showToast(isEn ? `⚠️ All 3 powers are at max stock (${maxStock}/${maxStock})!` : `⚠️ Paketteki tüm güçler maksimum stokta (${maxStock}/${maxStock})!`, "info");
+                    return;
+                }
+            } else if (itemId !== 'energy') {
+                const reqLvl = (typeof BOOSTER_UNLOCKS !== 'undefined' && BOOSTER_UNLOCKS[itemId]) ? BOOSTER_UNLOCKS[itemId] : 2;
+                if (unlockedLvl < reqLvl) {
+                    showToast(isEn ? `🔒 Unlocks at Level ${reqLvl}!` : `🔒 Bu güçlendirici ${reqLvl}. Bölümde açılır!`, "info");
                     return;
                 }
                 const currentStock = (gameState && gameState.inventory && typeof gameState.inventory[itemId] === 'number') ? gameState.inventory[itemId] : 0;
-                if (currentStock >= 2) {
-                    showToast(isEn ? "⚠️ Max stock (2) reached for this power!" : "⚠️ Bu özellik için maksimum stok sınırına (2/2) ulaşıldı!", "info");
+                if (currentStock >= maxStock) {
+                    showToast(isEn ? `⚠️ Max stock (${maxStock}/${maxStock}) reached for this power!` : `⚠️ Bu özellik için maksimum stok sınırına (${maxStock}/${maxStock}) ulaşıldı!`, "info");
                     return;
                 }
             }
@@ -21178,14 +21663,14 @@
                 showToast(isEn ? "Lives fully refilled! ⚡" : "Can tamamen dolduruldu! ⚡", "success");
             } else if (itemId === 'bundle_trio') {
                 if (!gameState.inventory) gameState.inventory = { zeus: 0, athena: 0, hermes: 0, ares: 0, energy: 0 };
-                gameState.inventory.zeus = (gameState.inventory.zeus || 0) + 1;
-                gameState.inventory.hermes = (gameState.inventory.hermes || 0) + 1;
-                gameState.inventory.athena = (gameState.inventory.athena || 0) + 1;
+                gameState.inventory.zeus = Math.min(maxStock, (gameState.inventory.zeus || 0) + 1);
+                gameState.inventory.hermes = Math.min(maxStock, (gameState.inventory.hermes || 0) + 1);
+                gameState.inventory.athena = Math.min(maxStock, (gameState.inventory.athena || 0) + 1);
                 showToast(isEn ? "Trio of the Gods Bundle added to your inventory! ⚡🌪️🛡️" : "Tanrılar Üçlüsü Paketi hesabına eklendi! ⚡🌪️🛡️", "success");
             } else {
                 if (!gameState.inventory[itemId]) gameState.inventory[itemId] = 0;
-                gameState.inventory[itemId] += count;
-                showToast(isEn ? `+${count}x ${itemName} acquired and equipped!` : `+${count}x ${itemName} satın alındı ve kuşanıldı!`, "success");
+                gameState.inventory[itemId] = Math.min(maxStock, gameState.inventory[itemId] + count);
+                showToast(isEn ? `+${count}x ${itemName} acquired and equipped!` : `+${count}x ${itemName} satın alındı ve kuşanıldı! (${gameState.inventory[itemId]}/${maxStock})`, "success");
             }
             
             saveGame();
@@ -21393,12 +21878,12 @@
             const missingGold = Math.max(0, cost - currentGold);
             const isEn = (typeof gameState === 'object' && gameState && gameState.language === 'en');
 
-            // En uygun takas dilimini belirle (Hazine Mağazası ile %100 uyumlu)
-            let tier = { gemCost: 10, goldReward: 500 };
-            if (missingGold > 1200) {
-                tier = { gemCost: 50, goldReward: 3500 };
-            } else if (missingGold > 500) {
-                tier = { gemCost: 20, goldReward: 1200 };
+            // En uygun takas dilimini belirle (Tek Kur: 1 Elmas = 15 Altın — arbitraj sıfır)
+            let tier = { gemCost: 10, goldReward: 150 };
+            if (missingGold > 300) {
+                tier = { gemCost: 30, goldReward: 500 };
+            } else if (missingGold > 150) {
+                tier = { gemCost: 20, goldReward: 320 };
             }
 
             pendingSmartAction.tier = tier;
@@ -21475,7 +21960,7 @@
             }
 
             const action = pendingSmartAction;
-            const tier = action.tier || { gemCost: 10, goldReward: 3000 };
+            const tier = action.tier || { gemCost: 10, goldReward: 150 };
             const currentGems = gameState.gems || 0;
 
             if (currentGems < tier.gemCost) {
@@ -21528,43 +22013,184 @@
             pendingSmartAction = null;
         }
 
+        function ensureStoreLifeAdLimits() {
+            if (typeof ensureDailyHubData === 'function') ensureDailyHubData();
+            const today = new Date().toDateString();
+            if (gameState.dailyHub.storeLifeAdDate !== today) {
+                gameState.dailyHub.storeLifeAdDate = today;
+                gameState.dailyHub.storeLifeAdCount = 0;
+            }
+        }
+
+        function updateStoreExtraLivesUI() {
+            if (!gameState) return;
+            ensureStoreLifeAdLimits();
+            const maxE = gameState.maxEnergy || 5;
+            const curE = Math.max(0, gameState.energy || 0);
+            const isFull = curE >= maxE;
+            const adUsed = gameState.dailyHub.storeLifeAdCount || 0;
+            const maxDailyAd = 3;
+            const adLimitReached = adUsed >= maxDailyAd;
+
+            const statusEl = document.getElementById('store-extra-lives-status');
+            const gemsBtn = document.getElementById('btn-store-extra-lives-gems');
+            const adBtn = document.getElementById('btn-store-extra-lives-ad');
+
+            if (statusEl) {
+                const isEn = (gameState.language === 'en');
+                if (isFull) {
+                    statusEl.textContent = isEn ? `✓ Lives full (${curE}/${maxE}) — unlocks when below max.` : `✓ Canların dolu (${curE}/${maxE}) — eksildiğinde aktif olur.`;
+                    statusEl.style.color = '#4ade80';
+                } else {
+                    statusEl.textContent = isEn ? `Lives: ${curE}/${maxE} • Get +1 Life (100 💎 or Video ${adUsed}/${maxDailyAd})` : `Mevcut Can: ${curE}/${maxE} • +1 Can al (100 💎 veya Video ${adUsed}/${maxDailyAd})`;
+                    statusEl.style.color = '#fbcfe8';
+                }
+            }
+
+            const isEnBtn = (gameState.language === 'en');
+            if (gemsBtn) {
+                gemsBtn.disabled = isFull;
+                gemsBtn.style.opacity = isFull ? '0.42' : '1';
+                gemsBtn.textContent = isFull ? (isEnBtn ? '✓ FULL' : '✓ DOLU') : '100 💎';
+            }
+
+            if (adBtn) {
+                const disableAd = isFull || adLimitReached;
+                adBtn.disabled = disableAd;
+                adBtn.style.opacity = disableAd ? '0.42' : '1';
+                if (isFull) {
+                    adBtn.textContent = isEnBtn ? '✓ FULL' : '✓ DOLU';
+                } else if (adLimitReached) {
+                    adBtn.textContent = `⏳ ${maxDailyAd}/${maxDailyAd}`;
+                } else {
+                    adBtn.textContent = isEnBtn ? `📺 Ad (${adUsed}/${maxDailyAd})` : `📺 Video (${adUsed}/${maxDailyAd})`;
+                }
+            }
+        }
+
+        function buyStoreExtraLifeWithGems() {
+            const maxE = (gameState && gameState.maxEnergy) || 5;
+            if ((gameState.energy || 0) >= maxE) {
+                showToast(t('toast_lives_already_full'), "info");
+                updateStoreExtraLivesUI();
+                return;
+            }
+            const cost = 100;
+            if ((gameState.gems || 0) < cost) {
+                showToast(`💎 Yetersiz Elmas (${cost} 💎 gerekli). Video izleyerek ücretsiz +1 Can kazanabilirsin!`, "info");
+                return;
+            }
+            gameState.gems -= cost;
+            gameState.energy = Math.min(maxE, (gameState.energy || 0) + 1);
+            gameState.lastEnergyUpdate = Date.now();
+            gameState.energyRegenSecondsRemaining = (gameState.energy < maxE) ? 1800 : 0;
+            saveGame();
+            syncAllHUDs(true);
+            if (typeof sfxVictory === 'function') sfxVictory();
+            showToast(`❤️ +1 Kutsal Can hesabına eklendi! (-${cost} 💎 • ${gameState.energy}/${maxE})`, "success");
+        }
+
+        function watchAdForStoreExtraLife() {
+            ensureStoreLifeAdLimits();
+            const maxE = (gameState && gameState.maxEnergy) || 5;
+            if ((gameState.energy || 0) >= maxE) {
+                showToast(t('toast_lives_already_full'), "info");
+                updateStoreExtraLivesUI();
+                return;
+            }
+            const maxDailyAd = 3;
+            const curCount = gameState.dailyHub.storeLifeAdCount || 0;
+            if (curCount >= maxDailyAd) {
+                showToast(`⏳ Bugünkü mağaza video can hakkın doldu (${maxDailyAd}/${maxDailyAd}). Yarın yenilenecek!`, "info");
+                updateStoreExtraLivesUI();
+                return;
+            }
+            const btn = document.getElementById('btn-store-extra-lives-ad');
+            if (window._storeExtraLifeAdLoading || (btn && btn.dataset.adLoading === 'true')) return;
+            window._storeExtraLifeAdLoading = true;
+            if (btn) {
+                btn.dataset.adLoading = 'true';
+                btn.disabled = true;
+            }
+            triggerHaptic('light');
+
+            const unlock = () => {
+                window._storeExtraLifeAdLoading = false;
+                if (btn) btn.dataset.adLoading = 'false';
+                updateStoreExtraLivesUI();
+            };
+
+            if (!(window.AdGuard && typeof window.AdGuard.showRewardedAd === 'function')) {
+                unlock();
+                return;
+            }
+
+            window.AdGuard.showRewardedAd("❤️ +1 KUTSAL CAN KAZAN", () => {
+                try {
+                    ensureStoreLifeAdLimits();
+                    if ((gameState.energy || 0) >= maxE || (gameState.dailyHub.storeLifeAdCount || 0) >= maxDailyAd) return;
+                    gameState.dailyHub.storeLifeAdCount = (gameState.dailyHub.storeLifeAdCount || 0) + 1;
+                    gameState.energy = Math.min(maxE, (gameState.energy || 0) + 1);
+                    gameState.lastEnergyUpdate = Date.now();
+                    gameState.energyRegenSecondsRemaining = (gameState.energy < maxE) ? 1800 : 0;
+                    const newCount = gameState.dailyHub.storeLifeAdCount;
+                    saveGame();
+                    if (typeof sfxVictory === 'function') sfxVictory();
+                    syncAllHUDs(true);
+                    showPostAdToast(`❤️ Tebrikler! +1 Kutsal Can hesabına eklendi! (Can: ${gameState.energy}/${maxE} • Video ${newCount}/${maxDailyAd})`, "success");
+                } finally {
+                    unlock();
+                }
+            }, 'life', unlock);
+        }
+
         function buyLivesWithGold(cost = 200, count = 5) {
+            const maxE = (gameState && gameState.maxEnergy) || 5;
+            if ((gameState.energy || 0) >= maxE) {
+                showToast(t('toast_lives_already_full'), "info");
+                return;
+            }
             if ((gameState.gold || 0) < cost) {
                 promptSmartExchange({
                     type: 'lives',
                     cost: cost,
                     count: count,
-                    name: '5 Kutsal Can Dolumu'
+                    name: `${count} Kutsal Can Dolumu`
                 });
                 return;
             }
             gameState.gold -= cost;
-            gameState.energy = Math.min(gameState.maxEnergy || 5, (gameState.energy || 0) + count);
-            gameState.energyRegenSecondsRemaining = (gameState.energy < (gameState.maxEnergy || 5)) ? 1800 : 0;
+            gameState.energy = Math.min(maxE, (gameState.energy || 0) + count);
+            gameState.lastEnergyUpdate = Date.now();
+            gameState.energyRegenSecondsRemaining = (gameState.energy < maxE) ? 1800 : 0;
             saveGame();
-            syncAllHUDs();
+            syncAllHUDs(true);
             closeModal('modal-out-of-lives');
             showToast(t('toast_lives_refilled_gold', { count: count, cost: cost }), "success");
         }
 
-        function buyLivesWithGems(cost = 4, count = 5) {
+        function buyLivesWithGems(cost = 100, count = 1) {
+            const maxE = (gameState && gameState.maxEnergy) || 5;
+            if ((gameState.energy || 0) >= maxE) {
+                showToast(t('toast_lives_already_full'), "info");
+                return;
+            }
             if ((gameState.gems || 0) < cost) {
-                showToast("Yetersiz Elmas! Hazine Mağazası'ndan temin edebilirsin.", "error");
-                closeModal('modal-out-of-lives');
-                showScreen('screen-store');
+                showToast(`💎 Yetersiz Elmas (${cost} 💎 gerekli). Video izleyerek ücretsiz +1 Can kazanabilirsin!`, "info");
                 return;
             }
             gameState.gems -= cost;
-            gameState.energy = Math.min(gameState.maxEnergy || 5, (gameState.energy || 0) + count);
-            gameState.energyRegenSecondsRemaining = (gameState.energy < (gameState.maxEnergy || 5)) ? 1800 : 0;
+            gameState.energy = Math.min(maxE, (gameState.energy || 0) + count);
+            gameState.lastEnergyUpdate = Date.now();
+            gameState.energyRegenSecondsRemaining = (gameState.energy < maxE) ? 1800 : 0;
             saveGame();
-            syncAllHUDs();
+            syncAllHUDs(true);
             closeModal('modal-out-of-lives');
             showToast(t('toast_lives_refilled_gems', { cost: cost }), "success");
         }
 
         function buyFullLives() {
-            buyLivesWithGems(4, 5);
+            buyLivesWithGems(100, 1);
         }
 
         function checkProfileSetup() {
@@ -21874,6 +22500,9 @@
             lastInterstitialTime: 0,
             interstitialCooldownMs: 150000, // 2.5 minutes frequency cap
             admobInitialized: false,
+            _rewardedReady: false,
+            _rewardedPreloading: false,
+            _preparedAdId: null,
 
             // AdMob Production & Test Unit IDs
             adUnitIds: {
@@ -21895,6 +22524,49 @@
                 }
             },
 
+            getRewardedAdUnitId: function(rewardPlacement = 'life') {
+                const isAndroid = !(window.Capacitor && typeof window.Capacitor.getPlatform === 'function' && window.Capacitor.getPlatform() === 'ios');
+                if (rewardPlacement === 'extra_move' && this.adUnitIds.rewardedExtraMove) {
+                    return isAndroid ? this.adUnitIds.rewardedExtraMove.android : this.adUnitIds.rewardedExtraMove.ios;
+                }
+                if (rewardPlacement === 'coins' && this.adUnitIds.rewardedCoins) {
+                    return isAndroid ? this.adUnitIds.rewardedCoins.android : this.adUnitIds.rewardedCoins.ios;
+                }
+                return isAndroid ? this.adUnitIds.rewarded.android : this.adUnitIds.rewarded.ios;
+            },
+
+            preloadRewardedAd: async function(rewardPlacement = 'life') {
+                if (!this.admobInitialized) return false;
+                if (this._rewardedPreloading && this._preloadPromise) return this._preloadPromise;
+                if (!(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob)) return false;
+                const adId = this.getRewardedAdUnitId(rewardPlacement);
+                if (!adId) return false;
+                if (this._rewardedReady && this._preparedAdId === adId) return true;
+                this._rewardedPreloading = true;
+                this._preloadPromise = (async () => {
+                    try {
+                        const { AdMob } = window.Capacitor.Plugins;
+                        await Promise.race([
+                            AdMob.prepareRewardVideoAd({ adId }),
+                            new Promise((_, reject) => setTimeout(() => reject(new Error('PRELOAD_TIMEOUT')), 12000))
+                        ]);
+                        this._rewardedReady = true;
+                        this._preparedAdId = adId;
+                        console.log('[AdGuard] Rewarded ad preloaded and ready:', adId);
+                        return true;
+                    } catch (err) {
+                        this._rewardedReady = false;
+                        this._preparedAdId = null;
+                        console.warn('[AdGuard] Rewarded preload failed:', err);
+                        return false;
+                    } finally {
+                        this._rewardedPreloading = false;
+                        this._preloadPromise = null;
+                    }
+                })();
+                return this._preloadPromise;
+            },
+
             initAdMob: async function() {
                 if (this.admobInitialized) return;
                 if (typeof window !== 'undefined' && window.Capacitor && window.Capacitor.isPluginAvailable && window.Capacitor.isPluginAvailable('AdMob')) {
@@ -21902,22 +22574,28 @@
                         const { AdMob } = window.Capacitor.Plugins;
                         await AdMob.initialize({
                             requestTrackingAuthorization: true,
-                            testingDevices: ['EMULATOR'],
+                            testingDevices: [],
                             initializeForTesting: false
                         });
-                        // P1.2: Safe GDPR / UMP Consent Info Check (non-blocking)
-                        if (typeof AdMob.requestConsentInfo === 'function') {
-                            try {
-                                const consentInfo = await AdMob.requestConsentInfo();
-                                if (consentInfo && consentInfo.isConsentFormAvailable && consentInfo.status === 'REQUIRED' && typeof AdMob.showConsentForm === 'function') {
-                                    await AdMob.showConsentForm();
-                                }
-                            } catch (umpErr) {
-                                console.warn('[AdGuard] UMP consent check skipped:', umpErr);
-                            }
-                        }
                         this.admobInitialized = true;
                         console.log('[AdGuard] Native AdMob plugin initialized successfully.');
+
+                        // Non-blocking GDPR / UMP Consent Info Check (asla admobInitialized'ı bloklamaz)
+                        if (typeof AdMob.requestConsentInfo === 'function') {
+                            Promise.resolve().then(async () => {
+                                try {
+                                    const consentInfo = await AdMob.requestConsentInfo();
+                                    if (consentInfo && consentInfo.isConsentFormAvailable && consentInfo.status === 'REQUIRED' && typeof AdMob.showConsentForm === 'function') {
+                                        await AdMob.showConsentForm();
+                                    }
+                                } catch (umpErr) {
+                                    console.warn('[AdGuard] UMP consent check skipped:', umpErr);
+                                }
+                            });
+                        }
+
+                        // Açılışta ilk ödüllü reklamı arka planda ön-yükle (0ms anlık açılış)
+                        this.preloadRewardedAd('extra_move');
                     } catch(e) {
                         console.warn('[AdGuard] AdMob init fallback:', e);
                     }
@@ -21997,18 +22675,19 @@
                 });
             },
 
-            // REWARDED ADS (Ödüllü Reklamlar - 2X Ödül, Can, Hamle) — Watchdog & Safe Cleanup
+            // REWARDED ADS (Ödüllü Reklamlar - 2X Puan/Ödül, Can, Hamle) — Watchdog, Single-Fire Idempotency & Strict Native Guard
             showRewardedAd: async function(rewardTitle, onReward, rewardPlacement = 'life', onCancelOrFail = null) {
-                // KURAL 1: Reklamsız VIP Pass sahipleri video izlemeden ANINDA ödülü alır!
-                if (gameState && gameState.noAds) {
-                    showToast(t('toast_vip_ad_free_reward'), "success");
+                let rewardGranted = false;
+                const safeOnReward = () => {
+                    if (rewardGranted) return;
+                    rewardGranted = true;
                     if (typeof onReward === 'function') onReward();
-                    return;
-                }
+                };
 
                 // Çift tıklama / eşzamanlı reklam kilit koruması
                 if (this.isAdActive) {
                     showToast("⏳ Reklam zaten hazırlanıyor, lütfen bekle...", "info");
+                    if (typeof onCancelOrFail === 'function') onCancelOrFail();
                     return;
                 }
 
@@ -22028,23 +22707,128 @@
                     console.warn('[AdGuard] AdMob init timeout/error:', initErr);
                 }
 
+                const isNative = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+
                 if (this.admobInitialized && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
                     try {
                         const { AdMob } = window.Capacitor.Plugins;
-                        const isAndroid = window.Capacitor.getPlatform() === 'android';
-                        let adId;
-                        if (rewardPlacement === 'extra_move' && this.adUnitIds.rewardedExtraMove) {
-                            adId = isAndroid ? this.adUnitIds.rewardedExtraMove.android : this.adUnitIds.rewardedExtraMove.ios;
-                        } else if (rewardPlacement === 'coins' && this.adUnitIds.rewardedCoins) {
-                            adId = isAndroid ? this.adUnitIds.rewardedCoins.android : this.adUnitIds.rewardedCoins.ios;
-                        } else {
-                            adId = isAndroid ? this.adUnitIds.rewarded.android : this.adUnitIds.rewarded.ios;
+                        const adId = this.getRewardedAdUnitId(rewardPlacement);
+                        // Devam eden ön-yükleme varsa çakışmadan bekle
+                        if (this._rewardedPreloading && this._preloadPromise) {
+                            try { await withTimeout(this._preloadPromise, 8000); } catch(e) {}
                         }
-                        await withTimeout(AdMob.prepareRewardVideoAd({ adId }), 8500);
-                        const rewardItem = await withTimeout(AdMob.showRewardVideoAd(), 65000);
+                        if (!(this._rewardedReady && this._preparedAdId === adId)) {
+                            // İlk tıklamada geçici soğuk-başlangıç hatasını önlemek için 1 otomatik sessiz yeniden deneme
+                            try {
+                                await withTimeout(AdMob.prepareRewardVideoAd({ adId }), 10000);
+                            } catch (firstPrepErr) {
+                                console.warn('[AdGuard] First prepare failed, auto-retrying once:', firstPrepErr);
+                                await new Promise(r => setTimeout(r, 700));
+                                await withTimeout(AdMob.prepareRewardVideoAd({ adId }), 10000);
+                            }
+                        }
+                        this._rewardedReady = false;
+                        this._preparedAdId = null;
+
+                        // İki aşamalı güvenli ödül akışı:
+                        // 1) Ödül olayı (onRewardedVideoAdReward veya showPromise) sadece bayrağı işaretler.
+                        // 2) Ödül teslimatı ve toast, reklam gerçekten kapandıktan (onRewardedVideoAdDismissed) sonra çalışır.
+                        let earnedReward = false;
+                        let rewardHandle = null;
+                        let dismissHandle = null;
+                        let failHandle = null;
+                        let resolveDismissed = null;
+                        let rejectDismissed = null;
+                        let resolveRewardSignal = null;
+
+                        const dismissedPromise = new Promise((resolve, reject) => {
+                            resolveDismissed = resolve;
+                            rejectDismissed = reject;
+                        });
+                        const rewardSignalPromise = new Promise((resolve) => {
+                            resolveRewardSignal = resolve;
+                        });
+                        const markRewardEarned = (item) => {
+                            earnedReward = true;
+                            if (resolveRewardSignal) {
+                                resolveRewardSignal(item || { amount: 1 });
+                                resolveRewardSignal = null;
+                            }
+                        };
+                        const cleanupListeners = () => {
+                            [rewardHandle, dismissHandle, failHandle].forEach((handle) => {
+                                if (handle && typeof handle.remove === 'function') {
+                                    try { handle.remove(); } catch(e) {}
+                                }
+                            });
+                            rewardHandle = null;
+                            dismissHandle = null;
+                            failHandle = null;
+                        };
+
+                        try {
+                            if (typeof AdMob.addListener === 'function') {
+                                rewardHandle = await Promise.resolve(
+                                    AdMob.addListener('onRewardedVideoAdReward', (item) => {
+                                        markRewardEarned(item);
+                                    })
+                                ).catch(() => null);
+                                dismissHandle = await Promise.resolve(
+                                    AdMob.addListener('onRewardedVideoAdDismissed', () => {
+                                        if (resolveDismissed) {
+                                            resolveDismissed();
+                                            resolveDismissed = null;
+                                        }
+                                    })
+                                ).catch(() => null);
+                                failHandle = await Promise.resolve(
+                                    AdMob.addListener('onRewardedVideoAdFailedToShow', (err) => {
+                                        if (rejectDismissed) {
+                                            rejectDismissed(err || new Error('FAILED_TO_SHOW'));
+                                            rejectDismissed = null;
+                                        }
+                                    })
+                                ).catch(() => null);
+                            }
+
+                            const showPromise = Promise.resolve(AdMob.showRewardVideoAd({ adId }))
+                                .then((rewardItem) => {
+                                    if (rewardItem) markRewardEarned(rewardItem);
+                                    return rewardItem;
+                                })
+                                .catch((showErr) => {
+                                    if (rejectDismissed) {
+                                        rejectDismissed(showErr);
+                                        rejectDismissed = null;
+                                    }
+                                    throw showErr;
+                                });
+
+                            if (dismissHandle) {
+                                // showPromise hatası dismissedPromise üzerinden yakalandığı için unhandled rejection'ı önle
+                                showPromise.catch(() => {});
+                                await withTimeout(dismissedPromise, 120000);
+                                // Android onResume köprü gecikmesine karşı kısa ödül yakalama penceresi
+                                if (!earnedReward) {
+                                    await Promise.race([
+                                        rewardSignalPromise,
+                                        new Promise((r) => setTimeout(r, 600))
+                                    ]);
+                                }
+                            } else {
+                                const rewardItem = await withTimeout(showPromise, 120000);
+                                if (rewardItem) earnedReward = true;
+                            }
+                        } finally {
+                            cleanupListeners();
+                        }
+
                         if (this._activeSessionId !== sessionId) return;
-                        if (rewardItem) {
-                            this.onAdClosed(true, onReward);
+                        this._activeSessionId = null;
+                        // Bir sonraki tıklama için arka planda yeni reklamı hızlıca ön-yükle
+                        setTimeout(() => this.preloadRewardedAd(rewardPlacement), 400);
+                        if (earnedReward) {
+                            this.onAdClosed(true, safeOnReward);
                             return;
                         } else {
                             this.onAdClosed(false, null);
@@ -22054,22 +22838,34 @@
                         }
                     } catch(adMobErr) {
                         console.warn('[AdGuard] Native Rewarded failed/timeout:', adMobErr);
+                        this._rewardedReady = false;
+                        this._preparedAdId = null;
                         if (this._activeSessionId !== sessionId) return;
-                        // Native cihazda reklam yüklenemezse kullanıcıyı kilitlemeden güvenli çıkış yap
-                        const isNative = window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform();
+                        this._activeSessionId = null;
+                        setTimeout(() => this.preloadRewardedAd(rewardPlacement), 3000);
                         if (isNative) {
+                            const rawCode = (adMobErr && (adMobErr.code !== undefined ? adMobErr.code : adMobErr.message)) || 'ERR';
+                            const shortCode = String(rawCode).slice(0, 24);
                             this.onAdClosed(false, null);
-                            showToast("⚠️ Reklam şu an hazır değil, lütfen tekrar dene veya kapat.", "error");
+                            showToast(`⚠️ Reklam şu an hazır değil (${shortCode}), lütfen tekrar dene.`, "error");
                             if (typeof onCancelOrFail === 'function') onCancelOrFail();
                             return;
                         }
                     }
+                } else if (isNative) {
+                    // NATIVE CİHAZDA ASLA SİMÜLE REKLAM ÇALIŞMAZ — GERÇEK HATA DÖNER VE ÖDÜL VERİLMEZ!
+                    this._activeSessionId = null;
+                    this.onAdClosed(false, null);
+                    showToast("⚠️ Reklam servisi henüz hazır değil (INIT), lütfen tekrar dene.", "error");
+                    if (typeof onCancelOrFail === 'function') onCancelOrFail();
+                    return;
                 }
 
-                // Web / Simulator Fallback (sadece web önizlemede)
+                // Web / Tarayıcı Önizleme Fallback (yalnızca native olmayan web ortamında)
                 this.renderSimulatedAdOverlay(rewardTitle, 3, true, () => {
                     if (this._activeSessionId !== sessionId) return;
-                    this.onAdClosed(true, onReward);
+                    this._activeSessionId = null;
+                    this.onAdClosed(true, safeOnReward);
                 }, onCancelOrFail);
             },
 
@@ -22147,10 +22943,12 @@
             };
             window.AdGuard.showRewardedAd("EKSTRA +5 HAMLE KAZAN", () => {
                 resetBtn();
+                if ((levelAdMovesUsedCount || 0) >= MAX_LEVEL_AD_VIDEOS) return;
                 levelAdMovesUsedCount = (levelAdMovesUsedCount || 0) + 1;
                 const rem = Math.max(0, MAX_LEVEL_AD_VIDEOS - levelAdMovesUsedCount);
                 executeClutchRecovery(5, `⚡ +5 VİDEO HAMLESİ! (Kalan Hak: ${rem}/${MAX_LEVEL_AD_VIDEOS}) ⚡`);
                 saveActiveMatchSession();
+                if (typeof saveGame === 'function') saveGame();
             }, 'extra_move', resetBtn);
         }
 
@@ -22160,28 +22958,31 @@
             if (btn) btn.dataset.adLoading = 'true';
             triggerHaptic('light');
 
+            const unlockBtn = () => {
+                if (btn) btn.dataset.adLoading = 'false';
+            };
+
             if (gameState && (gameState.hasPurchasedNoAds || gameState.noAds)) {
                 gameState.defeatBonusMoves = 2;
                 saveGame();
                 closeModal('modal-defeat');
-                if (btn) btn.dataset.adLoading = 'false';
+                unlockBtn();
                 showToast("👑 VIP Reklamsız: Sonraki oyuna +2 Ekstra Hamle uygulandı!", "success");
                 restartCurrentLevel();
                 return;
             }
 
             window.AdGuard.showRewardedAd("+2 EKSTRA HAMLE KAZAN", () => {
-                closeModal('modal-defeat');
-                if (btn) btn.dataset.adLoading = 'false';
-                gameState.defeatBonusMoves = 2;
-                saveGame();
-                showToast(t('toast_reward_streak_bonus'), "success");
-                restartCurrentLevel();
-            }, 'extra_move');
-
-            setTimeout(() => {
-                if (btn) btn.dataset.adLoading = 'false';
-            }, 3000);
+                try {
+                    closeModal('modal-defeat');
+                    gameState.defeatBonusMoves = 2;
+                    saveGame();
+                    showPostAdToast(t('toast_reward_streak_bonus'), "success");
+                    restartCurrentLevel();
+                } finally {
+                    unlockBtn();
+                }
+            }, 'extra_move', unlockBtn);
         }
 
         function watchAdForFreeLife() {
@@ -22204,15 +23005,32 @@
                 return;
             }
 
+            const btn = document.getElementById('btn-lives-reward-ad');
+            if (btn && (btn.disabled || btn.dataset.adLoading === 'true')) return;
+            if (btn) {
+                btn.dataset.adLoading = 'true';
+                btn.disabled = true;
+            }
+            const unlockBtn = () => {
+                if (btn) {
+                    btn.dataset.adLoading = 'false';
+                    btn.disabled = false;
+                }
+            };
+
             window.AdGuard.showRewardedAd("+1 KUTSAL CAN & +15 ALTIN KAZAN", () => {
-                gameState.energy = Math.min(maxE, (gameState.energy || 0) + 1);
-                gameState.gold = (gameState.gold || 0) + 15;
-                gameState.lastEnergyUpdate = Date.now();
-                saveGame();
-                syncAllHUDs();
-                closeModal('modal-out-of-lives');
-                showToast("❤️ +1 Kutsal Can & 🪙 +15 Altın Eklendi! Olimpos seni bekliyor.", "success");
-            });
+                try {
+                    gameState.energy = Math.min(maxE, (gameState.energy || 0) + 1);
+                    gameState.gold = (gameState.gold || 0) + 15;
+                    gameState.lastEnergyUpdate = Date.now();
+                    saveGame();
+                    syncAllHUDs();
+                    closeModal('modal-out-of-lives');
+                    showPostAdToast("❤️ +1 Kutsal Can & 🪙 +15 Altın Eklendi! Olimpos seni bekliyor.", "success");
+                } finally {
+                    unlockBtn();
+                }
+            }, 'life', unlockBtn);
         }
 
         function watchAdForLifeOrSpeedup() {
@@ -22222,6 +23040,82 @@
         var lastVictoryEarnedGold = 0;
         var lastVictoryEarnedGems = 0;
 
+        function watchAdForDefeatLastLife() {
+            const btn = document.getElementById('btn-defeat-last-life-ad');
+            if (window._defeatLastLifeAdUsed) return;
+            if (btn && (btn.disabled || btn.dataset.adLoading === 'true')) return;
+            if (btn) btn.dataset.adLoading = 'true';
+            triggerHaptic('light');
+
+            const unlockBtn = () => {
+                if (btn) btn.dataset.adLoading = 'false';
+            };
+
+            window.AdGuard.showRewardedAd("❤️ +1 KUTSAL CAN KAZAN", () => {
+                try {
+                    const maxE = (gameState && gameState.maxEnergy) || 5;
+                    window._defeatLastLifeAdUsed = true;
+                    gameState.energy = Math.min(maxE, (gameState.energy || 0) + 1);
+                    gameState.lastEnergyUpdate = Date.now();
+                    saveGame();
+                    syncAllHUDs();
+                    if (typeof sfxVictory === 'function') sfxVictory();
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.innerHTML = '<span>✅ +1 KUTSAL CAN KAZANILDI!</span>';
+                        btn.style.opacity = '0.7';
+                        btn.style.background = '#475569';
+                    }
+                    showPostAdToast("❤️ Tebrikler! Tek seferlik +1 Kutsal Can hesabına eklendi!", "success");
+                } finally {
+                    unlockBtn();
+                }
+            }, 'life', unlockBtn);
+        }
+
+        function watchAdForVictoryExtraLife() {
+            const btn = document.getElementById('btn-victory-extra-life-ad');
+            if (typeof ensureDailyHubData === 'function') ensureDailyHubData();
+            const todayStr = new Date().toDateString();
+            if (gameState && gameState.dailyHub && gameState.dailyHub.victoryLifeAdDate === todayStr) {
+                showToast("⏳ Günlük +1 Can hakkını bugün zaten kullandın. Yarın yenilenecek!", "info");
+                return;
+            }
+            if ((gameState.energy || 0) > 1) {
+                showToast("❤️ Bu hak yalnızca canın 1'e düştüğünde kullanılabilir.", "info");
+                return;
+            }
+            if (btn && (btn.disabled || btn.dataset.adLoading === 'true')) return;
+            if (btn) btn.dataset.adLoading = 'true';
+            triggerHaptic('light');
+
+            const unlockBtn = () => {
+                if (btn) btn.dataset.adLoading = 'false';
+            };
+
+            window.AdGuard.showRewardedAd("❤️ GÜNLÜK +1 EK CAN KAZAN", () => {
+                try {
+                    if (typeof ensureDailyHubData === 'function') ensureDailyHubData();
+                    const maxE = (gameState && gameState.maxEnergy) || 5;
+                    gameState.dailyHub.victoryLifeAdDate = new Date().toDateString();
+                    gameState.energy = Math.min(maxE, (gameState.energy || 0) + 1);
+                    gameState.lastEnergyUpdate = Date.now();
+                    saveGame();
+                    syncAllHUDs();
+                    if (typeof sfxVictory === 'function') sfxVictory();
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.innerHTML = '<span>✅ +1 CAN KAZANILDI (Bugünkü Hak Kullanıldı)</span>';
+                        btn.style.opacity = '0.7';
+                        btn.style.background = '#475569';
+                    }
+                    showPostAdToast("❤️ Tebrikler! +1 Ek Can hesabına eklendi! (Günlük 1/1 kullanıldı)", "success");
+                } finally {
+                    unlockBtn();
+                }
+            }, 'life', unlockBtn);
+        }
+
         function watchAdToDoubleVictoryRewards() {
             const btn = document.getElementById('btn-victory-double-ad');
             if (btn && (btn.disabled || btn.dataset.adLoading === 'true')) return;
@@ -22230,50 +23124,48 @@
 
             const goldEarned = lastVictoryEarnedGold || 150;
             const gemsEarned = lastVictoryEarnedGems || 3;
+            const bonusScore = Math.max(0, Math.round(gameScore || 0));
 
-            if (gameState.noAds) {
-                gameState.gold = (gameState.gold || 0) + goldEarned;
-                gameState.gems = (gameState.gems || 0) + gemsEarned;
-                saveGame();
-                syncAllHUDs();
-                const goldEl = document.getElementById('victory-gold');
-                const gemsEl = document.getElementById('victory-gems');
-                if (goldEl) goldEl.innerText = (goldEarned * 2).toLocaleString();
-                if (gemsEl) gemsEl.innerText = (gemsEarned * 2).toLocaleString();
-                if (btn) {
-                    btn.disabled = true;
-                    btn.dataset.adLoading = 'false';
-                    btn.innerText = "👑 VIP: 2X ÖDÜL KATLANDI!";
-                    btn.style.opacity = '0.7';
-                    btn.style.background = '#475569';
+            const unlockBtn = () => {
+                if (btn) btn.dataset.adLoading = 'false';
+            };
+
+            window.AdGuard.showRewardedAd("2X ZAFER PUANI & ÖDÜL KATLAMA", () => {
+                try {
+                    if (bonusScore > 0) {
+                        gameScore = (gameScore || 0) + bonusScore;
+                        if (gameState) {
+                            gameState.weeklyLeagueScore = (gameState.weeklyLeagueScore || 0) + bonusScore;
+                            gameState.weeklyScore = (gameState.weeklyScore || 0) + bonusScore;
+                            gameState.monthlyScore = (gameState.monthlyScore || 0) + bonusScore;
+                            gameState.totalScore = (gameState.totalScore || 0) + bonusScore;
+                        }
+                        if (typeof syncScoreToLeaderboard === 'function') {
+                            syncScoreToLeaderboard(gameState.totalScore);
+                        }
+                        const scoreEl = document.getElementById('victory-score');
+                        if (scoreEl) scoreEl.innerText = gameScore.toLocaleString();
+                    }
+                    gameState.gold = (gameState.gold || 0) + goldEarned;
+                    gameState.gems = (gameState.gems || 0) + gemsEarned;
+                    saveGame();
+                    syncAllHUDs();
+                    const goldEl = document.getElementById('victory-gold');
+                    const gemsEl = document.getElementById('victory-gems');
+                    if (goldEl) goldEl.innerText = (goldEarned * 2).toLocaleString();
+                    if (gemsEl) gemsEl.innerText = (gemsEarned * 2).toLocaleString();
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.innerText = "✅ 2X PUAN & ÖDÜL KAZANILDI!";
+                        btn.style.opacity = '0.7';
+                        btn.style.background = '#475569';
+                    }
+                    spawnFloatingCombo(`✨ 2X ZAFER PUANI & ÖDÜL!\n+${bonusScore.toLocaleString()} ⭐ • +${goldEarned} 🪙`);
+                    showPostAdToast(`✨ 2X Zafer Katlandı! +${bonusScore.toLocaleString()} Puan, +${goldEarned} Altın, +${gemsEarned} Elmas!`, "success");
+                } finally {
+                    unlockBtn();
                 }
-                showToast(`👑 VIP Reklamsız: +${goldEarned} Altın ve +${gemsEarned} Elmas eklendi!`, "success");
-                return;
-            }
-
-            window.AdGuard.showRewardedAd("2X ZAFER ÖDÜLÜ KATLAMA", () => {
-                gameState.gold = (gameState.gold || 0) + goldEarned;
-                gameState.gems = (gameState.gems || 0) + gemsEarned;
-                saveGame();
-                syncAllHUDs();
-                const goldEl = document.getElementById('victory-gold');
-                const gemsEl = document.getElementById('victory-gems');
-                if (goldEl) goldEl.innerText = (goldEarned * 2).toLocaleString();
-                if (gemsEl) gemsEl.innerText = (gemsEarned * 2).toLocaleString();
-                if (btn) {
-                    btn.disabled = true;
-                    btn.dataset.adLoading = 'false';
-                    btn.innerText = "✅ 2X ÖDÜL KAZANILDI!";
-                    btn.style.opacity = '0.7';
-                    btn.style.background = '#475569';
-                }
-                spawnFloatingCombo(`✨ 2X ZAFER ÖDÜLÜ!\n+${goldEarned} 🪙 • +${gemsEarned} 💎`);
-                showToast(t('toast_reward_double_victory', { gold: goldEarned, gems: gemsEarned }), "success");
-            }, 'coins');
-
-            setTimeout(() => {
-                if (btn && !btn.disabled) btn.dataset.adLoading = 'false';
-            }, 3000);
+            }, 'coins', unlockBtn);
         }
 
 
@@ -22493,21 +23385,24 @@
                 booster_ares_name: "Ares'in Gazabı",
                 booster_ares_desc: "En yaygın renkteki tüm taşları patlatır.",
                 store_victory_rewards: "Zafer Ödülleri",
-                store_gold_180: "180 Altın",
+                store_gold_180: "225 Altın",
                 store_small_pouch: "Küçük Kese",
-                store_gold_400: "400 Altın",
+                store_gold_400: "500 Altın",
                 store_gods_trio: "Tanrılar Üçlüsü",
                 store_gods_trio_desc: "1x Şimşek, Kasırga, Kalkan",
-                store_cat3_title: "⚡ 3. ÖZEL AVANTAJLAR & PREMIUM",
+                store_cat_boosters_title: "2. OLİMPOS GÜÇLENDİRİCİLERİ",
+                store_cat_gems_title: "💎 3. KUTSAL ELMAS PAZARI",
+                store_cat4_title: "⚡ 4. ÖZEL AVANTAJLAR & PREMIUM",
+                store_cat3_title: "⚡ 4. ÖZEL AVANTAJLAR & PREMIUM",
                 store_restore_btn: "Geri Yükle",
                 store_special_offer: "ÖZEL TEKLİF",
                 store_starter_name: "⚡ Başlangıç Destek Paketi",
-                store_starter_desc: "250 💎 + 2.500 💰 + 2x Şimşek + 2x Kalkan",
-                store_starter_bonus: "+ 2 Saat Sınırsız Can",
+                store_starter_desc: "15 💎 + 2x Şimşek + 2x Kalkan",
+                store_starter_bonus: "+ Tam Can Yenileme (Tek Seferlik)",
                 store_noads_name: "🚫 Reklamsız Macera Pass",
                 store_noads_desc: "Kalıcı kesintisiz oyun deneyimi",
                 store_gemchest_name: "💎 Kutsal Elmas Sandığı",
-                store_gemchest_desc: "250 Kutsal Elmas + 1x Zeus Şimşeği",
+                store_gemchest_desc: "25 Kutsal Elmas + 1x Zeus Şimşeği",
                 gameplay_altar_title: "ARKENYA KADİM SUNAĞI",
                 gameplay_plinth_title: "OLİMPOS MÜHÜRLERİ",
                 reset_confirm_btn: "🔥 EVET, HER ŞEYİ SIFIRLA",
@@ -22585,7 +23480,7 @@
                 store_ad_chest_title: "+50 Altın Sandığı",
                 store_ad_chest_desc: "50 💰 Altın (Günde 3 Kez: 150 💰)",
                 store_quests_title: "Günlük Görev Sandığı",
-                store_quests_desc: "3 Görevi tamamla: <b>+150 💰, +5 💎, +1 Athena 🛡️</b> kazan!",
+                store_quests_desc: "3 Görevi tamamla: <b>+35 💰, +2 💎, +1 Athena 🛡️</b> kazan!",
                 btn_quests: "GÖREVLER ➔",
                 store_guidance_text: "Bölümleri tamamlayarak kazandığın <b>Altın</b> ve <b>Elmaslar</b> ile güçlendirici kuşanabilirsin.",
                 store_item_zeus_title: "⚡ Zeus'un Şimşeği",
@@ -22596,8 +23491,8 @@
                 store_item_athena_desc: "Mevcut oyuna +5 ek hamle verir.",
                 store_item_ares_title: "💥 Ares'in Gazabı (Süpernova)",
                 store_item_ares_desc: "Tüm eş renkteki taşları tekte patlatır.",
-                store_item_nectar_title: "🧪 Nektar İksiri (5 Can)",
-                store_item_nectar_desc: "Tüm canlarını (5/5) anında yeniler.",
+                store_item_nectar_title: "❤️ +1 Kutsal Can",
+                store_item_nectar_desc: "Canın eksildiğinde +1 Can ekler (100 💎 veya Video).",
                 store_item_500g_title: "500 Altın",
                 store_item_500g_desc: "Küçük Kese",
                 store_item_1200g_title: "1.200 Altın",
@@ -22835,20 +23730,24 @@
                 booster_ares_name: "Wrath of Ares",
                 booster_ares_desc: "Detonates all gems of the most common color on the board.",
                 store_victory_rewards: "Victory Rewards",
-                store_gold_180: "180 Gold",
+                store_gold_180: "225 Gold",
                 store_small_pouch: "Small Pouch",
-                store_gold_400: "400 Gold",
+                store_gold_400: "500 Gold",
                 store_gods_trio: "Trio of the Gods",
                 store_gods_trio_desc: "1x Bolt, Whirlwind, Shield",
-                store_cat3_title: "⚡ 3. SPECIAL OFFERS & PREMIUM",
+                store_cat_boosters_title: "2. OLYMPUS BOOSTERS",
+                store_cat_gems_title: "💎 3. SACRED GEM MARKET",
+                store_cat4_title: "⚡ 4. SPECIAL OFFERS & PREMIUM",
+                store_cat3_title: "⚡ 4. SPECIAL OFFERS & PREMIUM",
                 store_restore_btn: "Restore",
                 store_special_offer: "SPECIAL OFFER",
                 store_starter_name: "⚡ Starter Support Pack",
-                store_starter_desc: "250 💎 + 2,500 💰 + 2x Bolt + 2x Shield",
-                store_starter_bonus: "+ 2 Hours Unlimited Lives",
+                store_starter_desc: "15 💎 + 2x Bolt + 2x Shield",
+                store_starter_bonus: "+ Full Life Refill (One-Time)",
                 store_noads_name: "🚫 Ad-Free Adventure Pass",
                 store_noads_desc: "Permanent uninterrupted gameplay experience",
                 store_gemchest_name: "💎 Sacred Gem Chest",
+                store_gemchest_desc: "25 Sacred Gems + 1x Zeus Bolt",
                 store_gemchest_desc: "250 Sacred Gems + 1x Zeus Bolt",
                 gameplay_altar_title: "ANCIENT ALTAR OF ARKENYA",
                 gameplay_plinth_title: "SEALS OF OLYMPUS",
@@ -23058,7 +23957,7 @@
                 store_ad_chest_title: "+50 Gold Chest",
                 store_ad_chest_desc: "50 💰 Gold (3x Daily: 150 💰)",
                 store_quests_title: "Daily Quest Chest",
-                store_quests_desc: "Complete 3 Quests: Earn <b>+150 💰, +5 💎, +1 Athena 🛡️</b>!",
+                store_quests_desc: "Complete 3 Quests: Earn <b>+35 💰, +2 💎, +1 Athena 🛡️</b>!",
                 btn_quests: "QUESTS ➔",
                 store_guidance_text: "Equip sacred boosters with <b>Gold</b> and <b>Gems</b> earned by completing stages.",
                 store_item_zeus_title: "⚡ Zeus's Lightning",
@@ -23069,8 +23968,8 @@
                 store_item_athena_desc: "Grants +5 extra moves to current stage.",
                 store_item_ares_title: "💥 Ares's Wrath (Supernova)",
                 store_item_ares_desc: "Detonates all gems of the matching color.",
-                store_item_nectar_title: "🧪 Nectar Elixir (5 Lives)",
-                store_item_nectar_desc: "Instantly refills all lives (5/5).",
+                store_item_nectar_title: "❤️ +1 Sacred Life",
+                store_item_nectar_desc: "Adds +1 Life when below max (100 💎 or Video).",
                 store_item_500g_title: "500 Gold",
                 store_item_500g_desc: "Small Pouch",
                 store_item_1200g_title: "1,200 Gold",
@@ -23255,13 +24154,7 @@
             if (typeof gameState === 'object' && gameState) {
                 gameState.language = targetLang;
             }
-            if (targetLang === 'en' && typeof window !== 'undefined' && !window.NARRATOR_AUDIO_BASE64_EN && !window._enAudioLoading) {
-                window._enAudioLoading = true;
-                const sc = document.createElement('script');
-                sc.src = 'Assets/audio/narrator_audio_data_en.js';
-                sc.async = true;
-                document.head.appendChild(sc);
-            }
+            // Bellek optimizasyonu: 5.5MB EN base64 paketi yerine Assets/audio/*_en.wav dosyalari gerektiginde calinir.
             try {
                 localStorage.setItem('arkenya_language', targetLang);
             } catch(e) {}
