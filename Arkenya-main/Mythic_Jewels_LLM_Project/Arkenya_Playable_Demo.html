@@ -6199,6 +6199,8 @@
 </style>
     <!-- Stüdyo Kalitesinde Çift Dilli (TR & EN) Kahraman & Anlatıcı Ses Paketi (Android Case-Sensitive Assets + Fallback) -->
     <!-- Google Play 2027 Bellek Optimizasyonu: 8MB base64 ses paketi acilista yuklenmez; sesler Assets/audio/ altindan ihtiyaca gore akar -->
+    <link rel="stylesheet" href="css/map-visual-v2.css">
+    <link rel="stylesheet" href="css/board-vfx-v2.css">
         </head>
 <body class="mainmenu-view">
 
@@ -12440,6 +12442,9 @@
                     if (gridEl && gridEl.children.length === 0) {
                         initGrid(); setTimeout(applyWinStreakBonuses, 400);
                     }
+                    if (window.ArkenyaBoardVFX && typeof window.ArkenyaBoardVFX.refreshLayout === 'function') {
+                        requestAnimationFrame(window.ArkenyaBoardVFX.refreshLayout);
+                    }
                 }
             }
             
@@ -15201,6 +15206,9 @@
             updateGameplayPowerups();
 
             initGrid();
+            if (window.ArkenyaBoardVFX && typeof window.ArkenyaBoardVFX.refreshLayout === 'function') {
+                requestAnimationFrame(window.ArkenyaBoardVFX.refreshLayout);
+            }
             if (applyPreGameBomb && Array.isArray(specialGrid) && specialGrid[2]) {
                 const bombR = (lvl <= 5) ? 1 : 2;
                 const bombC = (lvl <= 5) ? 1 : 2;
@@ -16119,9 +16127,11 @@
                 let affectedCells = new Set();
                 affectedCells.add(`${r1},${c1}`);
                 affectedCells.add(`${r2},${c2}`);
+                const dualDalgalar = [];
 
                 // CASE 1: COLOR BOMB + COLOR BOMB (Full Board Cataclysm - Juicy Match Dimming)
                 if (s1 === 'color_bomb' && s2 === 'color_bomb') {
+                    dualDalgalar.push({ kind: 'olympus_apocalypse', r: r2, c: c2 });
                     spawnFloatingCombo(t('combo_olympus_apocalypse'));
                     triggerScreenShake('heavy');
                     triggerHaptic('heavy');
@@ -16159,10 +16169,12 @@
                     let count = 0;
                     const spawnedRows = new Set();
                     const spawnedCols = new Set();
+                    const dualColorTargets = [];
                     for (let r = 0; r < 8; r++) {
                         for (let c = 0; c < 8; c++) {
                             if (gridData[r][c] === targetColor || (r === cbPos.r && c === cbPos.c) || (r === spPos.r && c === spPos.c)) {
                                 affectedCells.add(`${r},${c}`);
+                                dualColorTargets.push({ r, c });
                                 count++;
                                 if (spType === 'bomb') {
                                     for (let dr = -1; dr <= 1; dr++) {
@@ -16189,9 +16201,11 @@
                             }
                         }
                     }
+                    dualDalgalar.push({ kind: spType === 'bomb' ? 'bomb_storm' : 'lightning_rain', r: r2, c: c2, cells: dualColorTargets });
                 }
                 // CASE 3: BOMB + BOMB (Massive 5x5 explosion)
                 else if (s1 === 'bomb' && s2 === 'bomb') {
+                    dualDalgalar.push({ kind: 'mega_bomb', r: r2, c: c2, radius: 2 });
                     spawnFloatingCombo(t('combo_mega_titan_bomb'));
                     triggerScreenShake();
                     triggerHaptic('heavy');
@@ -16207,6 +16221,7 @@
                 }
                 // CASE 4: BOMB + LINE BLASTER (3 Rows + 3 Columns Mega Cross Blast)
                 else if ((s1 === 'bomb' && (s2 === 'line_h' || s2 === 'line_v')) || (s2 === 'bomb' && (s1 === 'line_h' || s1 === 'line_v'))) {
+                    dualDalgalar.push({ kind: 'wide_cross', r: r2, c: c2 });
                     spawnFloatingCombo(t('combo_twin_lightning_wave'));
                     triggerScreenShake();
                     triggerHaptic('heavy');
@@ -16233,6 +16248,7 @@
                 }
                 // CASE 5: LINE BLASTER + LINE BLASTER (Cross Blast: Full Row + Full Column)
                 else if ((s1 === 'line_h' || s1 === 'line_v') && (s2 === 'line_h' || s2 === 'line_v')) {
+                    dualDalgalar.push({ kind: 'line_cross', r: r2, c: c2 });
                     spawnFloatingCombo(t('combo_diagonal_lightning'));
                     triggerScreenShake();
                     triggerHaptic('medium');
@@ -16283,6 +16299,26 @@
                         }, idx * 70);
                     }
                 });
+
+                // Read-only Efekt snapshot BEFORE Batch 3 state cleanup
+                if (typeof window.emitBoardEfekt === 'function') {
+                    const dualSnap = popArray.map(pos => ({
+                        r: pos.r,
+                        c: pos.c,
+                        color: gridData[pos.r] ? gridData[pos.r][pos.c] : null,
+                        special: specialGrid[pos.r] ? specialGrid[pos.r][pos.c] : null
+                    }));
+                    window.emitBoardEfekt({
+                        tur: window._stageMovesMade || 0,
+                        kaynak: 'dual',
+                        merkez: { r: r2, c: c2 },
+                        hedefler: dualSnap,
+                        silinenler: dualSnap,
+                        olusanlar: [],
+                        dalgalar: dualDalgalar,
+                        bitisMs: performance.now() + 260
+                    });
+                }
 
                 // Batch 3: State cleanup
                 popArray.forEach(pos => {
@@ -16365,8 +16401,8 @@
             const cell1 = cells[idx1];
             const cell2 = cells[idx2];
             
-            // Calculate translation dynamically with exact cell width
-            const cellWidth = (cell1 && (cell1.clientWidth || cell1.offsetWidth)) ? (cell1.clientWidth || cell1.offsetWidth) : 48;
+            // Calculate translation dynamically with cached boardMetrics (zero layout read when V2 active)
+            const cellWidth = (window.__boardMetrics && window.__boardMetrics.cellStep) ? window.__boardMetrics.cellStep : ((cell1 && (cell1.clientWidth || cell1.offsetWidth)) ? (cell1.clientWidth || cell1.offsetWidth) : 48);
             const dx = (c2 - c1) * cellWidth;
             const dy = (r2 - r1) * cellWidth;
             
@@ -16452,11 +16488,13 @@
 
                 let destroyedCount = 1;
                 const wrathTargets = [];
+                const wrathSnap = [];
                 for (let r = 0; r < 8; r++) {
                     for (let c = 0; c < 8; c++) {
                         if (gridData[r][c] === targetColor || (specialGrid[r] && specialGrid[r][c] === 'color_bomb')) {
                             destroyedCount++;
                             wrathTargets.push({ r, c });
+                            wrathSnap.push({ r, c, color: gridData[r][c], special: specialGrid[r] ? specialGrid[r][c] : null });
                             if (typeof highlightBlastCell === 'function') highlightBlastCell(r, c, '#fde047', 20);
                             const idx = r * 8 + c;
                             if (cells[idx]) cells[idx].classList.add('exploding');
@@ -16464,6 +16502,18 @@
                             if (specialGrid[r]) specialGrid[r][c] = null;
                         }
                     }
+                }
+                if (typeof window.emitBoardEfekt === 'function') {
+                    window.emitBoardEfekt({
+                        tur: window._stageMovesMade || 0,
+                        kaynak: 'direct',
+                        merkez: { r: bombPos.r, c: bombPos.c },
+                        hedefler: wrathSnap,
+                        silinenler: [{ r: bombPos.r, c: bombPos.c, color: null, special: 'color_bomb' }].concat(wrathSnap),
+                        olusanlar: [],
+                        dalgalar: [{ kind: 'color_rays', r: bombPos.r, c: bombPos.c, cells: wrathSnap }],
+                        bitisMs: performance.now() + 260
+                    });
                 }
 
                 const stageGemVal = getStageMathematicalGemValue(gameState ? gameState.currentPlayingLevel : 1);
@@ -17080,11 +17130,14 @@
                 let maxHapticLevel = 'none';
 
                 let queue = [...cellsToProcess];
+                const bfsWaves = [];
+                const nyraExtraKeys = new Set();
                 while (queue.length > 0) {
                     const curr = queue.shift();
                     const spec = specialGrid[curr.r] ? specialGrid[curr.r][curr.c] : null;
 
                     if (spec === 'line_h') {
+                        bfsWaves.push({ kind: 'line_h', r: curr.r, c: curr.c, delayMs: Math.min(120, bfsWaves.length * 45) });
                         if (!triggeredSfxLaser) {
                             sfxLaser();
                             triggeredSfxLaser = true;
@@ -17101,6 +17154,7 @@
                             }
                         }
                     } else if (spec === 'line_v') {
+                        bfsWaves.push({ kind: 'line_v', r: curr.r, c: curr.c, delayMs: Math.min(120, bfsWaves.length * 45) });
                         if (!triggeredSfxLaser) {
                             sfxLaser();
                             triggeredSfxLaser = true;
@@ -17128,6 +17182,7 @@
                         spawnMythicShockwaveRing(curr.r, curr.c, '#ff7a00');
                         spawnElementalImpactVfx('fire', curr.r, curr.c);
                         const bombRadius = (comboMultiplier >= 3) ? 2 : 1; // Kombo x3+ anında 5x5 geniş patlama!
+                        bfsWaves.push({ kind: bombRadius >= 2 ? 'mega_bomb' : 'bomb', r: curr.r, c: curr.c, radius: bombRadius, delayMs: Math.min(120, bfsWaves.length * 45) });
                         if (typeof spawnTitanBombCrossVfx === 'function') {
                             spawnTitanBombCrossVfx(curr.r, curr.c, bombRadius);
                         }
@@ -17189,6 +17244,7 @@
                         }
                         // NYRA PASİFİ: Prizma Parlaması (Renk Küresi ekstra 4 rastgele taşı da siler)
                         const curActiveHero = (gameState && gameState.selectedHero && HEROES[gameState.selectedHero]) ? gameState.selectedHero : 'arkenya';
+                        const nyraWaveCells = orbTargets.map(t => ({ r: t.r, c: t.c, extra: false }));
                         if (curActiveHero === 'nyra') {
                             let extraPops = 0;
                             for (let r = 0; r < 8 && extraPops < 4; r++) {
@@ -17196,11 +17252,14 @@
                                     const key = `${r},${c}`;
                                     if (gridData[r][c] && !allPops.has(key)) {
                                         allPops.add(key);
+                                        nyraExtraKeys.add(key);
+                                        nyraWaveCells.push({ r, c, extra: true });
                                         extraPops++;
                                     }
                                 }
                             }
                         }
+                        bfsWaves.push({ kind: 'color_rays', r: curr.r, c: curr.c, cells: nyraWaveCells, delayMs: Math.min(120, bfsWaves.length * 45) });
                     }
                 }
 
@@ -17268,6 +17327,27 @@
                             spawnLockBreakParticles(leadPos.r, leadPos.c, cellW, cellH);
                         }
                     }
+                }
+
+                // Read-only Efekt snapshot BEFORE Batch 3 state cleanup
+                if (typeof window.emitBoardEfekt === 'function') {
+                    const popSnap = finalPopArray.map(pos => ({
+                        r: pos.r,
+                        c: pos.c,
+                        color: gridData[pos.r] ? gridData[pos.r][pos.c] : null,
+                        special: specialGrid[pos.r] ? specialGrid[pos.r][pos.c] : null,
+                        extra: nyraExtraKeys.has(`${pos.r},${pos.c}`)
+                    }));
+                    window.emitBoardEfekt({
+                        tur: window._stageMovesMade || 0,
+                        kaynak: bfsWaves.length > 0 ? 'chain' : 'match',
+                        merkez: newSpecials[0] ? { r: newSpecials[0].r, c: newSpecials[0].c } : (finalPopArray[0] || null),
+                        hedefler: popSnap,
+                        silinenler: popSnap,
+                        olusanlar: newSpecials.map(ns => ({ r: ns.r, c: ns.c, color: ns.gemType, special: ns.special })),
+                        dalgalar: bfsWaves,
+                        bitisMs: performance.now() + 220
+                    });
                 }
 
                 // Batch 3: State cleanup
@@ -24714,5 +24794,7 @@
         🎉 Güncelleme Hazır! Yeniden Başlatmak İçin Dokun
     </div>
 
+    <script src="js/map-visual-v2.js"></script>
+    <script src="js/board-vfx-v2.js" defer></script>
 </body>
 </html>

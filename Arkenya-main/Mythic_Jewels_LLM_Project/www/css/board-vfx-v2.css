@@ -1,0 +1,400 @@
+/* ============================================================================
+ * ARKENYA — Change 2: Responsive 8x8 Square Board, 3x3 WebP Atlas & Canvas VFX
+ * Scoped strictly under body.board-v2 so disabling flag or atlas failure
+ * falls back cleanly to legacy v1.0.14 visuals with zero motor impact.
+ * ============================================================================ */
+
+:root {
+    --board-v2-atlas-url: url('../Assets/Art/gems_atlas_3x3_v2.webp');
+    --board-v2-well: #081B31;
+    --board-v2-tile-a: #0D2A43;
+    --board-v2-tile-b: #102E46;
+    --board-v2-divider: #26465C;
+    --board-v2-gold: #D6B367;
+    --board-v2-gold-hi: #FFE48A;
+    --board-v2-gold-dark: #604423;
+    --board-v2-size: min(560px, calc(100vw - 24px), calc(100dvh - 250px));
+}
+
+/* Canvas hidden unless board-v2 is active */
+.board-vfx-canvas {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none !important;
+    z-index: 290;
+    border-radius: 12px;
+    touch-action: none;
+}
+
+body.board-v2 .board-vfx-canvas {
+    display: block;
+}
+
+/* Suppress redundant legacy DOM particle/beam clutter while Canvas VFX is active
+ * (DOM node #particle-overlay stays in DOM so motor code never breaks) */
+body.board-v2 #particle-overlay {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+/* Prevent full-screen or harsh dimming flash on dual color-bomb cataclysm */
+body.board-v2 #game-grid.cinematic-cataclysm-dim {
+    filter: none !important;
+}
+
+/* ============================================================================
+ * 1. RESPONSIVE 8x8 SQUARE BOARD & ALIGNED ALTAR STRIPS
+ * ============================================================================ */
+body.board-v2 #screen-gameplay .grid-area-wrapper.mythic-shrine-altar {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0 auto;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+body.board-v2 #screen-gameplay .mythic-altar-pediment,
+body.board-v2 #screen-gameplay .mythic-altar-plinth {
+    width: var(--board-v2-size) !important;
+    max-width: var(--board-v2-size) !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(13, 42, 67, 0.96) 0%, rgba(8, 27, 49, 0.98) 100%) !important;
+    border-color: var(--board-v2-gold) !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 228, 138, 0.25) !important;
+}
+
+body.board-v2 #screen-gameplay .mythic-altar-pediment {
+    padding: 4px 10px !important;
+    border-width: 1.5px !important;
+    border-bottom: none !important;
+    border-radius: 10px 10px 0 0 !important;
+}
+
+body.board-v2 #screen-gameplay .mythic-altar-plinth {
+    padding: 3px 10px !important;
+    border-width: 1.5px !important;
+    border-top: none !important;
+    border-radius: 0 0 10px 10px !important;
+}
+
+body.board-v2 #screen-gameplay .altar-title-txt {
+    color: #FFE3A0 !important;
+    letter-spacing: 1.3px;
+}
+
+body.board-v2 #screen-gameplay .plinth-txt {
+    color: #E7D4A3 !important;
+    letter-spacing: 1.3px;
+}
+
+body.board-v2 #screen-gameplay .shrine-corner {
+    display: none;
+}
+
+body.board-v2 #screen-gameplay .onboarding-tip-anchor {
+    width: var(--board-v2-size);
+    max-width: var(--board-v2-size);
+}
+
+body.board-v2 #screen-gameplay .grid-mount-anchor {
+    position: relative !important;
+    display: block !important;
+    width: var(--board-v2-size) !important;
+    height: var(--board-v2-size) !important;
+    margin: 0 auto !important;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+body.board-v2 #screen-gameplay .grid-container#game-grid {
+    display: grid !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 560px !important;
+    max-height: 560px !important;
+    aspect-ratio: 1 / 1 !important;
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(8, minmax(0, 1fr)) !important;
+    gap: 2px !important;
+    padding: clamp(4px, 1.1%, 6px) !important;
+    background: var(--board-v2-well) !important;
+    border: 2px solid var(--board-v2-gold) !important;
+    outline: 2px solid var(--board-v2-gold-dark) !important;
+    outline-offset: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.72), inset 0 0 0 1px var(--board-v2-divider) !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    contain: layout style;
+}
+
+/* Landscape safety (e.g. 840x517) */
+@media (orientation: landscape) and (max-height: 620px) {
+    body.board-v2 #screen-gameplay .grid-area-wrapper.mythic-shrine-altar {
+        height: auto !important;
+        max-height: 100dvh !important;
+    }
+
+    body.board-v2 #screen-gameplay .grid-container#game-grid {
+        max-width: var(--board-v2-size) !important;
+        max-height: var(--board-v2-size) !important;
+        gap: 2px !important;
+        padding: 4px !important;
+    }
+
+    body.board-v2 #screen-gameplay .mythic-altar-pediment,
+    body.board-v2 #screen-gameplay .mythic-altar-plinth {
+        padding: 2px 8px !important;
+    }
+}
+
+/* ============================================================================
+ * 2. CHECKERBOARD TILES & SELECTED CELL OUTLINE
+ * ============================================================================ */
+body.board-v2 #screen-gameplay #game-grid .cell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 6px !important;
+    border: 1px solid var(--board-v2-divider) !important;
+    background: var(--board-v2-tile-a) !important;
+    box-shadow: none !important;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    transition: transform 0.16s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.16s;
+}
+
+/* 8x8 Checkerboard alternating tile well (#102E46) */
+body.board-v2 #screen-gameplay #game-grid .cell:nth-child(16n + 2),
+body.board-v2 #screen-gameplay #game-grid .cell:nth-child(16n + 4),
+body.board-v2 #screen-gameplay #game-grid .cell:nth-child(16n + 6),
+body.board-v2 #screen-gameplay #game-grid .cell:nth-child(16n + 8),
+body.board-v2 #screen-gameplay #game-grid .cell:nth-child(16n + 9),
+body.board-v2 #screen-gameplay #game-grid .cell:nth-child(16n + 11),
+body.board-v2 #screen-gameplay #game-grid .cell:nth-child(16n + 13),
+body.board-v2 #screen-gameplay #game-grid .cell:nth-child(16n + 15) {
+    background: var(--board-v2-tile-b) !important;
+}
+
+/* Selected cell: crisp 2px bright gold outline */
+body.board-v2 #screen-gameplay #game-grid .cell.selected {
+    outline: 2px solid var(--board-v2-gold-hi) !important;
+    outline-offset: -2px !important;
+    border-color: var(--board-v2-gold-hi) !important;
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 228, 138, 0.55), 0 0 10px rgba(255, 228, 138, 0.45) !important;
+    transform: scale(1.03) translateZ(0) !important;
+    z-index: 50 !important;
+}
+
+/* ============================================================================
+ * 3. DECOUPLED 3x3 ATLAS MAPPING (1254x1254, sw=414, sh=414 -> ZERO BLEEDING)
+ *    left = [0, 419, 834]  => X% = [0%, 49.88095%, 99.28571%]
+ *    top  = [0, 418, 832]  => Y% = [0%, 49.76190%, 99.04762%]
+ *    background-size = (1254 / 414) * 100% = 302.89855%
+ *    Scoped to known gem classes so unknown gem types fall back to legacy!
+ * ============================================================================ */
+body.board-v2 #screen-gameplay #game-grid .cell.cell-blue,
+body.board-v2 #screen-gameplay #game-grid .cell.cell-yellow,
+body.board-v2 #screen-gameplay #game-grid .cell.cell-red,
+body.board-v2 #screen-gameplay #game-grid .cell.cell-green,
+body.board-v2 #screen-gameplay #game-grid .cell.cell-purple,
+body.board-v2 #screen-gameplay #game-grid .cell.special-color-bomb,
+body.board-v2 #screen-gameplay #game-grid .cell.special-line-h,
+body.board-v2 #screen-gameplay #game-grid .cell.special-line-v,
+body.board-v2 #screen-gameplay #game-grid .cell.special-bomb {
+    color: transparent !important;
+    text-shadow: none !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+}
+
+/* Base gem palette variables (for special outer ring & mini badge) */
+body.board-v2 #screen-gameplay #game-grid .cell.cell-blue {
+    --gem-base-color: #32b4ff;
+    --gem-base-glow: rgba(50, 180, 255, 0.48);
+    --gem-base-pos: 0% 0%;
+}
+body.board-v2 #screen-gameplay #game-grid .cell.cell-yellow {
+    --gem-base-color: #ffe242;
+    --gem-base-glow: rgba(255, 226, 66, 0.50);
+    --gem-base-pos: 49.88095% 0%;
+}
+body.board-v2 #screen-gameplay #game-grid .cell.cell-red {
+    --gem-base-color: #ff4f4a;
+    --gem-base-glow: rgba(255, 79, 74, 0.48);
+    --gem-base-pos: 99.28571% 0%;
+}
+body.board-v2 #screen-gameplay #game-grid .cell.cell-green {
+    --gem-base-color: #33ef93;
+    --gem-base-glow: rgba(51, 239, 147, 0.48);
+    --gem-base-pos: 0% 49.76190%;
+}
+body.board-v2 #screen-gameplay #game-grid .cell.cell-purple {
+    --gem-base-color: #d287ff;
+    --gem-base-glow: rgba(210, 135, 255, 0.48);
+    --gem-base-pos: 49.88095% 49.76190%;
+}
+
+/* Main gem sprite via ::before (~90% of cell width, centered, clean silhouette) */
+body.board-v2 #screen-gameplay #game-grid .cell.cell-blue::before,
+body.board-v2 #screen-gameplay #game-grid .cell.cell-yellow::before,
+body.board-v2 #screen-gameplay #game-grid .cell.cell-red::before,
+body.board-v2 #screen-gameplay #game-grid .cell.cell-green::before,
+body.board-v2 #screen-gameplay #game-grid .cell.cell-purple::before,
+body.board-v2 #screen-gameplay #game-grid .cell.special-color-bomb::before,
+body.board-v2 #screen-gameplay #game-grid .cell.special-line-h::before,
+body.board-v2 #screen-gameplay #game-grid .cell.special-line-v::before,
+body.board-v2 #screen-gameplay #game-grid .cell.special-bomb::before {
+    content: '' !important;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    width: 90%;
+    height: 90%;
+    transform: translate(-50%, -50%);
+    background-color: transparent !important;
+    background-image: var(--board-v2-atlas-url) !important;
+    background-repeat: no-repeat !important;
+    background-size: 302.89855% 302.89855% !important;
+    background-position: var(--gem-base-pos, 0% 0%);
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    text-shadow: none !important;
+    font-size: 0 !important;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Special sprite overrides (row 2 col 3, row 3 cols 1-3) */
+body.board-v2 #screen-gameplay #game-grid .cell.special-color-bomb {
+    animation: none !important;
+    border: 1px solid var(--board-v2-divider) !important;
+    box-shadow: none !important;
+}
+body.board-v2 #screen-gameplay #game-grid .cell.special-color-bomb::before {
+    width: 92%;
+    height: 92%;
+    background-position: 99.28571% 49.76190% !important;
+    animation: boardV2OrbBreath 2.4s ease-in-out infinite;
+}
+body.board-v2 #screen-gameplay #game-grid .cell.special-color-bomb::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Non-color-bomb specials: remove legacy neon box clutter, add base-color outer ring */
+body.board-v2 #screen-gameplay #game-grid .cell.special-line-h,
+body.board-v2 #screen-gameplay #game-grid .cell.special-line-v,
+body.board-v2 #screen-gameplay #game-grid .cell.special-bomb {
+    animation: none !important;
+    border: 1px solid var(--board-v2-divider) !important;
+    box-shadow: none !important;
+}
+
+body.board-v2 #screen-gameplay #game-grid .cell.special-line-h::before,
+body.board-v2 #screen-gameplay #game-grid .cell.special-line-v::before,
+body.board-v2 #screen-gameplay #game-grid .cell.special-bomb::before {
+    width: 89%;
+    height: 89%;
+    border-radius: 50%;
+    border: 2.5px solid var(--gem-base-color, #ffe242);
+    box-sizing: border-box;
+    padding: 2px;
+    background-origin: content-box;
+    background-clip: content-box;
+    box-shadow: 0 0 7px var(--gem-base-glow, rgba(255, 226, 66, 0.4));
+}
+
+body.board-v2 #screen-gameplay #game-grid .cell.special-line-h::before {
+    background-position: 0% 99.04762% !important;
+}
+body.board-v2 #screen-gameplay #game-grid .cell.special-line-v::before {
+    background-position: 49.88095% 99.04762% !important;
+}
+body.board-v2 #screen-gameplay #game-grid .cell.special-bomb::before {
+    background-position: 99.28571% 99.04762% !important;
+}
+
+/* Bottom-right mini base-gem badge for line_h, line_v, bomb (color disambiguation) */
+body.board-v2 #screen-gameplay #game-grid .cell.special-line-h::after,
+body.board-v2 #screen-gameplay #game-grid .cell.special-line-v::after,
+body.board-v2 #screen-gameplay #game-grid .cell.special-bomb::after {
+    content: '' !important;
+    display: block !important;
+    position: absolute;
+    right: 2%;
+    bottom: 2%;
+    top: auto;
+    left: auto;
+    width: 38%;
+    height: 38%;
+    border-radius: 50%;
+    background-color: #031021 !important;
+    background-image: var(--board-v2-atlas-url) !important;
+    background-repeat: no-repeat !important;
+    background-size: 302.89855% 302.89855% !important;
+    background-position: var(--gem-base-pos, 0% 0%) !important;
+    border: 1.5px solid var(--gem-base-color, #ffe242);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* Clean pop & fall transitions (Canvas VFX handles beams/waves/sparks) */
+body.board-v2 #screen-gameplay #game-grid .cell.exploding {
+    animation: none !important;
+    z-index: 30 !important;
+}
+body.board-v2 #screen-gameplay #game-grid .cell.exploding::before {
+    animation: boardV2GemShrink 0.20s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+body.board-v2 #screen-gameplay #game-grid .cell.exploding::after {
+    animation: boardV2BadgeFade 0.16s ease-out forwards !important;
+}
+
+@keyframes boardV2GemShrink {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(0.22); opacity: 0.15; }
+}
+
+@keyframes boardV2BadgeFade {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes boardV2OrbBreath {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.045); }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    body.board-v2 #screen-gameplay #game-grid .cell,
+    body.board-v2 #screen-gameplay #game-grid .cell::before,
+    body.board-v2 #screen-gameplay #game-grid .cell::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+body.reduce-motion.board-v2 #screen-gameplay #game-grid .cell,
+body.reduce-motion.board-v2 #screen-gameplay #game-grid .cell::before,
+body.reduce-motion.board-v2 #screen-gameplay #game-grid .cell::after {
+    animation: none !important;
+    transition: none !important;
+}

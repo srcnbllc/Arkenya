@@ -1,0 +1,563 @@
+/* ============================================================================
+ * ARKENYA - MAP & STAGES VISUAL REFRESH V2 (Change 1: Parkur & Etap Görünümü)
+ * Strictly scoped under `body.map-v2 #screen-worldmap`.
+ * Zero mutations to global body, #global-hud, #global-bottom-nav, or main menu.
+ * ============================================================================ */
+
+body.map-v2 #screen-worldmap {
+    padding-top: 0 !important;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 22px)) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: auto !important;
+}
+
+/* Sticky top bar inside map: full width opaque backdrop, centered 560px controls */
+body.map-v2 #screen-worldmap .map-top-bar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 260 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: max(6px, env(safe-area-inset-top, 0px)) 10px 8px 10px !important;
+    background: #071b2d !important;
+    border-bottom: 1px solid rgba(226, 192, 128, 0.45) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.72) !important;
+    display: block !important;
+}
+
+body.map-v2 #screen-worldmap .map-nav-pills-row {
+    max-width: 560px !important;
+    margin: 0 auto 6px auto !important;
+}
+
+/* Fix v1.0.14 flex/overflow clip bug: force block wrapper + 5-col grid */
+body.map-v2 #screen-worldmap .map-zone-header-wrap,
+body.map-v2 #screen-worldmap #map-zone-quick-nav {
+    display: block !important;
+    overflow: visible !important;
+    max-width: 560px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #071b2d !important;
+}
+
+body.map-v2 #screen-worldmap .map-zone-quick-nav-bar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 0 5px 0 !important;
+    margin: 0 !important;
+    background: #071b2d !important;
+}
+
+body.map-v2 #screen-worldmap .zone-nav-chip {
+    background: #0d253b !important;
+    border: 1px solid rgba(226, 192, 128, 0.42) !important;
+}
+
+body.map-v2 #screen-worldmap .zone-pills-row,
+body.map-v2 #screen-worldmap #zone-pills-row {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    width: 100% !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+body.map-v2 #screen-worldmap .zone-pill-btn {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1px !important;
+    min-height: 38px !important;
+    height: auto !important;
+    padding: 4px 2px !important;
+    border-radius: 10px !important;
+    background: rgba(16, 41, 59, 0.92) !important;
+    border: 1px solid rgba(101, 121, 135, 0.55) !important;
+    color: #c9d9e4 !important;
+    font-size: clamp(9px, 2.4vw, 11px) !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease !important;
+}
+
+body.map-v2 #screen-worldmap .zone-pill-btn .zone-pill-title {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-weight: 800;
+    max-width: 100%;
+}
+
+body.map-v2 #screen-worldmap .zone-pill-btn .zone-pill-range {
+    font-size: clamp(8px, 2.1vw, 9.5px);
+    font-weight: 700;
+    opacity: 0.85;
+    letter-spacing: 0.2px;
+}
+
+body.map-v2 #screen-worldmap .zone-pill-btn.is-current-zone:not(.active) {
+    border-color: rgba(255, 218, 134, 0.72) !important;
+    color: #ffe9b8 !important;
+}
+
+body.map-v2 #screen-worldmap .zone-pill-btn.is-locked-stage:not(.active) {
+    opacity: 0.76;
+    background: rgba(11, 24, 38, 0.88) !important;
+    color: #94a9b9 !important;
+}
+
+body.map-v2 #screen-worldmap .zone-pill-btn.active {
+    background: linear-gradient(180deg, #ffe5a7 0%, #dba751 100%) !important;
+    color: #132132 !important;
+    border-color: #ffefbe !important;
+    box-shadow: 0 0 12px rgba(241, 201, 117, 0.55) !important;
+}
+
+body.map-v2 #screen-worldmap .zone-pill-btn.active .zone-pill-range {
+    color: #1b2c40;
+    opacity: 0.95;
+}
+
+body.map-v2 #screen-worldmap .zone-pill-btn:focus-visible {
+    outline: 3px solid #65e1dd !important;
+    outline-offset: 2px !important;
+}
+
+/* Single scroll container content: override legacy 3320px dead space */
+body.map-v2 #screen-worldmap #map-visual-view.map-scroll-area {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 10px 10px 28px 10px !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+}
+
+/* Normal-flow Zone Header Block (zero overlap over any seal or 10-11 transition) */
+body.map-v2 #screen-worldmap .map-v2-zone-header {
+    position: relative;
+    z-index: 6;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto 12px auto;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(6, 22, 38, 0.92) 0%, rgba(9, 28, 46, 0.88) 100%);
+    border: 1px solid rgba(232, 190, 115, 0.45);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+    box-sizing: border-box;
+    text-align: left;
+}
+
+body.map-v2 #screen-worldmap .map-v2-zone-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+body.map-v2 #screen-worldmap .map-v2-zone-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #8cded8;
+}
+
+body.map-v2 #screen-worldmap .map-v2-zone-stars {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #ffda86;
+    background: rgba(255, 218, 134, 0.12);
+    border: 1px solid rgba(255, 218, 134, 0.35);
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+body.map-v2 #screen-worldmap .map-v2-zone-title {
+    margin: 0 0 4px 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(18px, 4.5vw, 22px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffebc3;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+}
+
+body.map-v2 #screen-worldmap .map-v2-zone-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #c8dae6;
+    white-space: normal;
+    overflow: visible;
+}
+
+/* Centered interactive track stage (max-width 560px) */
+body.map-v2 #screen-worldmap .map-v2-track-stage {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: visible;
+    isolation: isolate;
+    box-sizing: border-box;
+}
+
+/* Zone 2 ONLY: Poseidon vertical artwork aligned to the 10-seal S-curve */
+body.map-v2 #screen-worldmap[data-zone="2"] .map-v2-track-stage {
+    background-image:
+        linear-gradient(180deg, rgba(2, 22, 50, 0.14) 0%, rgba(2, 22, 50, 0.22) 100%),
+        url('../Assets/Art/poseidon_zone2_v2.webp');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(101, 121, 135, 0.62);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* Full-bleed backdrop for Zone 2 on wide screens */
+body.map-v2 #screen-worldmap #map-bg-layer-2.map-v2-poseidon-bg {
+    background-image:
+        linear-gradient(180deg, rgba(3, 14, 28, 0.52) 0%, rgba(3, 14, 28, 0.66) 100%),
+        url('../Assets/Art/poseidon_zone2_v2.webp') !important;
+    background-size: cover !important;
+    background-position: center top !important;
+}
+
+/* SVG trail layer inside track stage */
+body.map-v2 #screen-worldmap .map-v2-track-stage > #map-svg-trail-element {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    overflow: visible !important;
+}
+
+body.map-v2 #screen-worldmap .map-v2-track-stage > #map-nodes-container {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 2 !important;
+    overflow: visible !important;
+}
+
+/* ============================================================================
+ * SEAL NODES (Standard 56px, Active 68px, Boss 76px; all >= 48px hit targets)
+ * ============================================================================ */
+body.map-v2 #screen-worldmap .map-node.map-v2-seal {
+    position: absolute !important;
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transform: translate(-50%, -50%) !important;
+    background: radial-gradient(circle at 38% 22%, #50637a 0%, #243447 58%, #142231 100%) !important;
+    border: 3px solid #b1ab92 !important;
+    box-shadow:
+        0 3px 0 2px #2c2113,
+        0 7px 14px rgba(1, 21, 34, 0.68),
+        inset 0 0 0 3px #111c26 !important;
+    color: #dce3ec !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    user-select: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    z-index: 20 !important;
+    animation: none !important;
+    transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+body.map-v2 #screen-worldmap .map-node.map-v2-seal:hover {
+    transform: translate(-50%, -50%) scale(1.06) !important;
+    z-index: 45 !important;
+}
+
+body.map-v2 #screen-worldmap .map-node.map-v2-seal:active {
+    transform: translate(-50%, -50%) scale(0.95) !important;
+}
+
+body.map-v2 #screen-worldmap .map-node.map-v2-seal:focus-visible {
+    outline: 3px solid #65e1dd !important;
+    outline-offset: 5px !important;
+    z-index: 50 !important;
+}
+
+/* Completed seal: petrol green + gold rim */
+body.map-v2 #screen-worldmap .map-node.map-v2-seal.completed:not(.active-target) {
+    background: radial-gradient(circle at 38% 22%, #16b6ad 0%, #0b5d63 54%, #023241 100%) !important;
+    border-color: #ffd77e !important;
+    color: #ffffff !important;
+    box-shadow:
+        0 3px 0 2px #352816,
+        0 7px 14px rgba(1, 21, 34, 0.72),
+        inset 0 0 0 3px #0a2835 !important;
+}
+
+/* Unlocked but not yet completed and not active */
+body.map-v2 #screen-worldmap .map-node.map-v2-seal.unlocked:not(.completed):not(.active-target) {
+    background: radial-gradient(circle at 38% 22%, #2b7a8c 0%, #133c52 60%, #082032 100%) !important;
+    border-color: #e8be73 !important;
+    color: #f8fafc !important;
+}
+
+/* Active seal: amber 68px + outer ring + static marker */
+body.map-v2 #screen-worldmap .map-node.map-v2-seal.active-target {
+    width: 68px !important;
+    height: 68px !important;
+    background: radial-gradient(circle at 38% 22%, #ffc651 0%, #c86419 60%, #8a3610 100%) !important;
+    border: 3px solid #ffecad !important;
+    outline: 2px solid #ffe7a5 !important;
+    outline-offset: 4px !important;
+    color: #ffffff !important;
+    box-shadow:
+        0 4px 0 2px #4c2308,
+        0 10px 22px rgba(255, 196, 85, 0.45),
+        inset 0 0 0 3px rgba(92, 37, 8, 0.65) !important;
+    z-index: 32 !important;
+    animation: none !important;
+}
+
+/* Locked seal: stone gray + lock icon (overrides boss/milestone highlight) */
+body.map-v2 #screen-worldmap .map-node.map-v2-seal.locked,
+body.map-v2 #screen-worldmap .map-node.map-v2-seal.locked.is-boss,
+body.map-v2 #screen-worldmap .map-node.map-v2-seal.locked.locked-boss {
+    background: radial-gradient(circle at 38% 22%, #50637a 0%, #243447 62%, #142231 100%) !important;
+    border: 3px solid #8a99aa !important;
+    color: #c2cedb !important;
+    box-shadow:
+        0 3px 0 2px #1c2430,
+        0 7px 14px rgba(1, 15, 28, 0.72),
+        inset 0 0 0 3px #111c26 !important;
+}
+
+/* Zone Boss seal (10, 20, 30, 40, 50): 76px (within 72-82px) */
+body.map-v2 #screen-worldmap .map-node.map-v2-seal.is-boss {
+    width: 76px !important;
+    height: 76px !important;
+    z-index: 28 !important;
+}
+
+body.map-v2 #screen-worldmap .map-node.map-v2-seal.is-boss:not(.locked) {
+    border-color: #e8be73 !important;
+    box-shadow:
+        0 4px 0 2px #44270d,
+        0 10px 22px rgba(232, 190, 115, 0.42),
+        inset 0 0 0 3px #1b130a !important;
+}
+
+body.map-v2 #screen-worldmap .map-node.map-v2-seal.is-boss.locked {
+    border-color: #b58d7a !important;
+}
+
+/* Inner visual elements: strictly pointer-events: none */
+body.map-v2 #screen-worldmap .map-v2-seal-num,
+body.map-v2 #screen-worldmap .map-v2-seal-lock,
+body.map-v2 #screen-worldmap .map-v2-seal-boss-crown,
+body.map-v2 #screen-worldmap .map-v2-seal-chip,
+body.map-v2 #screen-worldmap .map-v2-seal-chip *,
+body.map-v2 #screen-worldmap .map-v2-seal-marker {
+    pointer-events: none !important;
+}
+
+body.map-v2 #screen-worldmap .map-v2-seal-num {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1;
+    color: inherit;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.65);
+}
+
+body.map-v2 #screen-worldmap .map-node.map-v2-seal.active-target .map-v2-seal-num {
+    font-size: 24px;
+}
+
+body.map-v2 #screen-worldmap .map-node.map-v2-seal.is-boss .map-v2-seal-num {
+    font-size: 24px;
+}
+
+body.map-v2 #screen-worldmap .map-v2-seal-lock {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #142231;
+    border: 1.5px solid #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #dbe4ee;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+body.map-v2 #screen-worldmap .map-v2-seal-boss-crown {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffe5a7 0%, #c88b2a 100%);
+    color: #1c1003;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    border: 1px solid #fff0c2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    white-space: nowrap;
+}
+
+body.map-v2 #screen-worldmap .map-node.map-v2-seal.locked .map-v2-seal-boss-crown {
+    background: #273547;
+    color: #cbd5e1;
+    border-color: #64748b;
+}
+
+/* Status chip directly below seal (stars / active marker / boss / locked) */
+body.map-v2 #screen-worldmap .map-v2-seal-chip {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(9, 21, 37, 0.94);
+    border: 1px solid rgba(232, 190, 115, 0.45);
+    color: #ffe5a1;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
+}
+
+body.map-v2 #screen-worldmap .map-v2-seal-chip.is-active-chip {
+    background: linear-gradient(180deg, #ffe5a7 0%, #dba751 100%);
+    color: #132132;
+    border-color: #fff2c6;
+    font-weight: 800;
+}
+
+body.map-v2 #screen-worldmap .map-v2-seal-chip.is-locked-chip {
+    color: #a9bac9;
+    border-color: rgba(148, 163, 184, 0.35);
+}
+
+body.map-v2 #screen-worldmap .map-v2-star-empty {
+    opacity: 0.32;
+}
+
+/* Full Non-Truncated Level Name Label (placed on wider side, wraps cleanly) */
+body.map-v2 #screen-worldmap .map-v2-title-label {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 5px 10px !important;
+    border-radius: 11px !important;
+    background: rgba(7, 21, 37, 0.90) !important;
+    border: 1px solid rgba(232, 190, 115, 0.48) !important;
+    color: #f7f4e8 !important;
+    font-family: system-ui, -apple-system, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    text-align: left !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.62) !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    z-index: 26 !important;
+    box-sizing: border-box !important;
+}
+
+body.map-v2 #screen-worldmap .map-v2-title-label.is-active {
+    border-color: #ffe7a5 !important;
+    background: rgba(20, 39, 58, 0.95) !important;
+    color: #ffebc3 !important;
+    box-shadow: 0 4px 14px rgba(255, 196, 85, 0.28) !important;
+}
+
+body.map-v2 #screen-worldmap .map-v2-title-label.is-locked {
+    color: #cbd6e2 !important;
+    border-color: rgba(148, 163, 184, 0.38) !important;
+    background: rgba(9, 20, 34, 0.86) !important;
+}
+
+body.map-v2 #screen-worldmap .map-v2-title-label .map-v2-title-text {
+    display: block;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+
+/* Preserve "Etaplar & Geçmiş" list view centered on wide screens */
+body.map-v2 #screen-worldmap #map-list-view.stage-list-area {
+    max-width: 560px !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Narrow viewports (320px-370px): ensure full readability without horizontal overflow */
+@media (max-width: 380px) {
+    body.map-v2 #screen-worldmap #map-visual-view.map-scroll-area {
+        padding: 8px 6px 24px 6px !important;
+    }
+    body.map-v2 #screen-worldmap .map-v2-zone-header {
+        padding: 10px 12px;
+    }
+    body.map-v2 #screen-worldmap .map-v2-title-label {
+        font-size: 11px !important;
+        padding: 4px 8px !important;
+    }
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+    body.map-v2 #screen-worldmap .map-node.map-v2-seal,
+    body.map-v2 #screen-worldmap .zone-pill-btn {
+        transition: none !important;
+        animation: none !important;
+    }
+}
