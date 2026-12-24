@@ -1,0 +1,1156 @@
+/* ============================================================================
+ * ARKENYA — UNIFIED UI SHELL V2 TOKENS, MAIN MENU & MODALS (Stages B, C, D)
+ * Strictly scoped under body.ui-shell-v2 for instant reversible toggling.
+ * - Palette: Obsidian Blue (#080e19/#101b2d/#111d30/#172438),
+ *            Antique Gold (#d4af57, primary/selected/success only),
+ *            Turquoise Progress (#49c5d4),
+ *            Danger Red (#c9474c / #a92d39),
+ *            Text (#f4f0e6 / #b5c1d0).
+ * - Touch targets >= 48 CSS px, panel padding 16px, radius 12–16px.
+ * - Typography: headings 20–24px, body 14–16px, helper >= 12px.
+ * - Responsive 320–430px mobile (0 horizontal overflow), max-width 640px
+ *   centered content on tablet/desktop with full-bleed background.
+ * - Single-source 100dvh + env(safe-area-inset-*) (no double padding).
+ * ============================================================================ */
+
+body.ui-shell-v2 {
+    /* Core Obsidian Palette */
+    --ui-bg-deep: #080e19;
+    --ui-bg-surface: #101b2d;
+    --ui-bg-card: #111d30;
+    --ui-bg-elevated: #172438;
+    --ui-border-subtle: rgba(181, 193, 208, 0.2);
+
+    /* Semantic Accents */
+    --ui-gold: #d4af57;
+    --ui-gold-bright: #e7c97c;
+    --ui-gold-deep: #9c7a2f;
+    --ui-gold-dim: rgba(212, 175, 87, 0.38);
+    --ui-gold-tint: rgba(212, 175, 87, 0.14);
+
+    --ui-teal: #49c5d4;
+    --ui-teal-deep: #248a9c;
+    --ui-teal-dim: rgba(73, 197, 212, 0.35);
+
+    --ui-danger: #c9474c;
+    --ui-danger-deep: #a92d39;
+    --ui-danger-surface: #231119;
+    --ui-danger-text: #f7c5c8;
+
+    /* High-Contrast Text (>= 4.5:1 on obsidian surfaces) */
+    --ui-text-primary: #f4f0e6;
+    --ui-text-secondary: #b5c1d0;
+    --ui-text-on-gold: #0b111d;
+
+    /* Typography Scale */
+    --ui-fs-heading: 22px;
+    --ui-fs-title: 20px;
+    --ui-fs-body-lg: 16px;
+    --ui-fs-body: 14px;
+    --ui-fs-helper: 12px;
+
+    /* Spacing & Geometry */
+    --ui-pad-panel: 16px;
+    --ui-gap-sm: 8px;
+    --ui-gap-md: 12px;
+    --ui-radius-sm: 12px;
+    --ui-radius-md: 16px;
+    --ui-touch-min: 48px;
+    --ui-content-max: 640px;
+}
+
+/* Single-source viewport height & safe-area container (prevent double padding) */
+body.ui-shell-v2,
+body.ui-shell-v2 .emulator-container {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: 100dvh;
+    background: var(--ui-bg-deep);
+}
+
+body.ui-shell-v2 .emulator-container {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Accessible Focus-Visible Outlines */
+body.ui-shell-v2 button:focus-visible,
+body.ui-shell-v2 [role="button"]:focus-visible,
+body.ui-shell-v2 [tabindex]:focus-visible,
+body.ui-shell-v2 .mainmenu-profile-pill:focus-visible,
+body.ui-shell-v2 .mainmenu-currency-pill:focus-visible,
+body.ui-shell-v2 .mainmenu-card-league:focus-visible,
+body.ui-shell-v2 .mainmenu-card-treasures:focus-visible,
+body.ui-shell-v2 .mainmenu-card-dailyquests:focus-visible,
+body.ui-shell-v2 .mainmenu-nav-card:focus-visible {
+    outline: 2.5px solid var(--ui-gold);
+    outline-offset: 2px;
+}
+
+/* Inline SVG Icon Kit Baseline */
+body.ui-shell-v2 .ui-svg-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    vertical-align: middle;
+    pointer-events: none;
+}
+
+body.ui-shell-v2 .ui-svg-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ============================================================================
+ * STAGE C — MAIN MENU (#screen-mainmenu)
+ * Preserves existing temple & warrior background (Assets/Art/main_menu_clean_bg.jpg)
+ * while grounding controls on opaque obsidian surfaces with antique gold accents.
+ * ============================================================================ */
+
+body.ui-shell-v2 #screen-mainmenu {
+    background-image:
+        linear-gradient(180deg, rgba(8, 14, 25, 0.84) 0%, rgba(8, 14, 25, 0.22) 28%, rgba(8, 14, 25, 0.28) 58%, rgba(8, 14, 25, 0.92) 100%),
+        url('../Assets/Art/main_menu_clean_bg.jpg') !important;
+    background-size: cover !important;
+    background-position: center 22% !important;
+    background-repeat: no-repeat !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+body.ui-shell-v2 #screen-mainmenu .mainmenu-viewport-container {
+    width: 100%;
+    max-width: var(--ui-content-max);
+    min-height: 100%;
+    height: auto;
+    margin: 0 auto;
+    padding: 12px var(--ui-pad-panel) 16px var(--ui-pad-panel);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--ui-gap-md);
+    overflow-x: hidden;
+}
+
+/* --- 1. TOP BAR: Profile/XP, Gold, Gems, Settings --- */
+body.ui-shell-v2 #screen-mainmenu .mainmenu-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-gap-sm);
+    width: 100%;
+    max-width: 100%;
+    margin-top: 0;
+    flex-wrap: nowrap;
+}
+
+body.ui-shell-v2 #screen-mainmenu .mainmenu-profile-pill {
+    flex: 1 1 140px;
+    min-width: 0;
+    max-width: 240px;
+    min-height: var(--ui-touch-min);
+    padding: 6px 12px 6px 6px;
+    gap: var(--ui-gap-sm);
+    background: var(--ui-bg-surface);
+    border: 1.5px solid var(--ui-gold-dim);
+    border-radius: var(--ui-radius-md);
+    box-shadow: 0 6px 18px rgba(4, 8, 16, 0.65);
+}
+
+body.ui-shell-v2 #screen-mainmenu .profile-crest-avatar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    background: var(--ui-bg-elevated);
+    border: 1.5px solid var(--ui-gold);
+    box-shadow: none;
+}
+
+body.ui-shell-v2 #screen-mainmenu .profile-info-col {
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+}
+
+body.ui-shell-v2 #screen-mainmenu .profile-name-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+}
+
+body.ui-shell-v2 #screen-mainmenu .player-name-txt {
+    font-size: var(--ui-fs-body);
+    font-weight: 800;
+    color: var(--ui-text-primary);
+    letter-spacing: 0.3px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow: none;
+}
+
+body.ui-shell-v2 #screen-mainmenu .player-lvl-txt {
+    font-size: var(--ui-fs-helper);
+    font-weight: 700;
+    color: var(--ui-gold-bright);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+body.ui-shell-v2 #screen-mainmenu .profile-xp-bar-wrap {
+    width: 100%;
+    height: 14px;
+    background: var(--ui-bg-deep);
+    border: 1px solid var(--ui-teal-dim);
+    border-radius: 7px;
+}
+
+body.ui-shell-v2 #screen-mainmenu .profile-xp-bar-fill {
+    background: linear-gradient(90deg, var(--ui-teal-deep), var(--ui-teal));
+    box-shadow: none;
+}
+
+body.ui-shell-v2 #screen-mainmenu .profile-xp-val-txt {
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 800;
+    color: var(--ui-text-primary);
+    text-shadow: 0 1px 2px rgba(8, 14, 25, 0.95);
+}
+
+/* Currency Pills (Gold & Gems) */
+body.ui-shell-v2 #screen-mainmenu .mainmenu-currency-pill {
+    min-height: var(--ui-touch-min);
+    min-width: var(--ui-touch-min);
+    padding: 6px 8px 6px 10px;
+    gap: 6px;
+    background: var(--ui-bg-surface);
+    border: 1.5px solid var(--ui-border-subtle);
+    border-radius: var(--ui-radius-sm);
+    box-shadow: 0 6px 16px rgba(4, 8, 16, 0.55);
+    flex: 0 0 auto;
+}
+
+body.ui-shell-v2 #screen-mainmenu .mainmenu-currency-pill.gold-pill {
+    border-color: var(--ui-gold-dim);
+}
+
+body.ui-shell-v2 #screen-mainmenu .mainmenu-currency-pill.gem-pill {
+    border-color: var(--ui-teal-dim);
+}
+
+body.ui-shell-v2 #screen-mainmenu .currency-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+}
+
+body.ui-shell-v2 #screen-mainmenu .currency-amount {
+    font-size: var(--ui-fs-body);
+    font-weight: 800;
+    color: var(--ui-text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+body.ui-shell-v2 #screen-mainmenu .currency-plus-btn {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: 8px;
+    background: var(--ui-gold);
+    color: var(--ui-text-on-gold);
+    font-size: 14px;
+    font-weight: 900;
+    box-shadow: none;
+    margin-left: 0;
+}
+
+body.ui-shell-v2 #screen-mainmenu .gem-pill .currency-plus-btn {
+    background: var(--ui-teal);
+    color: var(--ui-text-on-gold);
+    box-shadow: none;
+}
+
+/* Settings Button (>= 48px) */
+body.ui-shell-v2 #screen-mainmenu .mainmenu-settings-btn {
+    width: var(--ui-touch-min) !important;
+    height: var(--ui-touch-min) !important;
+    min-width: var(--ui-touch-min) !important;
+    min-height: var(--ui-touch-min) !important;
+    border-radius: var(--ui-radius-sm);
+    background: var(--ui-bg-surface);
+    border: 1.5px solid var(--ui-gold-dim);
+    box-shadow: 0 6px 16px rgba(4, 8, 16, 0.55);
+    color: var(--ui-gold);
+    padding: 0;
+}
+
+/* Never show fake always-on red dot on Settings */
+body.ui-shell-v2 #screen-mainmenu .settings-notification-dot {
+    display: none !important;
+}
+
+/* --- 2. RIGHT ACTION CARDS (League, Treasures, Daily Quests) --- */
+body.ui-shell-v2 #screen-mainmenu .mainmenu-content-cards-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 0;
+    pointer-events: none;
+}
+
+body.ui-shell-v2 #screen-mainmenu .mainmenu-topright-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--ui-gap-sm);
+    width: 196px;
+    max-width: 100%;
+    pointer-events: auto;
+}
+
+body.ui-shell-v2 #screen-mainmenu .mainmenu-card-league,
+body.ui-shell-v2 #screen-mainmenu .mainmenu-card-treasures,
+body.ui-shell-v2 #screen-mainmenu .mainmenu-card-dailyquests {
+    width: 100%;
+    min-height: var(--ui-touch-min);
+    padding: 10px 12px;
+    box-sizing: border-box;
+    background: var(--ui-bg-card);
+    border: 1.5px solid var(--ui-border-subtle);
+    border-radius: var(--ui-radius-md);
+    box-shadow: 0 8px 20px rgba(4, 8, 16, 0.68);
+    transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+body.ui-shell-v2 #screen-mainmenu .mainmenu-card-league:hover,
+body.ui-shell-v2 #screen-mainmenu .mainmenu-card-treasures:hover,
+body.ui-shell-v2 #screen-mainmenu .mainmenu-card-dailyquests:hover {
+    border-color: var(--ui-gold-dim);
+}
+
+body.ui-shell-v2 #screen-mainmenu .league-card-header {
+    gap: var(--ui-gap-sm);
+}
+
+body.ui-shell-v2 #screen-mainmenu .league-crest-badge {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--ui-bg-elevated);
+    border: 1px solid var(--ui-teal-dim);
+    filter: none;
+}
+
+body.ui-shell-v2 #screen-mainmenu .league-name {
+    font-size: var(--ui-fs-body);
+    font-weight: 800;
+    color: var(--ui-text-primary);
+    letter-spacing: 0.2px;
+}
+
+body.ui-shell-v2 #screen-mainmenu .league-info-icon {
+    font-size: var(--ui-fs-helper);
+    color: var(--ui-text-secondary);
+}
+
+body.ui-shell-v2 #screen-mainmenu .league-progress-bar-wrap {
+    height: 6px;
+    background: var(--ui-bg-deep);
+    border: 1px solid rgba(73, 197, 212, 0.25);
+    border-radius: 4px;
+    margin-top: 4px !important;
+}
+
+body.ui-shell-v2 #screen-mainmenu .league-progress-bar-fill {
+    background: linear-gradient(90deg, var(--ui-teal-deep), var(--ui-teal));
+    box-shadow: none;
+}
+
+body.ui-shell-v2 #screen-mainmenu .league-card-reward-row {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(181, 193, 208, 0.14);
+    gap: 6px;
+}
+
+body.ui-shell-v2 #screen-mainmenu .reward-timer {
+    font-size: var(--ui-fs-helper);
+    font-weight: 700;
+    color: var(--ui-text-secondary);
+}
+
+body.ui-shell-v2 #screen-mainmenu .treasures-chest-visual,
+body.ui-shell-v2 #screen-mainmenu .dailyquests-scroll-icon {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 8px;
+    background: var(--ui-bg-elevated);
+    border: 1px solid var(--ui-gold-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: none;
+    position: relative;
+}
+
+body.ui-shell-v2 #screen-mainmenu .chest-svg-glowing {
+    animation: none;
+    filter: none;
+    width: 20px;
+    height: 20px;
+}
+
+body.ui-shell-v2 #screen-mainmenu .treasures-title,
+body.ui-shell-v2 #screen-mainmenu .dailyquests-title {
+    font-size: var(--ui-fs-body);
+    font-weight: 800;
+    color: var(--ui-text-primary);
+    letter-spacing: 0.2px;
+    text-shadow: none;
+    line-height: 1.2;
+}
+
+body.ui-shell-v2 #screen-mainmenu .treasures-sub,
+body.ui-shell-v2 #screen-mainmenu .dailyquests-sub {
+    font-size: var(--ui-fs-helper);
+    font-weight: 600;
+    color: var(--ui-text-secondary);
+    line-height: 1.25;
+}
+
+body.ui-shell-v2 #screen-mainmenu .dailyquests-red-dot,
+body.ui-shell-v2 #screen-mainmenu .nav-card-red-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--ui-danger);
+    border: 1.5px solid var(--ui-bg-card);
+    box-shadow: none;
+}
+
+/* --- 3. PRIMARY PLAY CTA (OYUNA BAŞLA) --- */
+body.ui-shell-v2 #screen-mainmenu .mainmenu-play-area {
+    width: 100%;
+    max-width: 360px;
+    margin: auto auto 4px auto;
+}
+
+body.ui-shell-v2 #screen-mainmenu .mainmenu-play-cta {
+    width: 100%;
+    min-height: 60px;
+    padding: 12px 18px;
+    background: linear-gradient(180deg, var(--ui-gold-bright) 0%, var(--ui-gold) 55%, var(--ui-gold-deep) 100%);
+    border: 1.5px solid #f4df9e;
+    border-radius: var(--ui-radius-md);
+    outline: none;
+    box-shadow: 0 10px 26px rgba(4, 8, 16, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    justify-content: center;
+    gap: 10px;
+}
+
+body.ui-shell-v2 #screen-mainmenu .play-cta-bevel-border,
+body.ui-shell-v2 #screen-mainmenu .play-cta-flourish-left,
+body.ui-shell-v2 #screen-mainmenu .play-cta-flourish-right,
+body.ui-shell-v2 #screen-mainmenu .play-divider-diamond {
+    display: none;
+}
+
+body.ui-shell-v2 #screen-mainmenu .play-swords-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    color: var(--ui-text-on-gold);
+    filter: none;
+}
+
+body.ui-shell-v2 #screen-mainmenu .play-title-txt {
+    font-size: var(--ui-fs-title);
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    color: var(--ui-text-on-gold);
+    background: none;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: var(--ui-text-on-gold);
+    filter: none;
+}
+
+body.ui-shell-v2 #screen-mainmenu .play-subtitle-txt {
+    font-size: var(--ui-fs-helper);
+    font-weight: 700;
+    color: rgba(11, 17, 29, 0.84);
+    letter-spacing: 0.2px;
+    text-shadow: none;
+}
+
+/* --- 4. BOTTOM ACTION CARDS (Heroes, Map, Treasure) --- */
+body.ui-shell-v2 #screen-mainmenu .mainmenu-bottom-cards-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ui-gap-sm);
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+body.ui-shell-v2 #screen-mainmenu .mainmenu-nav-card {
+    min-height: 62px;
+    padding: 8px 6px;
+    background: var(--ui-bg-card);
+    border: 1.5px solid var(--ui-border-subtle);
+    border-radius: var(--ui-radius-sm);
+    box-shadow: 0 6px 18px rgba(4, 8, 16, 0.65);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+body.ui-shell-v2 #screen-mainmenu .mainmenu-nav-card:hover {
+    border-color: var(--ui-gold-dim);
+}
+
+body.ui-shell-v2 #screen-mainmenu .nav-card-icon-wrap {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+body.ui-shell-v2 #screen-mainmenu .nav-card-label {
+    font-size: var(--ui-fs-helper);
+    font-weight: 800;
+    color: var(--ui-text-primary);
+    letter-spacing: 0.3px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+body.ui-shell-v2 #screen-mainmenu .mainmenu-footer-sigil {
+    opacity: 0.72;
+}
+
+body.ui-shell-v2 #screen-mainmenu .footer-sigil-txt {
+    font-size: var(--ui-fs-helper);
+    color: var(--ui-text-secondary);
+}
+
+/* Narrow Mobile Reflow (320px–380px): Guaranteed 0 Horizontal Overflow & >= 48px Targets */
+@media (max-width: 390px) {
+    body.ui-shell-v2 #screen-mainmenu .mainmenu-viewport-container {
+        padding: 10px 12px 12px 12px;
+        gap: 10px;
+    }
+
+    body.ui-shell-v2 #screen-mainmenu .mainmenu-top-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    body.ui-shell-v2 #screen-mainmenu .mainmenu-profile-pill {
+        order: 1;
+        flex: 1 1 calc(100% - 60px);
+        max-width: calc(100% - 56px);
+    }
+
+    body.ui-shell-v2 #screen-mainmenu .mainmenu-settings-btn {
+        order: 2;
+    }
+
+    body.ui-shell-v2 #screen-mainmenu .mainmenu-currency-pill {
+        order: 3;
+        flex: 1 1 calc(50% - 6px);
+        justify-content: space-between;
+    }
+
+    body.ui-shell-v2 #screen-mainmenu .mainmenu-content-cards-row {
+        justify-content: stretch;
+    }
+
+    body.ui-shell-v2 #screen-mainmenu .mainmenu-topright-stack {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    body.ui-shell-v2 #screen-mainmenu .mainmenu-card-league {
+        grid-column: 1 / -1;
+    }
+
+    body.ui-shell-v2 #screen-mainmenu .mainmenu-card-treasures,
+    body.ui-shell-v2 #screen-mainmenu .mainmenu-card-dailyquests {
+        padding: 8px 10px;
+    }
+
+    body.ui-shell-v2 #screen-mainmenu .nav-card-label {
+        font-size: 12px;
+        letter-spacing: 0.1px;
+    }
+}
+
+/* ============================================================================
+ * STAGE C — SHARED MODAL SYSTEM (#modal-pause, #modal-confirm-abandon, #modal-daily-quests)
+ * ============================================================================ */
+
+body.ui-shell-v2 #modal-pause.modal-overlay,
+body.ui-shell-v2 #modal-confirm-abandon.modal-overlay,
+body.ui-shell-v2 #modal-daily-quests.modal-overlay {
+    background: rgba(6, 10, 19, 0.84) !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body.ui-shell-v2 #modal-pause .modal-card,
+body.ui-shell-v2 #modal-confirm-abandon .modal-card,
+body.ui-shell-v2 #modal-daily-quests .modal-card {
+    width: 100% !important;
+    max-width: 420px !important;
+    max-height: min(88dvh, 720px) !important;
+    padding: var(--ui-pad-panel) !important;
+    border-radius: var(--ui-radius-md) !important;
+    background: linear-gradient(180deg, var(--ui-bg-elevated) 0%, var(--ui-bg-surface) 45%, var(--ui-bg-deep) 100%) !important;
+    color: var(--ui-text-primary) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85) !important;
+    box-sizing: border-box !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+/* --- PAUSE MODAL (#modal-pause) --- */
+body.ui-shell-v2 #modal-pause .modal-card {
+    border: 1.5px solid var(--ui-gold) !important;
+}
+
+body.ui-shell-v2 #modal-pause [data-i18n="pause_badge"] {
+    background: var(--ui-gold-tint) !important;
+    border: 1px solid var(--ui-gold-dim) !important;
+    color: var(--ui-gold-bright) !important;
+    font-size: var(--ui-fs-helper) !important;
+    padding: 4px 12px !important;
+    margin-bottom: 10px !important;
+}
+
+body.ui-shell-v2 #modal-pause .ui-modal-emblem {
+    width: 56px;
+    height: 56px;
+    margin: 4px auto 10px auto;
+    border-radius: 16px;
+    background: var(--ui-bg-card);
+    border: 1.5px solid var(--ui-gold);
+    color: var(--ui-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.ui-shell-v2 #modal-pause .modal-title {
+    font-size: var(--ui-fs-heading) !important;
+    line-height: 1.25 !important;
+    color: var(--ui-text-primary) !important;
+    text-shadow: none !important;
+    margin-bottom: 6px !important;
+}
+
+body.ui-shell-v2 #modal-pause [data-i18n="pause_desc"] {
+    font-size: var(--ui-fs-body) !important;
+    line-height: 1.45 !important;
+    color: var(--ui-text-secondary) !important;
+    font-weight: 500 !important;
+    margin-bottom: 16px !important;
+}
+
+body.ui-shell-v2 #modal-pause button {
+    min-height: var(--ui-touch-min) !important;
+    border-radius: var(--ui-radius-sm) !important;
+    font-size: var(--ui-fs-body-lg) !important;
+    font-weight: 800 !important;
+    padding: 12px 16px !important;
+    gap: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+body.ui-shell-v2 #modal-pause .btn-action-gold {
+    background: linear-gradient(180deg, var(--ui-gold-bright) 0%, var(--ui-gold) 65%, var(--ui-gold-deep) 100%) !important;
+    color: var(--ui-text-on-gold) !important;
+    border: 1.5px solid #f4df9e !important;
+    box-shadow: 0 6px 18px rgba(4, 8, 16, 0.55) !important;
+    margin-bottom: 10px !important;
+}
+
+body.ui-shell-v2 #modal-pause .btn-action-amber,
+body.ui-shell-v2 #modal-pause .btn-action-sub {
+    background: var(--ui-bg-card) !important;
+    color: var(--ui-text-primary) !important;
+    border: 1.5px solid var(--ui-border-subtle) !important;
+    box-shadow: none !important;
+    font-size: var(--ui-fs-body) !important;
+}
+
+body.ui-shell-v2 #modal-pause .btn-action-amber:hover,
+body.ui-shell-v2 #modal-pause .btn-action-sub:hover {
+    border-color: var(--ui-gold-dim) !important;
+}
+
+/* --- EXIT / RESTART CONFIRM MODAL (#modal-confirm-abandon) --- */
+body.ui-shell-v2 #modal-confirm-abandon .modal-card {
+    border: 1.5px solid var(--ui-danger) !important;
+    background: linear-gradient(180deg, var(--ui-danger-surface) 0%, var(--ui-bg-surface) 44%, var(--ui-bg-deep) 100%) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(201, 71, 76, 0.25) !important;
+}
+
+body.ui-shell-v2 #modal-confirm-abandon [data-i18n="abandon_badge"] {
+    background: rgba(201, 71, 76, 0.18) !important;
+    border: 1px solid var(--ui-danger) !important;
+    color: var(--ui-danger-text) !important;
+    font-size: var(--ui-fs-helper) !important;
+    padding: 4px 12px !important;
+    margin-bottom: 10px !important;
+}
+
+body.ui-shell-v2 #modal-confirm-abandon .ui-modal-emblem {
+    width: 56px;
+    height: 56px;
+    margin: 4px auto 10px auto;
+    border-radius: 16px;
+    background: rgba(201, 71, 76, 0.14);
+    border: 1.5px solid var(--ui-danger);
+    color: var(--ui-danger);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.ui-shell-v2 #modal-confirm-abandon #confirm-abandon-title {
+    font-size: var(--ui-fs-heading) !important;
+    line-height: 1.25 !important;
+    color: var(--ui-text-primary) !important;
+    margin-bottom: 10px !important;
+}
+
+body.ui-shell-v2 #modal-confirm-abandon #confirm-abandon-desc {
+    font-size: var(--ui-fs-body) !important;
+    line-height: 1.5 !important;
+    color: var(--ui-text-secondary) !important;
+    background: var(--ui-bg-card) !important;
+    border: 1px solid rgba(201, 71, 76, 0.35) !important;
+    border-radius: var(--ui-radius-sm) !important;
+    padding: 12px 14px !important;
+    margin-bottom: 12px !important;
+    text-align: left !important;
+}
+
+body.ui-shell-v2 #modal-confirm-abandon #confirm-abandon-hearts-preview {
+    background: var(--ui-bg-deep);
+    border: 1px solid var(--ui-border-subtle);
+    border-radius: var(--ui-radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 16px !important;
+    font-size: var(--ui-fs-body) !important;
+    color: var(--ui-text-primary) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap;
+    gap: 8px !important;
+}
+
+body.ui-shell-v2 #modal-confirm-abandon .ui-abandon-actions-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Safe Cancel is elevated & clearly distinguishable from destructive red Confirm */
+body.ui-shell-v2 #modal-confirm-abandon .btn-action-sub {
+    order: 1;
+    min-height: var(--ui-touch-min) !important;
+    border-radius: var(--ui-radius-sm) !important;
+    background: linear-gradient(180deg, var(--ui-gold-bright) 0%, var(--ui-gold) 65%, var(--ui-gold-deep) 100%) !important;
+    border: 1.5px solid #f4df9e !important;
+    color: var(--ui-text-on-gold) !important;
+    font-size: var(--ui-fs-body-lg) !important;
+    font-weight: 900 !important;
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px;
+}
+
+body.ui-shell-v2 #modal-confirm-abandon #btn-confirm-abandon-yes {
+    order: 2;
+    min-height: var(--ui-touch-min) !important;
+    border-radius: var(--ui-radius-sm) !important;
+    background: linear-gradient(180deg, var(--ui-danger) 0%, var(--ui-danger-deep) 100%) !important;
+    border: 1.5px solid rgba(247, 197, 200, 0.5) !important;
+    color: #ffffff !important;
+    font-size: var(--ui-fs-body) !important;
+    font-weight: 800 !important;
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px;
+}
+
+body.ui-shell-v2 #modal-confirm-abandon #btn-confirm-abandon-yes:disabled {
+    opacity: 0.6 !important;
+    pointer-events: none !important;
+}
+
+/* ============================================================================
+ * STAGE D — DAILY QUESTS MODAL (#modal-daily-quests)
+ * ============================================================================ */
+
+body.ui-shell-v2 #modal-daily-quests .modal-card {
+    border: 1.5px solid var(--ui-gold) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    overflow: hidden !important;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ui-border-subtle);
+    flex-shrink: 0;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-header-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 12px;
+    background: var(--ui-bg-card);
+    border: 1.5px solid var(--ui-gold-dim);
+    color: var(--ui-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-title {
+    font-size: var(--ui-fs-title);
+    font-weight: 900;
+    color: var(--ui-text-primary);
+    line-height: 1.2;
+    letter-spacing: 0.3px;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-subtitle {
+    font-size: var(--ui-fs-helper);
+    color: var(--ui-text-secondary);
+    line-height: 1.35;
+    margin-top: 2px;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-close-x {
+    width: var(--ui-touch-min) !important;
+    height: var(--ui-touch-min) !important;
+    min-width: var(--ui-touch-min) !important;
+    min-height: var(--ui-touch-min) !important;
+    border-radius: var(--ui-radius-sm) !important;
+    background: var(--ui-bg-card) !important;
+    border: 1px solid var(--ui-border-subtle) !important;
+    color: var(--ui-text-primary) !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    cursor: pointer;
+}
+
+body.ui-shell-v2 #modal-daily-quests #daily-quests-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding-right: 0 !important;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-card {
+    background: var(--ui-bg-card);
+    border: 1.5px solid var(--ui-border-subtle);
+    border-radius: var(--ui-radius-sm);
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-card.is-ready {
+    border-color: var(--ui-gold);
+    background: linear-gradient(135deg, rgba(212, 175, 87, 0.12) 0%, var(--ui-bg-card) 100%);
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-card.is-claimed {
+    border-color: rgba(212, 175, 87, 0.28);
+    opacity: 0.82;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-card-body {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-card-title {
+    font-size: var(--ui-fs-body);
+    font-weight: 800;
+    color: var(--ui-text-primary);
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-card-reward {
+    font-size: var(--ui-fs-helper);
+    color: var(--ui-text-secondary);
+    margin-top: 3px;
+    line-height: 1.3;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-card-reward b {
+    color: var(--ui-gold-bright);
+    font-weight: 800;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--ui-bg-deep);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 8px;
+    border: 1px solid rgba(181, 193, 208, 0.14);
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-progress-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--ui-teal-deep), var(--ui-teal));
+    transition: width 0.25s ease;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-card.is-ready .ui-dq-progress-fill,
+body.ui-shell-v2 #modal-daily-quests .ui-dq-card.is-claimed .ui-dq-progress-fill {
+    background: linear-gradient(90deg, var(--ui-gold-deep), var(--ui-gold-bright));
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-action-col {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-claim-btn {
+    min-width: 92px;
+    min-height: var(--ui-touch-min);
+    padding: 8px 12px;
+    border-radius: var(--ui-radius-sm);
+    font-size: var(--ui-fs-helper);
+    font-weight: 900;
+    border: 1.5px solid #f4df9e;
+    background: linear-gradient(180deg, var(--ui-gold-bright) 0%, var(--ui-gold) 70%, var(--ui-gold-deep) 100%);
+    color: var(--ui-text-on-gold);
+    cursor: pointer;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-claim-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-status-pill {
+    min-width: 72px;
+    min-height: 36px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--ui-bg-deep);
+    border: 1px solid var(--ui-border-subtle);
+    color: var(--ui-text-secondary);
+    font-size: var(--ui-fs-helper);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-status-pill.is-claimed {
+    background: var(--ui-gold-tint);
+    border-color: var(--ui-gold-dim);
+    color: var(--ui-gold-bright);
+}
+
+/* Grand Temple Chest Card */
+body.ui-shell-v2 #modal-daily-quests #daily-quests-master-chest {
+    margin-top: 0 !important;
+    flex-shrink: 0;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-master-card {
+    background: var(--ui-bg-card);
+    border: 1.5px solid var(--ui-border-subtle);
+    border-radius: var(--ui-radius-sm);
+    padding: 12px 14px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-master-card.is-ready {
+    border-color: var(--ui-gold);
+    background: linear-gradient(135deg, rgba(212, 175, 87, 0.16) 0%, var(--ui-bg-card) 100%);
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-master-card.is-claimed {
+    border-color: var(--ui-gold-dim);
+    background: rgba(212, 175, 87, 0.08);
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-master-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-master-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-master-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 10px;
+    background: var(--ui-bg-elevated);
+    border: 1px solid var(--ui-gold-dim);
+    color: var(--ui-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-master-title {
+    font-size: var(--ui-fs-body);
+    font-weight: 900;
+    color: var(--ui-text-primary);
+    line-height: 1.25;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-master-sub {
+    font-size: var(--ui-fs-helper);
+    color: var(--ui-text-secondary);
+    line-height: 1.35;
+    margin-top: 2px;
+}
+
+body.ui-shell-v2 #modal-daily-quests .ui-dq-footer-close {
+    margin-top: 0 !important;
+    min-height: var(--ui-touch-min) !important;
+    border-radius: var(--ui-radius-sm) !important;
+    background: var(--ui-bg-card) !important;
+    border: 1.5px solid var(--ui-border-subtle) !important;
+    color: var(--ui-text-primary) !important;
+    font-size: var(--ui-fs-body) !important;
+    font-weight: 800 !important;
+    width: 100% !important;
+    flex-shrink: 0;
+}
+
+/* Narrow viewport adjustments for Daily Quests */
+@media (max-width: 360px) {
+    body.ui-shell-v2 #modal-daily-quests .ui-dq-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body.ui-shell-v2 #modal-daily-quests .ui-dq-action-col {
+        justify-content: flex-end;
+    }
+
+    body.ui-shell-v2 #modal-daily-quests .ui-dq-claim-btn {
+        width: 100%;
+    }
+}
+
+/* ============================================================================
+ * REDUCED MOTION SUPPORT
+ * ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+    body.ui-shell-v2 *,
+    body.ui-shell-v2 *::before,
+    body.ui-shell-v2 *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+body.ui-shell-v2.reduce-motion *,
+body.ui-shell-v2.reduce-motion *::before,
+body.ui-shell-v2.reduce-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+}
