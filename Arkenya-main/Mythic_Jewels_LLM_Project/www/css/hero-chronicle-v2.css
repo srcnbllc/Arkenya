@@ -433,59 +433,73 @@ body.hero-chronicle-v2 #screen-worldmap #wooden-cards-container {
     width: 100% !important;
     display: flex !important;
     flex-direction: column !important;
-    gap: 14px !important;
+    gap: 10px !important;
     padding: 0 !important;
     margin: 0 !important;
     box-sizing: border-box !important;
 }
 
-/* Prominent themed stage transition banner (never an unlabeled blank gap) */
+/* Prominent opaque Obsidian/Gold themed stage transition banner directly between stages */
 body.hero-chronicle-v2 #screen-worldmap .hc-stage-transition-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 14px;
-    margin-bottom: 10px;
-    border-radius: 12px;
-    background: linear-gradient(90deg, rgba(212, 175, 87, 0.16) 0%, rgba(23, 36, 56, 0.94) 52%, rgba(73, 197, 212, 0.14) 100%);
-    border: 1px solid rgba(212, 175, 87, 0.45);
-    border-left: 4px solid #d4af57;
-    box-sizing: border-box;
-    text-align: left;
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 10px 14px !important;
+    margin: 6px 0 0 0 !important;
+    border-radius: 12px !important;
+    background: linear-gradient(90deg, #1b2d47 0%, #0f1e33 58%, #102a3c 100%) !important;
+    border: 1.5px solid #d4af57 !important;
+    border-left: 5px solid #d4af57 !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55) !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+    position: relative !important;
+    z-index: 4 !important;
+}
+
+body.hero-chronicle-v2 #screen-worldmap .hc-stage-transition-banner.is-locked-stage {
+    border-color: rgba(181, 193, 208, 0.35) !important;
+    border-left-color: #64748b !important;
+    background: linear-gradient(90deg, #162235 0%, #0d1726 100%) !important;
 }
 
 body.hero-chronicle-v2 #screen-worldmap .hc-stage-transition-title {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(13px, 3.6vw, 15px);
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    color: #f4f0e6;
-    line-height: 1.25;
+    display: block !important;
+    font-family: Georgia, 'Times New Roman', serif !important;
+    font-size: clamp(13.5px, 3.6vw, 15.5px) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.6px !important;
+    color: #f4f0e6 !important;
+    line-height: 1.25 !important;
 }
 
 body.hero-chronicle-v2 #screen-worldmap .hc-stage-transition-meta {
-    font-size: 11.5px;
-    font-weight: 800;
-    color: #49c5d4;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-body.hero-chronicle-v2 #screen-worldmap .hc-stage-group.hc-stage-locked .hc-stage-transition-banner {
-    border-left-color: #64748b;
-    border-color: rgba(181, 193, 208, 0.24);
-    background: linear-gradient(90deg, rgba(100, 116, 139, 0.16) 0%, rgba(16, 27, 45, 0.94) 100%);
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    color: #49c5d4 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
 }
 
 body.hero-chronicle-v2 #screen-worldmap .hc-stage-group {
-    background: #101b2d;
-    border: 1px solid rgba(212, 175, 87, 0.32);
-    border-radius: 16px;
-    padding: 14px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-    box-sizing: border-box;
-    width: 100%;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    background: #101b2d !important;
+    border: 1px solid rgba(212, 175, 87, 0.32) !important;
+    border-radius: 16px !important;
+    padding: 14px !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5) !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
 }
 
 body.hero-chronicle-v2 #screen-worldmap .hc-stage-group.hc-stage-locked {

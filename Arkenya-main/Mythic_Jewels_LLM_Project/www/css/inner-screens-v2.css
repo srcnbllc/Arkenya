@@ -259,13 +259,20 @@ body.inner-screens-v2 #screen-store > div:first-child > div {
 
 body.inner-screens-v2 #screen-store > div:first-child button {
     min-height: var(--is-touch-min) !important;
-    min-width: var(--is-touch-min) !important;
-    padding: 0 14px !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: 100% !important;
+    padding: 8px 14px !important;
     border-radius: var(--is-radius-sm) !important;
     background: var(--is-bg-card) !important;
     border: 1.5px solid var(--is-gold-dim) !important;
     color: var(--is-text-primary) !important;
     font-size: 13px !important;
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
 }
 
 body.inner-screens-v2 #screen-store #screen-store-scroll {
@@ -273,6 +280,41 @@ body.inner-screens-v2 #screen-store #screen-store-scroll {
     margin: 0 auto !important;
     padding: 16px 16px 96px 16px !important;
     box-sizing: border-box !important;
+}
+
+/* Section header rows (e.g. 1. GÜNLÜK TAPINAK HAZİNELERİ + Olasılıklar + Zincir: Gün 1/7) */
+body.inner-screens-v2 #screen-store #screen-store-scroll > div:first-child > div:first-child {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    align-items: center !important;
+}
+
+body.inner-screens-v2 #screen-store #screen-store-scroll > div:first-child > div:first-child > div:last-child {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    max-width: 100% !important;
+}
+
+body.inner-screens-v2 #screen-store #btn-store-drop-rates,
+body.inner-screens-v2 #screen-store #store-streak-badge {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 40px !important;
+    height: auto !important;
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
 }
 
 body.inner-screens-v2 #screen-store #store-card-free-gift,
@@ -283,25 +325,65 @@ body.inner-screens-v2 #screen-store #store-card-extra-lives {
     border: 1.5px solid var(--is-gold-dim) !important;
     border-radius: var(--is-radius-md) !important;
     box-shadow: 0 6px 18px rgba(4, 8, 16, 0.55) !important;
-}
-
-body.inner-screens-v2 #screen-store #screen-store-scroll button {
-    min-height: var(--is-touch-min) !important;
-    min-width: var(--is-touch-min) !important;
-    height: auto !important;
-    padding: 8px 12px !important;
-    border-radius: 10px !important;
-    font-size: 12.5px !important;
-    font-weight: 800 !important;
+    min-width: 0 !important;
     box-sizing: border-box !important;
 }
 
-body.inner-screens-v2 #screen-store #btn-store-drop-rates,
-body.inner-screens-v2 #screen-store #store-streak-badge {
-    min-height: 40px !important;
-    padding: 6px 10px !important;
-    font-size: 12px !important;
+/* Balanced 2-col daily cards grid & flexible quest banner */
+body.inner-screens-v2 #screen-store #screen-store-scroll > div:first-child > div:nth-child(2) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+}
+
+body.inner-screens-v2 #screen-store #store-card-daily-quests-banner {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+}
+
+body.inner-screens-v2 #screen-store #store-quests-action-container {
+    margin-left: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+/* ALL buttons inside #screen-store: crisp wrapping, zero text clipping at 320px–412px */
+body.inner-screens-v2 #screen-store #screen-store-scroll button:not(#btn-store-drop-rates) {
+    min-height: var(--is-touch-min) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    padding: 8px 12px !important;
     border-radius: 10px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+    overflow-wrap: break-word !important;
+    text-align: center !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+}
+
+/* Booster & market item rows: prevent button squeeze on narrow screens */
+body.inner-screens-v2 #screen-store #screen-store-scroll > div > div[style*="justify-content: space-between"] {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+}
+
+body.inner-screens-v2 #screen-store #screen-store-scroll > div > div[style*="justify-content: space-between"] > div:first-child {
+    min-width: 150px !important;
+    flex: 1 1 150px !important;
+}
+
+body.inner-screens-v2 #screen-store #screen-store-scroll > div > div[style*="justify-content: space-between"] > div:last-child {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    max-width: 100% !important;
 }
 
 /* ============================================================================

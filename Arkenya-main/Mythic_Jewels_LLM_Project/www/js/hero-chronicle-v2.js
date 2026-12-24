@@ -328,15 +328,21 @@
             const starsText = '★ ' + starsInZone + ' / 30';
 
             const transitionLabel = en
-                ? ('STAGE ' + z + ' • ' + String(zoneTitle).toUpperCase())
-                : ('ETAP ' + z + ' • ' + String(zoneTitle).toUpperCase());
-            const transitionMeta = ZONE_RANGES[z] + ' · ' + starsText;
+                ? ('STAGE ' + ROMAN[z] + ' • ' + String(zoneTitle).toUpperCase() + ' (Levels ' + ZONE_RANGES[z] + ')')
+                : ('ETAP ' + ROMAN[z] + ' • ' + String(zoneTitle).toUpperCase() + ' (Bölüm ' + ZONE_RANGES[z] + ')');
+            const transitionMeta = completedInZone + '/10 · ' + starsText;
+
+            const transitionBanner = document.createElement('div');
+            transitionBanner.className = 'hc-stage-transition-banner' + (stageLocked ? ' is-locked-stage' : '');
+            transitionBanner.id = 'hc-stage-transition-' + z;
+            transitionBanner.setAttribute('role', 'region');
+            transitionBanner.setAttribute('aria-label', transitionLabel);
+            transitionBanner.innerHTML =
+                '<span class="hc-stage-transition-title">' + escapeHtml(transitionLabel) + '</span>' +
+                '<span class="hc-stage-transition-meta">' + escapeHtml(transitionMeta) + '</span>';
+            frag.appendChild(transitionBanner);
 
             section.innerHTML =
-                '<div class="hc-stage-transition-banner" role="region" aria-label="' + escapeHtml(transitionLabel) + '">' +
-                    '<span class="hc-stage-transition-title">' + escapeHtml(transitionLabel) + '</span>' +
-                    '<span class="hc-stage-transition-meta">' + escapeHtml(transitionMeta) + '</span>' +
-                '</div>' +
                 '<div class="hc-stage-header">' +
                     '<img class="hc-stage-thumb" src="' + escapeHtml(thumbUrl) + '" alt="" loading="lazy" decoding="async">' +
                     '<div class="hc-stage-head-info">' +
