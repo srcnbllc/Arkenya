@@ -1,0 +1,441 @@
+/* ============================================================================
+ * ARKENYA — STAGE F: UNSEEN INNER SCREENS V2 (League, Store, Settings, Profile, Results)
+ * Strictly scoped under body.inner-screens-v2 for instant reversible toggling.
+ * - Palette: Obsidian Blue (#080e19/#101b2d/#111d30/#172438),
+ *            Antique Gold (#d4af57), Turquoise (#49c5d4),
+ *            Danger Red (#c9474c / #a92d39), Text (#f4f0e6 / #b5c1d0).
+ * - Touch targets >= 48 CSS px, max-width 640px centered on tablet/desktop,
+ *   0 horizontal overflow at 320px–1366px.
+ * - Zero invented prices, rewards, league names, or options.
+ * ============================================================================ */
+
+body.inner-screens-v2 {
+    --is-bg-deep: #080e19;
+    --is-bg-surface: #101b2d;
+    --is-bg-card: #111d30;
+    --is-bg-elevated: #172438;
+    --is-border-subtle: rgba(181, 193, 208, 0.2);
+
+    --is-gold: #d4af57;
+    --is-gold-bright: #e7c97c;
+    --is-gold-deep: #9c7a2f;
+    --is-gold-dim: rgba(212, 175, 87, 0.38);
+    --is-gold-tint: rgba(212, 175, 87, 0.14);
+
+    --is-teal: #49c5d4;
+    --is-teal-deep: #248a9c;
+    --is-teal-dim: rgba(73, 197, 212, 0.36);
+
+    --is-danger: #c9474c;
+    --is-danger-deep: #a92d39;
+    --is-danger-surface: #231119;
+    --is-danger-text: #f7c5c8;
+
+    --is-text-primary: #f4f0e6;
+    --is-text-secondary: #b5c1d0;
+    --is-text-on-gold: #0b111d;
+
+    --is-touch-min: 48px;
+    --is-radius-sm: 12px;
+    --is-radius-md: 16px;
+}
+
+body.inner-screens-v2 .is-svg-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    vertical-align: middle;
+    pointer-events: none;
+}
+
+body.inner-screens-v2 .is-svg-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ============================================================================
+ * SHARED STAGE F MODAL FRAME TOKENS
+ * ============================================================================ */
+body.inner-screens-v2 #modal-leaderboard.modal-overlay,
+body.inner-screens-v2 #modal-payment.modal-overlay,
+body.inner-screens-v2 #modal-daily-reward.modal-overlay,
+body.inner-screens-v2 #modal-drop-rates.modal-overlay,
+body.inner-screens-v2 #modal-settings.modal-overlay,
+body.inner-screens-v2 #modal-confirm-reset.modal-overlay,
+body.inner-screens-v2 #modal-profile-setup.modal-overlay,
+body.inner-screens-v2 #modal-achievements.modal-overlay,
+body.inner-screens-v2 #modal-victory.modal-overlay,
+body.inner-screens-v2 #modal-defeat.modal-overlay,
+body.inner-screens-v2 #modal-save-me.modal-overlay,
+body.inner-screens-v2 #modal-out-of-lives.modal-overlay,
+body.inner-screens-v2 #modal-final-celebration.modal-overlay {
+    background: rgba(6, 10, 19, 0.86) !important;
+    padding: 14px !important;
+    box-sizing: border-box !important;
+}
+
+body.inner-screens-v2 #modal-leaderboard .modal-card,
+body.inner-screens-v2 #modal-payment .modal-card,
+body.inner-screens-v2 #modal-daily-reward .modal-card,
+body.inner-screens-v2 #modal-drop-rates .modal-card,
+body.inner-screens-v2 #modal-settings .modal-card,
+body.inner-screens-v2 #modal-profile-setup .modal-card,
+body.inner-screens-v2 #modal-achievements .modal-card,
+body.inner-screens-v2 #modal-victory .modal-card,
+body.inner-screens-v2 #modal-save-me .modal-card,
+body.inner-screens-v2 #modal-final-celebration .modal-card {
+    width: 100% !important;
+    max-width: 480px !important;
+    max-height: min(90dvh, 780px) !important;
+    padding: 16px !important;
+    border-radius: var(--is-radius-md) !important;
+    border: 1.5px solid var(--is-gold) !important;
+    background: linear-gradient(180deg, var(--is-bg-elevated) 0%, var(--is-bg-surface) 44%, var(--is-bg-deep) 100%) !important;
+    color: var(--is-text-primary) !important;
+    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.88) !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+}
+
+/* Danger Red Modals: Reset Confirm, Defeat, Out of Lives */
+body.inner-screens-v2 #modal-confirm-reset .modal-card,
+body.inner-screens-v2 #modal-defeat .modal-card,
+body.inner-screens-v2 #modal-out-of-lives .modal-card {
+    width: 100% !important;
+    max-width: 440px !important;
+    max-height: min(90dvh, 740px) !important;
+    padding: 16px !important;
+    border-radius: var(--is-radius-md) !important;
+    border: 1.5px solid var(--is-danger) !important;
+    background: linear-gradient(180deg, var(--is-danger-surface) 0%, var(--is-bg-surface) 42%, var(--is-bg-deep) 100%) !important;
+    color: var(--is-text-primary) !important;
+    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.9) !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+}
+
+/* Unified >=48px Close X Buttons & Primary/Secondary Action Buttons across Stage F Modals */
+body.inner-screens-v2 #modal-leaderboard .modal-close,
+body.inner-screens-v2 #modal-payment .modal-close,
+body.inner-screens-v2 #modal-settings .modal-close,
+body.inner-screens-v2 #modal-profile-setup .modal-close,
+body.inner-screens-v2 #modal-save-me .modal-close,
+body.inner-screens-v2 #modal-achievements button[onclick*="closeModal"],
+body.inner-screens-v2 #modal-drop-rates button[onclick*="closeModal"] {
+    min-width: var(--is-touch-min) !important;
+    min-height: var(--is-touch-min) !important;
+    border-radius: var(--is-radius-sm) !important;
+    background: var(--is-bg-card) !important;
+    border: 1px solid var(--is-border-subtle) !important;
+    color: var(--is-text-primary) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+}
+
+body.inner-screens-v2 #modal-leaderboard .btn-action-sub,
+body.inner-screens-v2 #modal-payment .btn-action-gold,
+body.inner-screens-v2 #modal-payment .btn-action-sub,
+body.inner-screens-v2 #modal-daily-reward .btn-action-gold,
+body.inner-screens-v2 #modal-daily-reward .btn-action-sub,
+body.inner-screens-v2 #modal-drop-rates .btn-action-sub,
+body.inner-screens-v2 #modal-settings button,
+body.inner-screens-v2 #modal-confirm-reset button,
+body.inner-screens-v2 #modal-profile-setup #profile-btn-submit,
+body.inner-screens-v2 #modal-achievements .btn-action-sub,
+body.inner-screens-v2 #modal-victory button,
+body.inner-screens-v2 #modal-defeat button,
+body.inner-screens-v2 #modal-save-me button,
+body.inner-screens-v2 #modal-out-of-lives button,
+body.inner-screens-v2 #modal-final-celebration button {
+    min-height: var(--is-touch-min) !important;
+    height: auto !important;
+    border-radius: var(--is-radius-sm) !important;
+    box-sizing: border-box !important;
+}
+
+body.inner-screens-v2 .btn-action-gold {
+    background: linear-gradient(180deg, var(--is-gold-bright) 0%, var(--is-gold) 65%, var(--is-gold-deep) 100%) !important;
+    border: 1.5px solid #f4df9e !important;
+    color: var(--is-text-on-gold) !important;
+    font-weight: 900 !important;
+    box-shadow: 0 6px 18px rgba(4, 8, 16, 0.55) !important;
+}
+
+body.inner-screens-v2 #modal-leaderboard .btn-action-sub,
+body.inner-screens-v2 #modal-payment .btn-action-sub,
+body.inner-screens-v2 #modal-daily-reward .btn-action-sub,
+body.inner-screens-v2 #modal-drop-rates .btn-action-sub,
+body.inner-screens-v2 #modal-achievements .btn-action-sub,
+body.inner-screens-v2 #modal-victory .btn-action-sub,
+body.inner-screens-v2 #modal-defeat .btn-action-sub,
+body.inner-screens-v2 #modal-save-me .btn-action-sub,
+body.inner-screens-v2 #modal-out-of-lives .btn-action-sub,
+body.inner-screens-v2 #modal-final-celebration .btn-action-sub {
+    background: var(--is-bg-card) !important;
+    border: 1.5px solid var(--is-border-subtle) !important;
+    color: var(--is-text-primary) !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+}
+
+/* ============================================================================
+ * 1. LEAGUE (#modal-leaderboard)
+ * ============================================================================ */
+body.inner-screens-v2 #modal-leaderboard .modal-card {
+    max-width: 600px !important;
+}
+
+body.inner-screens-v2 #modal-leaderboard .modal-title {
+    font-size: 20px !important;
+    color: var(--is-text-primary) !important;
+}
+
+body.inner-screens-v2 #modal-leaderboard #lb-league-badge {
+    font-size: 12px !important;
+    color: var(--is-gold-bright) !important;
+}
+
+body.inner-screens-v2 #modal-leaderboard #lb-season-reward-box {
+    background: var(--is-bg-card) !important;
+    border: 1px solid var(--is-gold-dim) !important;
+    border-radius: var(--is-radius-sm) !important;
+    padding: 12px !important;
+}
+
+body.inner-screens-v2 #modal-leaderboard #tab-aylik,
+body.inner-screens-v2 #modal-leaderboard #tab-haftalik,
+body.inner-screens-v2 #modal-leaderboard #tab-genel,
+body.inner-screens-v2 #modal-leaderboard #btn-refresh-lb {
+    min-height: var(--is-touch-min) !important;
+    height: var(--is-touch-min) !important;
+    min-width: var(--is-touch-min) !important;
+    border-radius: 10px !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+}
+
+body.inner-screens-v2 #modal-leaderboard #leaderboard-list {
+    background: var(--is-bg-deep) !important;
+    border: 1px solid var(--is-border-subtle) !important;
+    border-radius: var(--is-radius-sm) !important;
+    padding: 8px !important;
+}
+
+body.inner-screens-v2 #modal-leaderboard #lb-player-card {
+    background: var(--is-bg-elevated) !important;
+    border: 1.5px solid var(--is-gold) !important;
+    border-radius: var(--is-radius-sm) !important;
+    padding: 10px 12px !important;
+    margin-bottom: 10px;
+}
+
+/* ============================================================================
+ * 2. TREASURE / STORE (#screen-store)
+ * ============================================================================ */
+body.inner-screens-v2 #screen-store {
+    background: linear-gradient(180deg, var(--is-bg-deep) 0%, var(--is-bg-surface) 50%, var(--is-bg-deep) 100%) !important;
+}
+
+body.inner-screens-v2 #screen-store > div:first-child {
+    background: rgba(16, 27, 45, 0.98) !important;
+    border-bottom: 1.5px solid var(--is-gold-dim) !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+}
+
+body.inner-screens-v2 #screen-store > div:first-child > div {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+}
+
+body.inner-screens-v2 #screen-store > div:first-child button {
+    min-height: var(--is-touch-min) !important;
+    min-width: var(--is-touch-min) !important;
+    padding: 0 14px !important;
+    border-radius: var(--is-radius-sm) !important;
+    background: var(--is-bg-card) !important;
+    border: 1.5px solid var(--is-gold-dim) !important;
+    color: var(--is-text-primary) !important;
+    font-size: 13px !important;
+}
+
+body.inner-screens-v2 #screen-store #screen-store-scroll {
+    max-width: 640px !important;
+    margin: 0 auto !important;
+    padding: 16px 16px 96px 16px !important;
+    box-sizing: border-box !important;
+}
+
+body.inner-screens-v2 #screen-store #store-card-free-gift,
+body.inner-screens-v2 #screen-store #store-card-ad-chest,
+body.inner-screens-v2 #screen-store #store-card-daily-quests-banner,
+body.inner-screens-v2 #screen-store #store-card-extra-lives {
+    background: var(--is-bg-card) !important;
+    border: 1.5px solid var(--is-gold-dim) !important;
+    border-radius: var(--is-radius-md) !important;
+    box-shadow: 0 6px 18px rgba(4, 8, 16, 0.55) !important;
+}
+
+body.inner-screens-v2 #screen-store #screen-store-scroll button {
+    min-height: var(--is-touch-min) !important;
+    min-width: var(--is-touch-min) !important;
+    height: auto !important;
+    padding: 8px 12px !important;
+    border-radius: 10px !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    box-sizing: border-box !important;
+}
+
+body.inner-screens-v2 #screen-store #btn-store-drop-rates,
+body.inner-screens-v2 #screen-store #store-streak-badge {
+    min-height: 40px !important;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    border-radius: 10px !important;
+}
+
+/* ============================================================================
+ * 3. SETTINGS (#modal-settings, #modal-confirm-reset)
+ * ============================================================================ */
+body.inner-screens-v2 #modal-settings .modal-title {
+    font-size: 22px !important;
+    color: var(--is-text-primary) !important;
+}
+
+body.inner-screens-v2 #modal-settings [id^="btn-settings-"],
+body.inner-screens-v2 #modal-settings button[onclick*="openProfileModal"] {
+    min-width: 88px !important;
+    min-height: var(--is-touch-min) !important;
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    border-radius: 10px !important;
+}
+
+body.inner-screens-v2 #modal-settings button[onclick*="modal-confirm-reset"] {
+    background: rgba(201, 71, 76, 0.16) !important;
+    border: 1.5px solid var(--is-danger) !important;
+    color: var(--is-danger-text) !important;
+}
+
+body.inner-screens-v2 #modal-confirm-reset button[onclick*="executeFullGameReset"] {
+    background: linear-gradient(180deg, var(--is-danger) 0%, var(--is-danger-deep) 100%) !important;
+    border: 1.5px solid rgba(247, 197, 200, 0.5) !important;
+    color: #ffffff !important;
+    font-weight: 900 !important;
+}
+
+body.inner-screens-v2 #modal-confirm-reset .btn-action-sub {
+    background: var(--is-bg-card) !important;
+    border: 1.5px solid var(--is-gold-dim) !important;
+    color: var(--is-text-primary) !important;
+}
+
+/* ============================================================================
+ * 4. PROFILE & ACHIEVEMENTS (#modal-profile-setup, #modal-achievements)
+ * ============================================================================ */
+body.inner-screens-v2 #modal-profile-setup #profile-input-username {
+    min-height: var(--is-touch-min) !important;
+    height: var(--is-touch-min) !important;
+    background: var(--is-bg-deep) !important;
+    border: 1.5px solid var(--is-gold-dim) !important;
+    border-radius: var(--is-radius-sm) !important;
+    color: var(--is-text-primary) !important;
+    font-size: 15px !important;
+}
+
+body.inner-screens-v2 #modal-profile-setup #profile-input-username:focus-visible {
+    outline: 2.5px solid var(--is-gold) !important;
+    outline-offset: 2px !important;
+    border-color: var(--is-gold) !important;
+}
+
+body.inner-screens-v2 #modal-profile-setup .profile-hero-card {
+    background: var(--is-bg-card) !important;
+    border: 1.5px solid var(--is-border-subtle) !important;
+    border-radius: var(--is-radius-sm) !important;
+    min-height: 96px;
+}
+
+body.inner-screens-v2 #modal-profile-setup .profile-hero-card.selected {
+    border-color: var(--is-gold) !important;
+    background: var(--is-bg-elevated) !important;
+    box-shadow: 0 0 0 1px var(--is-gold-dim) !important;
+}
+
+/* ============================================================================
+ * 5. RESULT & RECOVERY MODALS (#modal-victory, #modal-defeat, #modal-save-me,
+ *    #modal-out-of-lives, #modal-final-celebration)
+ * ============================================================================ */
+body.inner-screens-v2 #modal-victory .modal-title,
+body.inner-screens-v2 #modal-defeat .modal-title,
+body.inner-screens-v2 #modal-save-me .modal-title,
+body.inner-screens-v2 #modal-out-of-lives .modal-title,
+body.inner-screens-v2 #modal-final-celebration .modal-title {
+    font-size: 21px !important;
+    color: var(--is-text-primary) !important;
+    text-shadow: none !important;
+}
+
+body.inner-screens-v2 #modal-victory #victory-xp-fill {
+    background: linear-gradient(90deg, var(--is-teal-deep), var(--is-teal)) !important;
+}
+
+body.inner-screens-v2 #modal-defeat #defeat-score-summary {
+    background: var(--is-bg-card) !important;
+    border: 1px solid rgba(201, 71, 76, 0.4) !important;
+    border-radius: var(--is-radius-sm) !important;
+    padding: 10px 12px !important;
+    font-size: 13px !important;
+}
+
+body.inner-screens-v2 #modal-out-of-lives #btn-lives-reward-ad {
+    background: linear-gradient(180deg, var(--is-gold-bright) 0%, var(--is-gold) 65%, var(--is-gold-deep) 100%) !important;
+    color: var(--is-text-on-gold) !important;
+    border: 1.5px solid #f4df9e !important;
+    box-shadow: none !important;
+}
+
+body.inner-screens-v2 #modal-out-of-lives #btn-lives-reward-ad > div:last-child {
+    color: rgba(11, 17, 29, 0.82) !important;
+}
+
+/* Narrow 320px Mobile Reflow (0 Horizontal Overflow) */
+@media (max-width: 360px) {
+    body.inner-screens-v2 #screen-store #screen-store-scroll {
+        padding: 12px 10px 92px 10px !important;
+    }
+
+    body.inner-screens-v2 #screen-store #store-card-free-gift,
+    body.inner-screens-v2 #screen-store #store-card-ad-chest {
+        padding: 10px 8px !important;
+    }
+
+    body.inner-screens-v2 #modal-leaderboard #tab-aylik,
+    body.inner-screens-v2 #modal-leaderboard #tab-haftalik,
+    body.inner-screens-v2 #modal-leaderboard #tab-genel {
+        font-size: 11px !important;
+        padding: 0 2px !important;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    body.inner-screens-v2 #modal-profile-setup *,
+    body.inner-screens-v2 #modal-save-me *,
+    body.inner-screens-v2 #modal-out-of-lives *,
+    body.inner-screens-v2 #modal-final-celebration * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

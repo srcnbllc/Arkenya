@@ -77,10 +77,72 @@
             '<path d="M8 11V7a4 4 0 0 1 8 0v4"/>' +
         '</svg>';
 
+    const SVG_CHECK =
+        '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<polyline points="20 6 9 17 4 12"/>' +
+        '</svg>';
+
+    function computeHeroScaling(heroId, level) {
+        const lv = Math.max(1, Math.min(5, Math.floor(Number(level) || 1)));
+        if (typeof window.getHeroPowerScaling === 'function') {
+            try {
+                const s = window.getHeroPowerScaling(heroId, lv);
+                if (s && typeof s === 'object') return s;
+            } catch (_) {}
+        }
+        const delta = lv - 1;
+        return {
+            heroId: heroId,
+            level: lv,
+            maxLevel: 5,
+            maxUses: lv >= 3 ? 2 : 1,
+            gaugeBonusPct: delta * 10,
+            gaugeBonusMult: Number((1 + delta * 0.10).toFixed(2)),
+            passiveBonusPct: Number((delta * 2.5).toFixed(1)),
+            passiveScoreMult: Number((1 + delta * 0.025).toFixed(3)),
+            abilityExtraTargets: delta,
+            abilityBonusPct: delta * 10,
+            abilityScoreMult: Number((1 + delta * 0.10).toFixed(2))
+        };
+    }
+
+    function moveSelectedBadgeOffPortrait(active) {
+        const card = document.querySelector('#screen-hero .hero-card-epic');
+        const portrait = document.getElementById('hero-portrait-img');
+        const selectedTag = document.getElementById('selected-hero-tag');
+        if (!card || !portrait || !selectedTag) return;
+
+        let topBar = document.getElementById('hc-hero-top-meta');
+        if (active) {
+            if (!topBar) {
+                topBar = document.createElement('div');
+                topBar.id = 'hc-hero-top-meta';
+                topBar.className = 'hc-hero-top-meta';
+                const slot = document.createElement('div');
+                slot.className = 'hc-selected-slot';
+                slot.id = 'hc-selected-slot';
+                topBar.appendChild(slot);
+                card.insertBefore(topBar, portrait);
+            }
+            const slotEl = document.getElementById('hc-selected-slot') || topBar;
+            if (selectedTag.parentElement !== slotEl) {
+                slotEl.appendChild(selectedTag);
+            }
+        } else {
+            if (selectedTag.parentElement !== portrait) {
+                portrait.insertBefore(selectedTag, portrait.firstChild);
+            }
+            if (topBar) topBar.remove();
+            const effectsEl = document.getElementById('hc-power-effects');
+            if (effectsEl) effectsEl.remove();
+        }
+    }
+
     function syncBodyClass(active) {
         if (typeof document !== 'undefined' && document.body) {
             document.body.classList.toggle('hero-chronicle-v2', !!active);
         }
+        moveSelectedBadgeOffPortrait(!!active);
     }
 
     // =========================================================================
@@ -124,11 +186,21 @@
             }
         });
 
-        // 5-seal power level indicator (◆ ◇ ◇ ◇ ◇) from real gameState.heroLevels
+        // Move selected badge off portrait and replace emoji with crisp SVG check
+        const selectedTag = document.getElementById('selected-hero-tag');
+        if (selectedTag) {
+            const isEquippedHero = (unlocked && selectedHero === heroId);
+            selectedTag.classList.toggle('hc-hidden', !isEquippedHero);
+            selectedTag.style.display = isEquippedHero ? 'inline-flex' : 'none';
+            selectedTag.innerHTML = SVG_CHECK + '<span>' + (en ? 'SELECTED HERO' : 'SEÇİLİ KAHRAMAN') + '</span>';
+        }
+
+        // 5-seal power level indicator (◆ ◇ ◇ ◇ ◇) + real gameplay scaling breakdown
         const lvlBadgeEl = document.getElementById('hero-level-badge');
+        const clampedLvl = Math.max(1, Math.min(5, Number(curLvl) || 1));
+        const scaling = computeHeroScaling(heroId, clampedLvl);
         if (lvlBadgeEl && hero) {
             if (unlocked) {
-                const clampedLvl = Math.max(1, Math.min(5, Number(curLvl) || 1));
                 let sealsHtml = '';
                 for (let s = 1; s <= 5; s++) {
                     sealsHtml += '<span class="hc-seal-glyph' + (s <= clampedLvl ? ' filled' : '') + '" aria-hidden="true">' + (s <= clampedLvl ? '◆' : '◇') + '</span>';
@@ -142,6 +214,49 @@
                     ? ('UNLOCK REQUIREMENT: LEVEL ' + hero.unlockReqLvl)
                     : ('AÇILIŞ ŞARTI: BÖLÜM ' + hero.unlockReqLvl);
                 lvlBadgeEl.innerHTML = '<span>' + reqLbl + '</span><span class="hc-seals-row" aria-hidden="true">' + SVG_LOCK + '</span>';
+            }
+
+            // Render real gameplay scaling pills right under #hero-level-badge
+            let effectsEl = document.getElementById('hc-power-effects');
+            if (!effectsEl && lvlBadgeEl.parentElement) {
+                effectsEl = document.createElement('div');
+                effectsEl.id = 'hc-power-effects';
+                effectsEl.className = 'hc-power-effects';
+                lvlBadgeEl.parentElement.insertBefore(effectsEl, lvlBadgeEl.nextSibling);
+            }
+            if (effectsEl) {
+                const chargePct = Math.round(Number(scaling.gaugeBonusPct != null ? scaling.gaugeBonusPct : (clampedLvl - 1) * 10));
+                const scorePct = Number(scaling.passiveBonusPct != null ? scaling.passiveBonusPct : ((clampedLvl - 1) * 2.5));
+                const extraTgt = Number(scaling.abilityExtraTargets != null ? scaling.abilityExtraTargets : (clampedLvl - 1));
+                const uses = Number(scaling.maxUses != null ? scaling.maxUses : (clampedLvl >= 3 ? 2 : 1));
+                if (unlocked) {
+                    effectsEl.style.display = 'flex';
+                    effectsEl.innerHTML =
+                        '<span class="hc-power-pill">' + (en ? 'Charge: +' : 'Şarj: +') + chargePct + '%</span>' +
+                        '<span class="hc-power-pill is-gold">' + (en ? 'Score Bonus: +' : 'Skor Bonusu: +') + scorePct + '%</span>' +
+                        '<span class="hc-power-pill">' + (en ? 'Ability Power: +' : 'Yetenek Gücü: +') + extraTgt + '</span>' +
+                        '<span class="hc-power-pill">' + uses + (en ? ' Use/Stage' : ' Kullanım') + '</span>';
+                } else {
+                    effectsEl.style.display = 'none';
+                }
+            }
+        }
+
+        // Update upgrade footnote with real Lv1 -> Lv5 gameplay scaling summary
+        const footnoteEl = document.getElementById('hero-upgrade-footnote');
+        if (footnoteEl && unlocked) {
+            if (clampedLvl < 5) {
+                const nextS = computeHeroScaling(heroId, clampedLvl + 1);
+                const nextCharge = Math.round(Number(nextS.gaugeBonusPct != null ? nextS.gaugeBonusPct : (clampedLvl * 10)));
+                const nextScore = Number(nextS.passiveBonusPct != null ? nextS.passiveBonusPct : (clampedLvl * 2.5));
+                const nextTgt = Number(nextS.abilityExtraTargets != null ? nextS.abilityExtraTargets : clampedLvl);
+                footnoteEl.innerHTML = en
+                    ? ('Next Lv.' + (clampedLvl + 1) + ': <b>+' + nextCharge + '% Charge</b> · <b>+' + nextScore + '% Score</b> · <b>+' + nextTgt + ' Ability Power</b>')
+                    : ('Sonraki Sv.' + (clampedLvl + 1) + ': <b>+' + nextCharge + '% Şarj</b> · <b>+' + nextScore + '% Skor</b> · <b>+' + nextTgt + ' Yetenek Gücü</b>');
+            } else {
+                footnoteEl.innerHTML = en
+                    ? '<b>Maximum Power Reached (Lv.5):</b> +40% Charge · +10% Score · +4 Ability Power · 2 Uses'
+                    : '<b>Maksimum Güç (Sv.5):</b> +%40 Şarj · +%10 Skor · +4 Yetenek Gücü · 2 Kullanım';
             }
         }
 
@@ -212,7 +327,16 @@
                 : (completedInZone + ' / 10 Tamamlandı');
             const starsText = '★ ' + starsInZone + ' / 30';
 
+            const transitionLabel = en
+                ? ('STAGE ' + z + ' • ' + String(zoneTitle).toUpperCase())
+                : ('ETAP ' + z + ' • ' + String(zoneTitle).toUpperCase());
+            const transitionMeta = ZONE_RANGES[z] + ' · ' + starsText;
+
             section.innerHTML =
+                '<div class="hc-stage-transition-banner" role="region" aria-label="' + escapeHtml(transitionLabel) + '">' +
+                    '<span class="hc-stage-transition-title">' + escapeHtml(transitionLabel) + '</span>' +
+                    '<span class="hc-stage-transition-meta">' + escapeHtml(transitionMeta) + '</span>' +
+                '</div>' +
                 '<div class="hc-stage-header">' +
                     '<img class="hc-stage-thumb" src="' + escapeHtml(thumbUrl) + '" alt="" loading="lazy" decoding="async">' +
                     '<div class="hc-stage-head-info">' +

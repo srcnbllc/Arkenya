@@ -148,7 +148,26 @@ body.hero-chronicle-v2 #screen-hero .hero-card-epic {
     gap: 10px !important;
 }
 
-/* Portrait Frame (uses existing licensed Assets/Art/ portraits) */
+/* Top header bar inside hero card (above portrait — ZERO face overlap) */
+body.hero-chronicle-v2 #screen-hero .hc-hero-top-meta {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-height: 30px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+body.hero-chronicle-v2 #screen-hero .hc-selected-slot {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+/* Portrait Frame (uses existing licensed Assets/Art/ portraits — zero top badge overlap) */
 body.hero-chronicle-v2 #screen-hero #hero-portrait-img.hero-portrait-frame {
     position: relative !important;
     width: 100% !important;
@@ -156,7 +175,7 @@ body.hero-chronicle-v2 #screen-hero #hero-portrait-img.hero-portrait-frame {
     border-radius: 14px !important;
     background-color: #080e19 !important;
     background-size: cover !important;
-    background-position: center 18% !important;
+    background-position: center 12% !important;
     background-repeat: no-repeat !important;
     border: 1.5px solid rgba(212, 175, 87, 0.52) !important;
     box-shadow: inset 0 -48px 44px rgba(8, 14, 25, 0.85), 0 6px 18px rgba(0, 0, 0, 0.5) !important;
@@ -165,19 +184,60 @@ body.hero-chronicle-v2 #screen-hero #hero-portrait-img.hero-portrait-frame {
 }
 
 body.hero-chronicle-v2 #screen-hero #selected-hero-tag.selected-badge-tag {
-    position: absolute !important;
-    top: 10px !important;
-    left: 10px !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    width: auto !important;
+    max-width: 100% !important;
     background: linear-gradient(180deg, #f3d586 0%, #d4af57 100%) !important;
     color: #080e19 !important;
     border: 1px solid #fff2c6 !important;
     border-radius: 999px !important;
-    padding: 4px 12px !important;
+    padding: 4px 11px !important;
     font-size: 11px !important;
     font-weight: 900 !important;
     letter-spacing: 0.5px !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
-    z-index: 4 !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4) !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+
+body.hero-chronicle-v2 #screen-hero #selected-hero-tag.selected-badge-tag.hc-hidden {
+    display: none !important;
+}
+
+/* Power scaling breakdown strip under 5-seal badge */
+body.hero-chronicle-v2 #screen-hero .hc-power-effects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    margin: 0;
+}
+
+body.hero-chronicle-v2 #screen-hero .hc-power-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: rgba(73, 197, 212, 0.12);
+    border: 1px solid rgba(73, 197, 212, 0.34);
+    color: #c8eef3;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+body.hero-chronicle-v2 #screen-hero .hc-power-pill.is-gold {
+    background: rgba(212, 175, 87, 0.14);
+    border-color: rgba(212, 175, 87, 0.42);
+    color: #f3d586;
 }
 
 body.hero-chronicle-v2 #screen-hero #hero-lock-overlay.hero-lock-overlay {
@@ -373,10 +433,49 @@ body.hero-chronicle-v2 #screen-worldmap #wooden-cards-container {
     width: 100% !important;
     display: flex !important;
     flex-direction: column !important;
-    gap: 16px !important;
+    gap: 14px !important;
     padding: 0 !important;
     margin: 0 !important;
     box-sizing: border-box !important;
+}
+
+/* Prominent themed stage transition banner (never an unlabeled blank gap) */
+body.hero-chronicle-v2 #screen-worldmap .hc-stage-transition-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(212, 175, 87, 0.16) 0%, rgba(23, 36, 56, 0.94) 52%, rgba(73, 197, 212, 0.14) 100%);
+    border: 1px solid rgba(212, 175, 87, 0.45);
+    border-left: 4px solid #d4af57;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+body.hero-chronicle-v2 #screen-worldmap .hc-stage-transition-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(13px, 3.6vw, 15px);
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #f4f0e6;
+    line-height: 1.25;
+}
+
+body.hero-chronicle-v2 #screen-worldmap .hc-stage-transition-meta {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #49c5d4;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+body.hero-chronicle-v2 #screen-worldmap .hc-stage-group.hc-stage-locked .hc-stage-transition-banner {
+    border-left-color: #64748b;
+    border-color: rgba(181, 193, 208, 0.24);
+    background: linear-gradient(90deg, rgba(100, 116, 139, 0.16) 0%, rgba(16, 27, 45, 0.94) 100%);
 }
 
 body.hero-chronicle-v2 #screen-worldmap .hc-stage-group {
