@@ -10,10 +10,11 @@
  * ============================================================================ */
 body.hero-chronicle-v2 #screen-hero {
     background: radial-gradient(ellipse at 50% 0%, #142640 0%, #080e19 58%, #050a12 100%) !important;
-    padding: calc(74px + env(safe-area-inset-top, 0px)) 12px calc(94px + env(safe-area-inset-bottom, 22px)) 12px !important;
+    padding: calc(env(safe-area-inset-top, 0px) + 12px) 12px calc(92px + env(safe-area-inset-bottom, 0px)) 12px !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     box-sizing: border-box !important;
+    justify-content: flex-start !important;
     align-items: center !important;
 }
 
@@ -421,10 +422,12 @@ body.hero-chronicle-v2 #screen-hero #btn-hero-back-menu {
  * 2. 50-LEVEL STAGE CHRONICLE / HISTORY (#map-list-view) — image(4)
  * ============================================================================ */
 body.hero-chronicle-v2 #screen-worldmap #map-list-view.stage-list-area {
+    position: relative !important;
+    flex-shrink: 0 !important;
     width: 100% !important;
     max-width: 640px !important;
     margin: 0 auto !important;
-    padding: 12px 12px 32px 12px !important;
+    padding: 12px 12px calc(96px + env(safe-area-inset-bottom, 0px)) 12px !important;
     box-sizing: border-box !important;
     background: transparent !important;
 }

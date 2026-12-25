@@ -108,6 +108,13 @@
     // 1. League (#modal-leaderboard)
     function enhanceLeague() {
         setDialogAria('modal-leaderboard');
+        const tabAylik = document.getElementById('tab-aylik');
+        if (tabAylik && tabAylik.parentElement) {
+            tabAylik.parentElement.classList.add('is-lb-tabs-inner');
+            if (tabAylik.parentElement.parentElement) {
+                tabAylik.parentElement.parentElement.classList.add('is-lb-tabs-bar');
+            }
+        }
         const refreshBtn = document.getElementById('btn-refresh-lb');
         if (refreshBtn) {
             remember(refreshBtn);

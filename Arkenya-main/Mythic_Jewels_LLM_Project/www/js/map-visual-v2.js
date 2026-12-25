@@ -277,10 +277,14 @@
             const nodeRect = nodeEl.getBoundingClientRect();
             if (scRect.height <= 0) return;
 
-            const nodeCenterInScroll = scrollEl.scrollTop + (nodeRect.top - scRect.top) + (nodeRect.height / 2);
-            const desiredTop = nodeCenterInScroll - (scrollEl.clientHeight * 0.40);
-            const maxScroll = Math.max(0, scrollEl.scrollHeight - scrollEl.clientHeight);
-            const clampedTop = Math.max(0, Math.min(maxScroll, Math.round(desiredTop)));
+            const offsetInZone = (levelNum - 1) % 10;
+            let clampedTop = 0;
+            if (offsetInZone >= 2) {
+                const nodeCenterInScroll = scrollEl.scrollTop + (nodeRect.top - scRect.top) + (nodeRect.height / 2);
+                const desiredTop = nodeCenterInScroll - (scrollEl.clientHeight * 0.40);
+                const maxScroll = Math.max(0, scrollEl.scrollHeight - scrollEl.clientHeight);
+                clampedTop = Math.max(0, Math.min(maxScroll, Math.round(desiredTop)));
+            }
 
             if (instant || (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
                 scrollEl.scrollTop = clampedTop;

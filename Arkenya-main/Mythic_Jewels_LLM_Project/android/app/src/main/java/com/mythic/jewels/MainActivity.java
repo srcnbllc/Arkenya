@@ -108,7 +108,6 @@ public class MainActivity extends BridgeActivity {
                 }
 
                 // Native Android Bilingual (TR / EN) Epic Narrator TTS Fallback Bridge
-                initNativeTtsEngine();
                 webView.addJavascriptInterface(new AndroidVoiceBridge(), "AndroidNativeTTS");
                 webView.addJavascriptInterface(new AndroidDevicePerfBridge(), "AndroidDevicePerf");
             }
@@ -116,8 +115,13 @@ public class MainActivity extends BridgeActivity {
             e.printStackTrace();
         }
 
-        // Initialize Google Play Flexible In-App Update Engine
-        initGooglePlayFlexibleUpdate();
+        // Defer heavy cold-start TTS & Play In-App Update init off first-frame onCreate path
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+            if (!isFinishing() && !isDestroyed()) {
+                initNativeTtsEngine();
+                initGooglePlayFlexibleUpdate();
+            }
+        }, 1200);
     }
 
     private void initGooglePlayFlexibleUpdate() {
