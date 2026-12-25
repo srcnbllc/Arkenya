@@ -7348,7 +7348,7 @@
 
                     <!-- DEVELOPER BRANDING -->
                     <div style="margin-top: 14px; font-size: 11px; color: rgba(255,255,255,0.5); text-align: center; letter-spacing: 0.5px;">
-                        Geliştirici: <strong style="color: var(--gold-light); font-weight: 700;">Solo Byte Studios</strong> • v1.0.11
+                        Geliştirici: <strong style="color: var(--gold-light); font-weight: 700;">Solo Byte Studios</strong> • v1.0.15
                     </div>
                 </div>
             </div>
@@ -22673,7 +22673,7 @@
                     try {
                         const { AdMob } = window.Capacitor.Plugins;
                         await Promise.race([
-                            AdMob.prepareRewardVideoAd({ adId }),
+                            AdMob.prepareRewardVideoAd({ adId, npa: true }),
                             new Promise((_, reject) => setTimeout(() => reject(new Error('PRELOAD_TIMEOUT')), 12000))
                         ]);
                         this._rewardedReady = true;
@@ -22699,9 +22699,12 @@
                     try {
                         const { AdMob } = window.Capacitor.Plugins;
                         await AdMob.initialize({
-                            requestTrackingAuthorization: true,
+                            requestTrackingAuthorization: false,
                             testingDevices: [],
-                            initializeForTesting: false
+                            initializeForTesting: false,
+                            tagForChildDirectedTreatment: true,
+                            tagForUnderAgeOfConsent: true,
+                            maxAdContentRating: 'G'
                         });
                         this.admobInitialized = true;
                         console.log('[AdGuard] Native AdMob plugin initialized successfully.');
@@ -22846,11 +22849,11 @@
                         if (!(this._rewardedReady && this._preparedAdId === adId)) {
                             // İlk tıklamada geçici soğuk-başlangıç hatasını önlemek için 1 otomatik sessiz yeniden deneme
                             try {
-                                await withTimeout(AdMob.prepareRewardVideoAd({ adId }), 10000);
+                                await withTimeout(AdMob.prepareRewardVideoAd({ adId, npa: true }), 10000);
                             } catch (firstPrepErr) {
                                 console.warn('[AdGuard] First prepare failed, auto-retrying once:', firstPrepErr);
                                 await new Promise(r => setTimeout(r, 700));
-                                await withTimeout(AdMob.prepareRewardVideoAd({ adId }), 10000);
+                                await withTimeout(AdMob.prepareRewardVideoAd({ adId, npa: true }), 10000);
                             }
                         }
                         this._rewardedReady = false;

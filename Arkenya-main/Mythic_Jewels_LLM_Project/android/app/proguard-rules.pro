@@ -13,6 +13,7 @@
 # --- Capacitor Core & Bridge ---
 -keep class com.getcapacitor.** { *; }
 -keep interface com.getcapacitor.** { *; }
+-keep class com.getcapacitor.community.admob.** { *; }
 -keepclassmembers class * extends com.getcapacitor.Plugin {
     public <methods>;
 }
