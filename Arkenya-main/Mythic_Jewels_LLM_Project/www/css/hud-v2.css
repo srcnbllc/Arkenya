@@ -1,0 +1,477 @@
+/* ============================================================================
+ * ARKENYA — HUD V2 & BOOSTERS VISUAL PATCH (hudV2)
+ * Strictly scoped under body.ark-hud-v2 (independent reversible feature flag).
+ * - Palette: #0c1826 bg, #142b40 panel, #b9975a antique gold border,
+ *            #e9c986 highlight, #f2e6cb text, #c3c5c9 secondary.
+ * - Booster accents: Zeus #e1ad50, Athena #568fcf, Hermes #4eaa82, Ares #bb6967.
+ * - Wide (>560px): 56px vertical right booster rail + 2-col status cards.
+ * - Compact (<=560px, down to 320px): 48px 1-row horizontal booster dock +
+ *   stacked status cards (zero board overlap, zero horizontal overflow).
+ * - Motion: 90ms tap (scale 0.96), 210ms use feedback, 300ms one-shot ready
+ *   sheen (zero infinite glow/pulse), full prefers-reduced-motion fallback.
+ * ============================================================================ */
+
+body.ark-hud-v2 {
+    --ark-navy: #0c1826;
+    --ark-surface: #142b40;
+    --ark-edge: #b9975a;
+    --ark-gold: #e9c986;
+    --ark-ink: #f2e6cb;
+    --ark-sub: #c3c5c9;
+    --ark-hit: 56px;
+    --ark-icon: 44px;
+}
+
+/* ============================================================================
+ * 1. BOTTOM DOCK CONTAINER LAYOUT (Wide >560px vs Compact <=560px)
+ * ============================================================================ */
+body.ark-hud-v2 #screen-gameplay .gameplay-bottom-dock {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto !important;
+    grid-template-areas: "stage skill tools" !important;
+    gap: 10px !important;
+    align-items: end !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 8px 12px 12px 12px !important;
+    box-sizing: border-box !important;
+    color: var(--ark-ink) !important;
+}
+
+body.ark-hud-v2 #screen-gameplay #gameplay-level-badge-card {
+    grid-area: stage !important;
+}
+
+body.ark-hud-v2 #screen-gameplay #gameplay-hero-ability-dock {
+    grid-area: skill !important;
+}
+
+body.ark-hud-v2 #screen-gameplay #gameplay-booster-vertical-dock {
+    grid-area: tools !important;
+    display: grid !important;
+    grid-template-columns: var(--ark-hit) !important;
+    gap: 9px !important;
+    align-content: start !important;
+    justify-items: center !important;
+    min-width: 0 !important;
+}
+
+/* Shared Obsidian & Antique Gold Metal Frame */
+body.ark-hud-v2 #screen-gameplay .ark-tool,
+body.ark-hud-v2 #screen-gameplay #gameplay-level-badge-card,
+body.ark-hud-v2 #screen-gameplay #btn-use-ability {
+    color: var(--ark-ink) !important;
+    border: 1.5px solid var(--ark-edge) !important;
+    border-radius: 11px !important;
+    background: linear-gradient(155deg, #203b52 0%, #0d2031 44%, #08121e 100%) !important;
+    box-shadow: inset 0 0 0 2px #08101b, inset 0 0 0 3px rgba(164, 130, 75, 0.34), 0 3px 8px rgba(0, 0, 0, 0.55) !important;
+    box-sizing: border-box !important;
+}
+
+/* ============================================================================
+ * 2. RIGHT-SIDE 4 BOOSTERS + HAZINE (#gameplay-booster-vertical-dock)
+ * ============================================================================ */
+body.ark-hud-v2 #screen-gameplay .ark-tool {
+    position: relative !important;
+    display: grid !important;
+    place-items: center !important;
+    width: var(--ark-hit) !important;
+    height: var(--ark-hit) !important;
+    min-width: var(--ark-hit) !important;
+    min-height: var(--ark-hit) !important;
+    padding: 4px !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    touch-action: manipulation !important;
+    isolation: isolate;
+    border-color: var(--ark-accent, var(--ark-edge)) !important;
+    transition: transform 90ms ease, opacity 160ms ease !important;
+    animation: none !important;
+    overflow: visible !important;
+}
+
+body.ark-hud-v2 #screen-gameplay .ark-tool[data-kind="zeus"] { --ark-accent: #e1ad50; }
+body.ark-hud-v2 #screen-gameplay .ark-tool[data-kind="athena"] { --ark-accent: #568fcf; }
+body.ark-hud-v2 #screen-gameplay .ark-tool[data-kind="hermes"] { --ark-accent: #4eaa82; }
+body.ark-hud-v2 #screen-gameplay .ark-tool[data-kind="ares"] { --ark-accent: #bb6967; }
+
+body.ark-hud-v2 #screen-gameplay .ark-tool:not(:disabled):active,
+body.ark-hud-v2 #screen-gameplay #btn-use-ability:not(:disabled):active {
+    transform: scale(0.96) !important;
+}
+
+body.ark-hud-v2 #screen-gameplay .ark-tool:focus-visible,
+body.ark-hud-v2 #screen-gameplay #btn-use-ability:focus-visible {
+    outline: 2px solid #f8d780 !important;
+    outline-offset: 3px !important;
+}
+
+body.ark-hud-v2 #screen-gameplay .ark-tool[aria-pressed="true"] {
+    outline: 2px solid var(--ark-gold) !important;
+    outline-offset: 2px !important;
+}
+
+body.ark-hud-v2 #screen-gameplay .ark-tool[data-state="empty"] .ark-tool-img {
+    opacity: 0.48;
+}
+
+body.ark-hud-v2 #screen-gameplay .ark-tool-img {
+    display: block;
+    width: var(--ark-icon);
+    height: var(--ark-icon);
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Top-Right Bronze Metal Count Badge (20px) */
+body.ark-hud-v2 #screen-gameplay .ark-count {
+    position: absolute;
+    right: -4px;
+    top: -5px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border: 1px solid var(--ark-edge);
+    background: linear-gradient(180deg, #3d3021 0%, #18130f 100%);
+    color: #fff0c7;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 18px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* In-Game Treasure / Hazine Button */
+body.ark-hud-v2 #screen-gameplay .ark-tool.ark-shop {
+    margin-top: 12px !important;
+    grid-template-rows: 1fr auto;
+    height: auto !important;
+    min-height: var(--ark-hit) !important;
+    padding: 4px 3px !important;
+    gap: 1px;
+    --ark-accent: var(--ark-edge);
+}
+
+body.ark-hud-v2 #screen-gameplay .ark-tool.ark-shop .ark-tool-img {
+    width: 34px;
+    height: 34px;
+}
+
+body.ark-hud-v2 #screen-gameplay .ark-shop-lbl {
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--ark-gold);
+    letter-spacing: 0.2px;
+    pointer-events: none;
+}
+
+/* 210ms Booster Use Visual Feedback (transform + opacity only) */
+body.ark-hud-v2 #screen-gameplay .ark-tool.ark-used {
+    animation: arkToolUse 210ms ease-out both !important;
+}
+
+@keyframes arkToolUse {
+    0% { transform: scale(1); opacity: 1; }
+    45% { transform: scale(1.1); opacity: 0.78; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ============================================================================
+ * 3. BOTTOM-LEFT LEVEL, TARGET & NEXT-LEVEL CARD (#gameplay-level-badge-card)
+ * ============================================================================ */
+body.ark-hud-v2 #screen-gameplay #gameplay-level-badge-card {
+    display: grid !important;
+    grid-template-columns: 40px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 9px 10px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+body.ark-hud-v2 #screen-gameplay #gameplay-level-badge-icon {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(185, 151, 90, 0.5) !important;
+    background: rgba(12, 24, 38, 0.9) !important;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 2px !important;
+}
+
+body.ark-hud-v2 #screen-gameplay .ark-stage-img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+}
+
+body.ark-hud-v2 #screen-gameplay #gameplay-level-badge-card > div:last-child {
+    display: grid !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    text-align: left !important;
+}
+
+body.ark-hud-v2 #screen-gameplay #gameplay-level-badge-tag {
+    color: var(--ark-gold) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.3px !important;
+}
+
+body.ark-hud-v2 #screen-gameplay #gameplay-level-badge-title {
+    color: var(--ark-ink) !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+}
+
+body.ark-hud-v2 #screen-gameplay #gameplay-level-badge-next {
+    color: var(--ark-sub) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* ============================================================================
+ * 4. OLİMPOS KILICI HERO ABILITY DOCK (#gameplay-hero-ability-dock)
+ * ============================================================================ */
+body.ark-hud-v2 #screen-gameplay #gameplay-hero-ability-dock {
+    min-width: 0 !important;
+    width: 100% !important;
+    gap: 6px !important;
+}
+
+body.ark-hud-v2 #screen-gameplay #gameplay-hero-ability-dock > div:first-child {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+}
+
+body.ark-hud-v2 #screen-gameplay .ark-skill-mini-img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+}
+
+body.ark-hud-v2 #screen-gameplay #game-ability-name {
+    color: var(--ark-gold) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.2px !important;
+}
+
+body.ark-hud-v2 #screen-gameplay #game-gauge-txt {
+    color: var(--ark-sub) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+body.ark-hud-v2 #screen-gameplay #hero-ability-meter-wrap {
+    width: 100% !important;
+    height: 8px !important;
+    border: 1px solid var(--ark-edge) !important;
+    border-radius: 8px !important;
+    background: #0a111a !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+}
+
+body.ark-hud-v2 #screen-gameplay #hero-ability-meter-fill {
+    background: linear-gradient(90deg, #b88b42 0%, #f0d173 100%) !important;
+    box-shadow: none !important;
+    transition: width 220ms ease-out !important;
+}
+
+/* Ability Button — Muted Metal when NOT Ready (0%..99% or Disabled) */
+body.ark-hud-v2 #screen-gameplay #btn-use-ability {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: 36px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 8px !important;
+    text-align: left !important;
+    min-height: 48px !important;
+    height: auto !important;
+    padding: 5px 10px !important;
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    animation: none !important;
+    transition: transform 90ms ease !important;
+}
+
+body.ark-hud-v2 #screen-gameplay #btn-use-ability:disabled,
+body.ark-hud-v2 #screen-gameplay #btn-use-ability[data-ready="false"] {
+    background: linear-gradient(140deg, #322f2a 0%, #191c20 100%) !important;
+    border-color: #7b6f55 !important;
+    color: #c0b9ad !important;
+    opacity: 0.85 !important;
+    cursor: default !important;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Illuminated Antique Gold Filigree ONLY when truly 100% ready & enabled */
+body.ark-hud-v2 #screen-gameplay #btn-use-ability[data-ready="true"]:not(:disabled) {
+    background: linear-gradient(145deg, #624720 0%, #312412 100%) !important;
+    border-color: #f1cd78 !important;
+    color: #fff0c7 !important;
+    opacity: 1 !important;
+    cursor: pointer !important;
+    box-shadow: inset 0 0 0 1px rgba(241, 205, 120, 0.45), 0 4px 12px rgba(0, 0, 0, 0.6) !important;
+}
+
+body.ark-hud-v2 #screen-gameplay .ark-skill-img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+}
+
+body.ark-hud-v2 #screen-gameplay #btn-ability-label {
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+/* One-shot 300ms ready sheen (NO infinite loop) */
+body.ark-hud-v2 #screen-gameplay #btn-use-ability.ark-ready-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 20%, rgba(255, 240, 199, 0.38) 50%, transparent 80%);
+    pointer-events: none;
+    animation: arkReadySheen 300ms ease-out forwards;
+}
+
+@keyframes arkReadySheen {
+    from { transform: translateX(-100%); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+/* ============================================================================
+ * 5. COMPACT / PORTRAIT LAYOUT (<= 560px, down to 320px — Zero Board Overlap)
+ * ============================================================================ */
+@media (max-width: 560px) {
+    body.ark-hud-v2 {
+        --ark-hit: 48px;
+        --ark-icon: 38px;
+    }
+
+    body.ark-hud-v2 #screen-gameplay .gameplay-bottom-dock {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-areas:
+            "tools"
+            "skill"
+            "stage" !important;
+        gap: 8px !important;
+        padding: 6px 10px 10px 10px !important;
+    }
+
+    body.ark-hud-v2 #screen-gameplay #gameplay-booster-vertical-dock {
+        grid-template-columns: repeat(auto-fit, minmax(48px, 54px)) !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        width: 100% !important;
+    }
+
+    body.ark-hud-v2 #screen-gameplay .ark-tool.ark-shop {
+        margin-top: 0 !important;
+        min-height: 48px !important;
+        height: 48px !important;
+    }
+
+    body.ark-hud-v2 #screen-gameplay .ark-tool.ark-shop .ark-tool-img {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+/* Landscape Short-Height Cockpit Override (e.g., 840x517) */
+@media (orientation: landscape) and (max-height: 600px) and (min-width: 561px) {
+    body.ark-hud-v2 #screen-gameplay .gameplay-bottom-dock {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        width: 176px !important;
+        min-width: 164px !important;
+        max-width: 192px !important;
+        padding: 8px !important;
+    }
+
+    body.ark-hud-v2 #screen-gameplay #gameplay-booster-vertical-dock {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(48px, 1fr)) !important;
+        gap: 6px !important;
+        width: 100% !important;
+        justify-items: center !important;
+    }
+
+    body.ark-hud-v2 #screen-gameplay .ark-tool {
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+        min-height: 48px !important;
+    }
+
+    body.ark-hud-v2 #screen-gameplay .ark-tool-img {
+        width: 36px;
+        height: 36px;
+    }
+
+    body.ark-hud-v2 #screen-gameplay .ark-tool.ark-shop {
+        margin-top: 0 !important;
+    }
+}
+
+/* ============================================================================
+ * 6. REDUCED MOTION FALLBACK
+ * ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+    body.ark-hud-v2 #screen-gameplay .gameplay-bottom-dock *,
+    body.ark-hud-v2 #screen-gameplay .gameplay-bottom-dock *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+body.ark-hud-v2.reduce-motion #screen-gameplay .gameplay-bottom-dock *,
+body.ark-hud-v2.reduce-motion #screen-gameplay .gameplay-bottom-dock *::after {
+    transition: none !important;
+    animation: none !important;
+}
