@@ -28,7 +28,7 @@ body.map-v2 #screen-worldmap .map-top-bar {
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
-    padding: calc(env(safe-area-inset-top, 0px) + 8px) 10px 8px 10px !important;
+    padding: 8px 10px 8px 10px !important;
     background: #071b2d !important;
     border-bottom: 1px solid rgba(226, 192, 128, 0.45) !important;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.72) !important;

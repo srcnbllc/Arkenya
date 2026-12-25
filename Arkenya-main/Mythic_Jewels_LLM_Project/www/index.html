@@ -12395,8 +12395,8 @@
         // currentActiveScreen declared at top
 
         function showScreen(screenId, addToHistory = true) {
-            // Merkezi Mağaza/Hazine Kilidi: 5. bölümden önce hiçbir yoldan açılamaz
-            if (screenId === 'screen-store' && typeof gameState === 'object' && gameState && (gameState.unlockedLevel || 1) < 5) {
+            // Merkezi Mağaza/Hazine Kilidi: 5. bölümden önce hiçbir yoldan açılamaz (test bayrağı açık değilse)
+            if (screenId === 'screen-store' && !(window.ARKENYA_FLAGS && window.ARKENYA_FLAGS.unlockStoreForTest) && typeof gameState === 'object' && gameState && (gameState.unlockedLevel || 1) < 5) {
                 showToast("🔒 Hazine ve Mağaza 5. Bölümden itibaren açılır! Zafer kazanarak ilerle.", "info");
                 return;
             }
@@ -20724,7 +20724,7 @@
 
         function openStoreScreen() {
             const curLvl = gameState.unlockedLevel || 1;
-            if (curLvl < 5) {
+            if (!(window.ARKENYA_FLAGS && window.ARKENYA_FLAGS.unlockStoreForTest) && curLvl < 5) {
                 showToast("🔒 Hazine ve Mağaza 5. Bölümden itibaren açılır! Zafer kazanarak ilerle.", "info");
                 return;
             }
@@ -24843,6 +24843,7 @@
         🎉 Güncelleme Hazır! Yeniden Başlatmak İçin Dokun
     </div>
 
+    <script>window.ARKENYA_FLAGS = Object.assign({ unlockStoreForTest: false }, window.ARKENYA_FLAGS || {});</script>
     <script src="js/map-visual-v2.js"></script>
     <script src="js/board-vfx-v2.js" defer></script>
     <script src="js/ui-shell-v2.js" defer></script>
