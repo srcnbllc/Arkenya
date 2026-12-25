@@ -6204,6 +6204,7 @@
     <link rel="stylesheet" href="css/ui-v2-tokens.css">
     <link rel="stylesheet" href="css/hero-chronicle-v2.css">
     <link rel="stylesheet" href="css/inner-screens-v2.css">
+    <link rel="stylesheet" href="css/reward-ui-v2.css">
         </head>
 <body class="mainmenu-view">
 
@@ -19619,6 +19620,10 @@
             if (movesLeftAtWin >= 8 || gameScore >= gameTarget * 1.4) stars = 3;
             else if (movesLeftAtWin >= 3 || gameScore >= gameTarget * 1.15) stars = 2;
 
+            if (window.ArkenyaEconomyV2 && window.ArkenyaEconomyV2.isEnabled()) {
+                window.ArkenyaEconomyV2.commitLevelVictoryReward(lvl, stars);
+            }
+
             if ((gameState.completedLevels[lvl] || 0) < stars) {
                 gameState.completedLevels[lvl] = stars;
             }
@@ -24839,5 +24844,9 @@
     <script src="js/ui-shell-v2.js" defer></script>
     <script src="js/hero-chronicle-v2.js"></script>
     <script src="js/inner-screens-v2.js" defer></script>
+    <script src="js/economy-v2.js"></script>
+    <script src="js/ads-v2.js"></script>
+    <script src="js/difficulty-v2.js"></script>
+    <script src="js/reward-ui-v2.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,433 @@
+/* ============================================================================
+ * ARKENYA — A3: 3D CSS CHEST, REWARD, VICTORY & STORE ANIMATIONS (rewardUIV2)
+ * Strictly scoped under body.reward-ui-v2 (default flag = false).
+ * - Pure GPU-composited transform/opacity animations (520ms chest, 420ms pop).
+ * - Zero heavy 3D engine, zero constant/idle animations, zero remote assets.
+ * - Reuses existing licensed Assets/Art/gems_atlas_3x3_v2.webp &
+ *   Assets/Art/poseidon_zone2_v2.webp.
+ * - Full @media (prefers-reduced-motion: reduce) & body.reduce-motion fallback.
+ * - Responsive 320px–412px mobile (0 overflow, 0 button clipping) & tablet/landscape.
+ * ============================================================================ */
+
+body.reward-ui-v2 {
+    --rw-ink: #f4f0e6;
+    --rw-muted: #b5c1d0;
+    --rw-bg: #080e19;
+    --rw-surface: #111d30;
+    --rw-elevated: #172438;
+    --rw-border: rgba(181, 193, 208, 0.24);
+    --rw-gold: #e5bf72;
+    --rw-gold-deep: #9c7a2f;
+    --rw-teal: #49c5d4;
+}
+
+/* ============================================================================
+ * 1. PURE 3D CSS MYTHOLOGICAL CHEST & COIN/DIAMOND TOKENS
+ * ============================================================================ */
+body.reward-ui-v2 .rw-v2-relic {
+    width: 106px;
+    height: 92px;
+    flex: none;
+    perspective: 420px;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+body.reward-ui-v2 .rw-v2-chest {
+    width: 86px;
+    height: 60px;
+    position: relative;
+    transform: rotateX(-12deg) rotateY(-18deg);
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+body.reward-ui-v2 .rw-v2-chestbase,
+body.reward-ui-v2 .rw-v2-lid {
+    position: absolute;
+    border: 2px solid #e1ba6c;
+    background: linear-gradient(120deg, #382416, #97612e 30%, #51351d 70%);
+    box-shadow: inset 0 0 0 4px #ac8147;
+    transform-style: preserve-3d;
+    box-sizing: border-box;
+}
+
+body.reward-ui-v2 .rw-v2-chestbase {
+    width: 86px;
+    height: 40px;
+    bottom: 0;
+    border-radius: 4px;
+}
+
+body.reward-ui-v2 .rw-v2-chestbase::after {
+    content: "";
+    position: absolute;
+    right: -20px;
+    top: -2px;
+    width: 18px;
+    height: 40px;
+    background: #614323;
+    border: 2px solid #ab8546;
+    transform-origin: left;
+    transform: rotateY(90deg);
+    box-sizing: border-box;
+}
+
+body.reward-ui-v2 .rw-v2-clasp {
+    display: block;
+    position: absolute;
+    width: 14px;
+    height: 20px;
+    left: 34px;
+    top: -5px;
+    border-radius: 4px;
+    background: linear-gradient(#f2dca0, #9b6f2d);
+    border: 1px solid #edc471;
+}
+
+body.reward-ui-v2 .rw-v2-lid {
+    width: 86px;
+    height: 26px;
+    top: 0;
+    border-radius: 22px 22px 3px 3px;
+    z-index: 1;
+    transform-origin: 50% 100%;
+    transform: translateZ(2px);
+    will-change: transform;
+}
+
+body.reward-ui-v2 .rw-v2-relic.is-open .rw-v2-lid {
+    animation: rwOpenLid 520ms ease-out both;
+}
+
+body.reward-ui-v2 .rw-v2-relic.is-open .rw-v2-chest {
+    animation: rwChestTurn 520ms ease-out both;
+}
+
+@keyframes rwOpenLid {
+    from {
+        transform: translateZ(2px) rotateX(0deg);
+    }
+    to {
+        transform: translateZ(6px) rotateX(75deg);
+    }
+}
+
+@keyframes rwChestTurn {
+    0% {
+        transform: rotateX(-12deg) rotateY(-18deg);
+    }
+    55% {
+        transform: rotateX(-9deg) rotateY(15deg) translateY(-6px);
+    }
+    100% {
+        transform: rotateX(-12deg) rotateY(-10deg);
+    }
+}
+
+/* CSS Coin, Crystal Diamond & Existing Atlas Gem Tokens */
+body.reward-ui-v2 .rw-v2-coin,
+body.reward-ui-v2 .rw-v2-diamond {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    flex: none;
+    vertical-align: middle;
+}
+
+body.reward-ui-v2 .rw-v2-coin {
+    background: radial-gradient(circle at 35% 28%, #fff5c1, #af7d20 65%, #f6d386 80%, #7e5319 94%);
+    border: 1px solid #f8d783;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px rgba(158, 107, 41, 0.22);
+}
+
+body.reward-ui-v2 .rw-v2-diamond {
+    border-radius: 3px;
+    transform: rotate(45deg) scale(0.76);
+    background: conic-gradient(from 45deg, #aff3ff, #17618f, #63c4e0, #dcfaff, #aff3ff);
+    border: 1px solid #acf0ff;
+}
+
+body.reward-ui-v2 .rw-v2-coin.is-big,
+body.reward-ui-v2 .rw-v2-diamond.is-big {
+    width: 30px;
+    height: 30px;
+}
+
+body.reward-ui-v2 .rw-v2-gem {
+    display: inline-block;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    background-image: url('../Assets/Art/gems_atlas_3x3_v2.webp');
+    background-size: 300% 300%;
+    background-repeat: no-repeat;
+    vertical-align: middle;
+}
+
+body.reward-ui-v2 .rw-v2-gem.g0 { background-position: 0% 0%; }
+body.reward-ui-v2 .rw-v2-gem.g1 { background-position: 50% 0%; }
+body.reward-ui-v2 .rw-v2-gem.g2 { background-position: 100% 0%; }
+body.reward-ui-v2 .rw-v2-gem.g3 { background-position: 0% 50%; }
+body.reward-ui-v2 .rw-v2-gem.g5 { background-position: 100% 50%; }
+body.reward-ui-v2 .rw-v2-gem.g7 { background-position: 50% 100%; }
+
+/* 420ms GPU-composited 3D Pop Animation (transform/opacity only) */
+body.reward-ui-v2 .rw-v2-pop {
+    animation: rwPop3d 420ms ease-out both;
+    will-change: transform, opacity;
+}
+
+@keyframes rwPop3d {
+    0% {
+        transform: perspective(400px) rotateY(-80deg) scale(0.72);
+        opacity: 0.3;
+    }
+    100% {
+        transform: perspective(400px) rotateY(0deg) scale(1);
+        opacity: 1;
+    }
+}
+
+/* ============================================================================
+ * 2. HERO BANNER (Shared by Daily Reward Modal & Store Screen)
+ * ============================================================================ */
+body.reward-ui-v2 .rw-v2-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(229, 191, 114, 0.55);
+    background:
+        linear-gradient(90deg, rgba(16, 27, 45, 0.96) 0%, rgba(18, 36, 56, 0.82) 100%),
+        url('../Assets/Art/poseidon_zone2_v2.webp') center 35% / cover no-repeat;
+    text-align: left;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+body.reward-ui-v2 .rw-v2-hero-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+body.reward-ui-v2 .rw-v2-hero-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--rw-gold);
+    text-transform: uppercase;
+}
+
+body.reward-ui-v2 .rw-v2-hero-title {
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--rw-ink);
+    margin: 4px 0 4px 0;
+}
+
+body.reward-ui-v2 .rw-v2-hero-sub {
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--rw-muted);
+    margin: 0;
+}
+
+/* ============================================================================
+ * 3. SCREEN 1: DAILY REWARD (#modal-daily-reward)
+ * ============================================================================ */
+body.reward-ui-v2 #modal-daily-reward #daily-reward-days {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+}
+
+body.reward-ui-v2 #modal-daily-reward #daily-reward-days > *:last-child {
+    grid-column: 1 / -1;
+}
+
+/* ============================================================================
+ * 4. SCREEN 2: TREASURE / STORE (#screen-store)
+ * ============================================================================ */
+body.reward-ui-v2 .rw-v2-ad-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--rw-border);
+    background: var(--rw-surface);
+    text-align: left;
+    box-sizing: border-box;
+}
+
+body.reward-ui-v2 .rw-v2-ad-card-copy {
+    flex: 1 1 160px;
+    min-width: 0;
+}
+
+body.reward-ui-v2 .rw-v2-ad-card-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--rw-gold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+body.reward-ui-v2 .rw-v2-ad-card-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--rw-ink);
+    margin: 2px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.reward-ui-v2 .rw-v2-ad-card-sub {
+    font-size: 12px;
+    color: var(--rw-muted);
+    line-height: 1.35;
+}
+
+body.reward-ui-v2 .rw-v2-ad-card-btn {
+    min-height: 48px !important;
+    min-width: 0 !important;
+    padding: 8px 14px !important;
+    border-radius: 10px !important;
+    border: 1.5px solid rgba(229, 191, 114, 0.55) !important;
+    background: var(--rw-elevated) !important;
+    color: var(--rw-gold) !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+body.reward-ui-v2 .rw-v2-ad-card-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+body.reward-ui-v2 .rw-v2-economy-note {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--rw-muted);
+    text-align: center;
+    margin: 6px 0 14px 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(17, 29, 48, 0.72);
+    border: 1px solid rgba(181, 193, 208, 0.14);
+}
+
+/* ============================================================================
+ * 5. SCREEN 3: DAILY QUESTS (#modal-daily-quests)
+ * ============================================================================ */
+body.reward-ui-v2 #modal-daily-quests .rw-v2-quest-pop {
+    animation: rwPop3d 420ms ease-out both;
+    will-change: transform, opacity;
+}
+
+/* ============================================================================
+ * 6. SCREEN 4: VICTORY (#modal-victory)
+ * ============================================================================ */
+body.reward-ui-v2 #modal-victory .victory-star.rw-v2-star-reveal {
+    animation: rwStarReveal3d 420ms ease-out both;
+    will-change: transform, opacity;
+}
+
+body.reward-ui-v2 #modal-victory #v-star-2.rw-v2-star-reveal {
+    animation-delay: 70ms;
+}
+
+body.reward-ui-v2 #modal-victory #v-star-3.rw-v2-star-reveal {
+    animation-delay: 140ms;
+}
+
+@keyframes rwStarReveal3d {
+    0% {
+        transform: perspective(400px) rotateY(-80deg) scale(0.65);
+        opacity: 0.25;
+    }
+    100% {
+        transform: perspective(400px) rotateY(0deg) scale(1);
+        opacity: 1;
+    }
+}
+
+body.reward-ui-v2 #modal-victory .rw-v2-victory-breakdown {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px 0;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: var(--rw-surface);
+    border: 1px solid rgba(73, 197, 212, 0.32);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--rw-ink);
+}
+
+/* Keyboard Focus Ring */
+body.reward-ui-v2 #modal-daily-reward button:focus-visible,
+body.reward-ui-v2 #screen-store button:focus-visible,
+body.reward-ui-v2 #modal-daily-quests button:focus-visible,
+body.reward-ui-v2 #modal-victory button:focus-visible {
+    outline: 3px solid #77d3f0 !important;
+    outline-offset: 2px !important;
+}
+
+/* Narrow 320px–350px Reflow */
+@media (max-width: 350px) {
+    body.reward-ui-v2 .rw-v2-hero {
+        padding: 12px;
+    }
+
+    body.reward-ui-v2 .rw-v2-relic {
+        width: 82px;
+        transform: scale(0.82);
+    }
+
+    body.reward-ui-v2 .rw-v2-hero-title {
+        font-size: 16.5px;
+    }
+}
+
+/* Full Reduced Motion Fallback (instant state, zero motion) */
+@media (prefers-reduced-motion: reduce) {
+    body.reward-ui-v2 .rw-v2-relic *,
+    body.reward-ui-v2 .rw-v2-pop,
+    body.reward-ui-v2 .rw-v2-quest-pop,
+    body.reward-ui-v2 .rw-v2-star-reveal {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    body.reward-ui-v2 .rw-v2-relic.is-open .rw-v2-lid {
+        transform: rotateX(55deg) !important;
+    }
+}
+
+body.reward-ui-v2.reduce-motion .rw-v2-relic *,
+body.reward-ui-v2.reduce-motion .rw-v2-pop,
+body.reward-ui-v2.reduce-motion .rw-v2-quest-pop,
+body.reward-ui-v2.reduce-motion .rw-v2-star-reveal {
+    animation: none !important;
+    transition: none !important;
+}
+
+body.reward-ui-v2.reduce-motion .rw-v2-relic.is-open .rw-v2-lid {
+    transform: rotateX(55deg) !important;
+}

@@ -39,16 +39,16 @@ subprojects {
                     sourceCompatibility JavaVersion.VERSION_17
                     targetCompatibility JavaVersion.VERSION_17
                 }
-                if (project.plugins.hasPlugin("kotlin-android") || project.plugins.hasPlugin("org.jetbrains.kotlin.android")) {
-                    kotlinOptions {
-                        jvmTarget = "17"
-                    }
-                }
             }
         }
-        tasks.matching { it.name.toLowerCase().contains("kotlin") }.configureEach {
-            if (it.hasProperty("kotlinOptions")) {
-                it.kotlinOptions.jvmTarget = "17"
+        project.tasks.configureEach { task ->
+            if (task.class.name.contains("KotlinCompile")) {
+                if (task.hasProperty("compilerOptions") && task.compilerOptions.hasProperty("jvmTarget")) {
+                    def jvmTargetClass = task.class.classLoader.loadClass("org.jetbrains.kotlin.gradle.dsl.JvmTarget")
+                    task.compilerOptions.jvmTarget.set(jvmTargetClass.fromTarget("17"))
+                } else if (task.hasProperty("kotlinOptions")) {
+                    task.kotlinOptions.jvmTarget = "17"
+                }
             }
         }
     }
