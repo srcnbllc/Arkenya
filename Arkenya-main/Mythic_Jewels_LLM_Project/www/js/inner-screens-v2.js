@@ -92,6 +92,7 @@
     function restoreAll() {
         state.savedDom.forEach((html, el) => {
             if (el && el.isConnected) {
+                if (el.dataset && el.dataset.isRowsFormatted) delete el.dataset.isRowsFormatted;
                 el.innerHTML = html;
             }
         });
@@ -113,6 +114,27 @@
             tabAylik.parentElement.classList.add('is-lb-tabs-inner');
             if (tabAylik.parentElement.parentElement) {
                 tabAylik.parentElement.parentElement.classList.add('is-lb-tabs-bar');
+            }
+        }
+        const prizeBox = document.getElementById('lb-season-reward-box');
+        if (prizeBox) {
+            const rowsWrap = prizeBox.children && prizeBox.children[1];
+            if (rowsWrap && rowsWrap.children && rowsWrap.children.length === 3 && !rowsWrap.dataset.isRowsFormatted) {
+                remember(rowsWrap);
+                const rankColors = ['#ffd700', '#e2e8f0', '#fbd38d'];
+                const rankLabels = ['🥇 1.', '🥈 2.', '🥉 3.'];
+                Array.from(rowsWrap.children).forEach((row, idx) => {
+                    const parts = Array.from(row.children);
+                    if (parts.length < 3) return;
+                    const currTokens = (parts[1].textContent || '').split('•').map((s) => s.trim()).filter(Boolean);
+                    const itemText = (parts[2].textContent || '').replace(/[⚡🛡️🌪️]+/g, '').trim();
+                    const allTokens = currTokens.concat(itemText ? [itemText] : []);
+                    const tokensHtml = allTokens
+                        .map((tok) => `<span class="is-lb-prize-token">${tok}</span>`)
+                        .join('<span class="is-lb-prize-sep">·</span>');
+                    row.innerHTML = `<span class="is-lb-prize-rank" style="color:${rankColors[idx]};">${rankLabels[idx]}</span><span class="is-lb-prize-val">${tokensHtml}</span>`;
+                });
+                rowsWrap.dataset.isRowsFormatted = '1';
             }
         }
         const refreshBtn = document.getElementById('btn-refresh-lb');

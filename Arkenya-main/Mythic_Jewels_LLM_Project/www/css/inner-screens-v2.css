@@ -226,37 +226,77 @@ body.inner-screens-v2 #modal-leaderboard #lb-season-reward-box {
     margin-bottom: 0 !important;
 }
 
-/* 3-Column Prize Row — Clean & Legible */
-body.inner-screens-v2 #modal-leaderboard #lb-season-reward-box > div:nth-child(2) {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+/* Prize Pool Header Row */
+body.inner-screens-v2 #modal-leaderboard #lb-season-reward-box > div:first-child {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
     gap: 6px !important;
-    margin-bottom: 8px !important;
+    margin-bottom: 6px !important;
+}
+
+body.inner-screens-v2 #modal-leaderboard #lb-season-reward-box > div:first-child > div:first-child,
+body.inner-screens-v2 #modal-leaderboard #lb-season-name {
+    font-size: 11.5px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+}
+
+/* 3-Tier Prize Pool — 3 Sleek Horizontal Text Rows (Zero Clipping, Zero Orphan Emoji) */
+body.inner-screens-v2 #modal-leaderboard #lb-season-reward-box > div:nth-child(2) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    margin-bottom: 6px !important;
+    text-align: left !important;
 }
 
 body.inner-screens-v2 #modal-leaderboard #lb-season-reward-box > div:nth-child(2) > div {
-    padding: 6px 4px !important;
-    border-radius: 9px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 5px 4px !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(212, 175, 87, 0.14) !important;
+    border-radius: 0 !important;
     min-width: 0 !important;
+    text-align: left !important;
 }
 
-body.inner-screens-v2 #modal-leaderboard #lb-season-reward-box > div:nth-child(2) > div > div:first-child {
+body.inner-screens-v2 #modal-leaderboard #lb-season-reward-box > div:nth-child(2) > div:last-child {
+    border-bottom: none !important;
+}
+
+body.inner-screens-v2 #modal-leaderboard .is-lb-prize-rank {
+    flex-shrink: 0 !important;
     font-size: 11.5px !important;
-    line-height: 1.2 !important;
-    margin-bottom: 2px !important;
-}
-
-body.inner-screens-v2 #modal-leaderboard #lb-season-reward-box > div:nth-child(2) > div > div:nth-child(2) {
-    font-size: 10.5px !important;
+    font-weight: 900 !important;
     line-height: 1.25 !important;
+    white-space: nowrap !important;
 }
 
-body.inner-screens-v2 #modal-leaderboard #lb-season-reward-box > div:nth-child(2) > div > div:nth-child(3) {
-    font-size: 10px !important;
-    line-height: 1.2 !important;
+body.inner-screens-v2 #modal-leaderboard .is-lb-prize-val {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    text-align: right !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    color: var(--is-text-primary) !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+
+body.inner-screens-v2 #modal-leaderboard .is-lb-prize-token {
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+}
+
+body.inner-screens-v2 #modal-leaderboard .is-lb-prize-sep {
+    color: var(--is-text-secondary);
+    margin: 0 3px;
 }
 
 /* Lig Derece Ödülü Row */
